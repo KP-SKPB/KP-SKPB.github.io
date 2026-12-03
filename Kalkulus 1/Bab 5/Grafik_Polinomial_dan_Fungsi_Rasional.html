@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- shortcut icon -->
+    <link
+      rel="shortcut icon"
+      href="https://www.its.ac.id/pendidikan/wp-content/themes/UnitITS/assets/img/favicon.png"
+    />
+
+    <!-- custom css file -->
+    <link rel="stylesheet" href="../../style/learn.css" />
+
+    <title>Kalkulus 1</title>
+
+    <!-- font awesome for logo FB, IG, etc-->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+
+    <!-- katex for equation -->
+    <script type="text/javascript">
+      document.addEventListener("DOMContentLoaded", function () {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false },
+            { left: "\\[", right: "\\]", display: true },
+            {
+              left: "\\begin{equation*}",
+              right: "\\end{equation*}",
+              display: true,
+            },
+            {
+              left: "\\begin{equation}",
+              right: "\\end{equation}",
+              display: true,
+            },
+            { left: "\\begin{align}", right: "\\end{align}", display: true },
+            { left: "\\begin{align*}", right: "\\end{align*}", display: true },
+          ],
+          throwOnError: false,
+        });
+      });
+    </script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css"
+      crossorigin="anonymous"
+    />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"
+      crossorigin="anonymous"
+      onload="renderMathInElement(document.body);"
+    ></script>
+
+    <!-- math input -->
+    <script src="https://unpkg.com/mathlive"></script>
+
+    <script
+      type="text/javascript"
+      src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.2.3/purify.min.js"
+    ></script>
+  </head>
+  <body>
+    <nav class="sidebar hidden-nav" id="sidebar"></nav>
+    <header id="header"></header>
+    <script type="text/javascript" src="../../Js/import.js" defer></script>
+
+    <div class="progress-container">
+      <div class="progress-bar" id="myBar"></div>
+    </div>
+
+    <main class="content" id="main-content">
+      <h2 class="judul-bab-container">
+        <section class="no-subbab">5.4</section>
+        <span class="judul-bab">Grafik Polinomial dan Fungsi Rasional</span>
+      </h2>
+
+      <p>
+        Menggambar kurva secara akurat memerlukan analisis sifat-sifat turunan dan limit fungsi. Berikut langkah-langkah sistematis membuat sketsa grafik fungsi $y = f(x)$:
+      </p>
+
+      <h3 class="subtitle">Pedoman Menggambar Grafik Fungsi</h3>
+      <ol class="itemaze arabic">
+        <li><b>Domain:</b> Tentukan daerah asal alami dari $f(x)$ (perhatikan penyebut $\neq 0$ dan ekspresi di dalam akar $\geq 0$).</li>
+        <li><b>Perpotongan Sumbu:</b>
+          <ul>
+            <li>Titik potong sumbu-$y$: evaluasi $f(0)$.</li>
+            <li>Titik potong sumbu-$x$: selesaikan $f(x) = 0$.</li>
+          </ul>
+        </li>
+        <li><b>Simetri:</b>
+          <ul>
+            <li>Jika $f(-x) = f(x)$, kurva simetris terhadap sumbu-$y$ (fungsi genap).</li>
+            <li>Jika $f(-x) = -f(x)$, kurva simetris terhadap titik asal $(0,0)$ (fungsi ganjil).</li>
+          </ul>
+        </li>
+        <li><b>Asimtot (untuk Fungsi Rasional):</b>
+          <ul>
+            <li><b>Asimtot Tegak:</b> garis $x = c$ jika $\displaystyle \lim_{x \to c^\pm} f(x) = \pm\infty$.</li>
+            <li><b>Asimtot Datar:</b> garis $y = L$ jika $\displaystyle \lim_{x \to \pm\infty} f(x) = L$.</li>
+          </ul>
+        </li>
+        <li><b>Interval Naik / Turun & Titik Ekstrim:</b> Hitung $f'(x)$. Tentukan titik kritis ($f'(x) = 0$ atau tidak ada). Uji tanda $f'(x)$.</li>
+        <li><b>Kecekungan & Titik Belok:</b> Hitung $f''(x)$. Tentukan calon titik belok ($f''(x) = 0$). Uji kecekungan kurva.</li>
+      </ol>
+
+      <div class="dfn-box contoh">
+        <div class="dfn-header">Contoh 1 (Fungsi Polinomial)</div>
+        <div class="dfn-content">
+          Sketsakan grafik fungsi $f(x) = x^3 - 3x^2 + 2$.
+          <details class="solution">
+            <summary>Pembahasan</summary>
+            <div class="solution-step">
+              <ol class="itemaze">
+                <li>Domain: $\mathbb{R} = (-\infty, +\infty)$.</li>
+                <li>Titik potong sumbu-$y$: $(0, 2)$.</li>
+                <li>Turunan pertama: $f'(x) = 3x^2 - 6x = 3x(x - 2)$.
+                  <br />
+                  Titik kritis: $x = 0$ dan $x = 2$.
+                  <ul>
+                    <li>$x < 0 \implies f'(x) > 0$ (naik)</li>
+                    <li>$0 < x < 2 \implies f'(x) < 0$ (turun)</li>
+                    <li>$x > 2 \implies f'(x) > 0$ (naik)</li>
+                  </ul>
+                  Maksimum relatif di $(0, 2)$ dan minimum relatif di $(2, -2)$.
+                </li>
+                <li>Turunan kedua: $f''(x) = 6x - 6 = 6(x - 1)$.
+                  <br />
+                  Titik belok di $x = 1$, yaitu $(1, 0)$. Kurva cekung ke bawah pada $(-\infty, 1)$ dan cekung ke atas pada $(1, +\infty)$.
+                </li>
+              </ol>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="dfn-box latihan">
+        <div class="dfn-header">Latihan!</div>
+        <div class="dfn-content">
+          <div class="latihan-box">
+            <div class="evaluation-label"><span>Latihan Mandiri</span></div>
+            <div class="soal-latihan">
+              Diberikan fungsi rasional $\displaystyle f(x) = \frac{x^2 - 4}{x^2 - 1}$. Tentukan persamaan asimtot datarnya.
+            </div>
+            <div class="answer-container" style="--hint: --H1">
+              Jawab:
+              <math-field class="answer" style="--math-field: --M1"></math-field>
+              <div class="hint">
+                <button class="hint-button">
+                  <svg viewBox="0 0 500 500" width="30" height="30">
+                    <path fill="currentColor" d="M250,50 C167,50 100,117 100,200 C100,255 130,303 175,329 L175,375 C175,389 186,400 200,400 L300,400 C314,400 325,389 325,375 L325,329 C370,303 400,255 400,200 C400,117 333,50 250,50 Z"/>
+                  </svg>
+                </button>
+                <dialog class="hint-content" style="--hint: --H1">
+                  Hitung nilai limit fungsi saat $x \to \infty$.
+                </dialog>
+              </div>
+            </div>
+            <details class="jawaban-latihan hidden">
+              <summary>Lihat Solusi</summary>
+              <div class="solution-step">
+                Asimtot datar:
+                $$y = \lim_{x \to \pm\infty} \frac{x^2 - 4}{x^2 - 1} = \lim_{x \to \pm\infty} \frac{1 - 4/x^2}{1 - 1/x^2} = 1$$
+                Jadi, persamaan asimtot datarnya adalah $\boxed{y = 1}$.
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <button id="submitAnswer">Cek Jawaban</button>
+        <div id="loading" class="hidden"></div>
+      </div>
+    </main>
+
+    <script type="module">
+      import { setupQuiz } from "../../Js/quiz-checker.js";
+      import "//unpkg.com/@cortex-js/compute-engine";
+
+      const ce = MathfieldElement.computeEngine;
+      const correctAnswers = [
+        ce.parse("y=1")
+      ];
+
+      setupQuiz(correctAnswers, {
+        0: (el, ce) => {
+          const val = (el.value || "").replace(/\s/g, "");
+          return val === "y=1" || val === "1";
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- shortcut icon -->
+    <link
+      rel="shortcut icon"
+      href="https://www.its.ac.id/pendidikan/wp-content/themes/UnitITS/assets/img/favicon.png"
+    />
+
+    <!-- custom css file -->
+    <link rel="stylesheet" href="../../style/learn.css" />
+
+    <title>Kalkulus 1</title>
+
+    <!-- font awesome for logo FB, IG, etc-->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+
+    <!-- katex for equation -->
+    <script type="text/javascript">
+      document.addEventListener("DOMContentLoaded", function () {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false },
+            { left: "\\[", right: "\\]", display: true },
+            {
+              left: "\\begin{equation*}",
+              right: "\\end{equation*}",
+              display: true,
+            },
+            {
+              left: "\\begin{equation}",
+              right: "\\end{equation}",
+              display: true,
+            },
+            { left: "\\begin{align}", right: "\\end{align}", display: true },
+            { left: "\\begin{align*}", right: "\\end{align*}", display: true },
+          ],
+          throwOnError: false,
+        });
+      });
+    </script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css"
+      crossorigin="anonymous"
+    />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"
+      crossorigin="anonymous"
+      onload="renderMathInElement(document.body);"
+    ></script>
+
+    <!-- math input -->
+    <script src="https://unpkg.com/mathlive"></script>
+
+    <script
+      type="text/javascript"
+      src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.2.3/purify.min.js"
+    ></script>
+  </head>
+  <body>
+    <nav class="sidebar hidden-nav" id="sidebar"></nav>
+    <header id="header"></header>
+    <script type="text/javascript" src="../../Js/import.js" defer></script>
+
+    <div class="progress-container">
+      <div class="progress-bar" id="myBar"></div>
+    </div>
+
+    <main class="content" id="main-content">
+      <h2 class="judul-bab-container">
+        <section class="no-subbab">5.1</section>
+        <span class="judul-bab">Laju-laju yang Berkaitan</span>
+      </h2>
+
+      <p>
+        Di bawah ini merupakan prosedur untuk menyelesaikan berbagai permasalahan yang berkaitan dengan laju perubahan:
+      </p>
+      <ol class="itemaze arabic">
+        <li>Buat sketsa dan beri label besaran yang mengalami perubahan.</li>
+        <li>Identifikasi laju-laju yang perubahannya diketahui dan laju perubahan yang akan dicari.</li>
+        <li>Tentukan persamaan yang mengaitkan antara laju-laju perubahan yang diketahui dengan laju perubahan yang dicari.</li>
+        <li>Turunkan kedua sisi persamaan terhadap waktu dan selesaikan hingga memberi laju perubahan yang dicari.</li>
+        <li>Evaluasi turunan pada titik yang dimaksudkan.</li>
+      </ol>
+
+      <div class="dfn-box contoh">
+        <div class="dfn-header">Contoh 1</div>
+        <div class="dfn-content">
+          Misalkan $V$ volume silinder yang mempunyai tinggi $h$ dan jari-jari $r$, dan asumsikan $h$ dan $r$ merupakan fungsi waktu.
+          <ol class="itemaze alpha">
+            <li>Bagaimana hubungan $\dfrac{dV}{dt}$, $\dfrac{dh}{dt}$, dan $\dfrac{dr}{dt}$?</li>
+            <li>Pada suatu waktu, tinggi silinder $6\text{ cm}$ bertambah $1\text{ cm/det}$ dan jari-jari silinder $10\text{ cm}$ berkurang $1\text{ cm/det}$. Berapa cepat volume silinder bertambah pada saat itu? Apakah volume silinder bertambah atau berkurang pada saat itu?</li>
+          </ol>
+          <details class="solution">
+            <summary>Pembahasan</summary>
+            <div class="solution-step">
+              <ol class="itemaze alpha">
+                <li>
+                  Diberikan silinder dengan:
+                  <ul class="itemaze">
+                    <li>$V$: volume silinder</li>
+                    <li>$h$: tinggi silinder</li>
+                    <li>$r$: jari-jari silinder</li>
+                  </ul>
+                  di mana $h$ dan $r$ merupakan fungsi waktu. Rumus volume silinder adalah:
+                  $$V=\pi r^2h$$
+                  Dengan aturan rantai, diperoleh:
+                  \begin{align*}
+                    \frac{dV}{dt}&=\frac{dV}{dr}\frac{dr}{dt}+\frac{dV}{dh}\frac{dh}{dt}\\
+                    \frac{dV}{dt}&=2\pi rh\frac{dr}{dt}+\pi r^2\frac{dh}{dt}\\
+                    &=\pi r\left(2h\frac{dr}{dt}+r\frac{dh}{dt}\right)
+                  \end{align*}
+                  yang menggambarkan hubungan antara $\dfrac{dV}{dt}$, $\dfrac{dh}{dt}$, dan $\dfrac{dr}{dt}$.
+                </li>
+                <li>
+                  Pada suatu waktu, diketahui:
+                  <ul class="itemaze">
+                    <li>$h= 6\text{ cm}$</li>
+                    <li>$\dfrac{dh}{dt} = 1\text{ cm/det}$</li>
+                    <li>$r = 10\text{ cm}$</li>
+                    <li>$\dfrac{dr}{dt} = -1\text{ cm/det}$ (berkurang)</li>
+                  </ul>
+                  Maka laju perubahan volume silinder:
+                  \begin{align*}
+                    \frac{dV}{dt}&=\pi r\left(2h\frac{dr}{dt}+r\frac{dh}{dt}\right)\\
+                    &=\pi \cdot 10\left(2(6)(-1)+10(1)\right)\\
+                    &=10\pi(-12+10)\\
+                    &=10\pi(-2)\\
+                    &=-20\pi\text{ cm}^3\text{/det}
+                  \end{align*}
+                  Dengan demikian, volume silinder berkurang dengan laju $20\pi\text{ cm}^3\text{/det}$ pada saat itu.
+                </li>
+              </ol>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="dfn-box latihan">
+        <div class="dfn-header">Latihan!</div>
+        <div class="dfn-content">
+          <div class="latihan-box">
+            <div class="evaluation-label"><span>EAS 2023/2024</span></div>
+            <div class="soal-latihan">
+              Roket naik vertikal dan dipantau oleh stasiun radar yang terletak $10\text{ km}$ dari landasan peluncuran. Berapa cepat roket naik jika tingginya $6\text{ km}$ dan jaraknya dari stasiun radar bertambah dengan laju $3000\text{ km/jam}$?
+            </div>
+            <div class="answer-container" style="--hint: --H1">
+              Jawab:
+              <math-field class="answer" style="--math-field: --M1"></math-field>
+              <div class="hint">
+                <button class="hint-button">
+                  <svg viewBox="0 0 500 500" width="30" height="30">
+                    <path fill="currentColor" d="M250,50 C167,50 100,117 100,200 C100,255 130,303 175,329 L175,375 C175,389 186,400 200,400 L300,400 C314,400 325,389 325,375 L325,329 C370,303 400,255 400,200 C400,117 333,50 250,50 Z"/>
+                  </svg>
+                </button>
+                <dialog class="hint-content" style="--hint: --H1">
+                  Gunakan teorema Pythagoras $z^2 = x^2 + y^2$ lalu turunkan kedua ruas terhadap waktu $t$.
+                </dialog>
+              </div>
+            </div>
+            <details class="jawaban-latihan hidden">
+              <summary>Lihat Solusi</summary>
+              <div class="solution-step">
+                Misalkan jarak horizontal stasiun radar ke landasan peluncuran adalah $x$, ketinggian roket adalah $y$, dan jarak stasiun radar ke roket adalah $z$.
+                <div style="text-align: center; margin: 15px 0;">
+                  <img src="img/5.1.1.svg" alt="Gambar 5.1.1" class="illust" style="max-width: 400px; width: 80%;" />
+                </div>
+                Diketahui $x=10\text{ km}$ (tetap, sehingga $\frac{dx}{dt}=0$), $y=6\text{ km}$, dan $\frac{dz}{dt}=3000\text{ km/jam}$.
+                <br />
+                Dari teorema Pythagoras:
+                $$z^2 = x^2 + y^2 \implies z^2 = 10^2 + 6^2 = 136 \implies z = \sqrt{136} = 2\sqrt{34}\text{ km}$$
+                Diferensialkan terhadap waktu:
+                \begin{align*}
+                  2z\frac{dz}{dt} &= 2x\frac{dx}{dt} + 2y\frac{dy}{dt}\\
+                  2(2\sqrt{34})(3000) &= 2(10)(0) + 2(6)\frac{dy}{dt}\\
+                  12000\sqrt{34} &= 12\frac{dy}{dt}\\
+                  \frac{dy}{dt} &= 1000\sqrt{34}\text{ km/jam}
+                \end{align*}
+                Jadi, roket naik dengan laju $\boxed{1000\sqrt{34}}\text{ km/jam}$.
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="dfn-content">
+          <div class="latihan-box">
+            <div class="evaluation-label"><span>EAS 2023/2024</span></div>
+            <div class="soal-latihan">
+              Tangki air berbentuk kerucut terbalik dengan jari-jari alas $12\text{ m}$ dan tinggi $30\text{ m}$. Jika air mengalir ke dalam tangki dengan laju $24\text{ m}^3\text{/menit}$, berapa cepat kedalaman air bertambah pada saat kedalaman air $20\text{ m}$?
+            </div>
+            <div class="answer-container" style="--hint: --H2">
+              Jawab:
+              <math-field class="answer" style="--math-field: --M2"></math-field>
+              <div class="hint">
+                <button class="hint-button">
+                  <svg viewBox="0 0 500 500" width="30" height="30">
+                    <path fill="currentColor" d="M250,50 C167,50 100,117 100,200 C100,255 130,303 175,329 L175,375 C175,389 186,400 200,400 L300,400 C314,400 325,389 325,375 L325,329 C370,303 400,255 400,200 C400,117 333,50 250,50 Z"/>
+                  </svg>
+                </button>
+                <dialog class="hint-content" style="--hint: --H2">
+                  Gunakan kesebangunan segitiga untuk menyatakan $r'$ dalam $h'$, kemudian substitusikan ke rumus volume kerucut $V = \frac{1}{3}\pi (r')^2 h'$.
+                </dialog>
+              </div>
+            </div>
+            <details class="jawaban-latihan hidden">
+              <summary>Lihat Solusi</summary>
+              <div class="solution-step">
+                Diberikan tangki kerucut dengan $r=12\text{ m}$, $h=30\text{ m}$, dan laju pertambahan volume $\frac{dV'}{dt} = 24\text{ m}^3\text{/menit}$.
+                <div style="display: flex; justify-content: center; gap: 20px; margin: 15px 0; flex-wrap: wrap;">
+                  <img src="img/5.1.2.svg" alt="Gambar 5.1.2" class="illust" style="max-width: 200px;" />
+                  <img src="img/5.1.3.svg" alt="Gambar 5.1.3" class="illust" style="max-width: 200px;" />
+                </div>
+                Berdasarkan kesebangunan:
+                $$\frac{r'}{r} = \frac{h'}{h} \implies r' = \frac{12}{30}h' = \frac{2}{5}h'$$
+                Substitusikan ke volume air:
+                $$V' = \frac{1}{3}\pi (r')^2 h' = \frac{1}{3}\pi \left(\frac{2}{5}h'\right)^2 h' = \frac{4}{75}\pi (h')^3$$
+                Diferensialkan terhadap waktu:
+                $$\frac{dV'}{dt} = \frac{4}{25}\pi (h')^2 \frac{dh'}{dt}$$
+                Saat $h' = 20\text{ m}$:
+                \begin{align*}
+                  24 &= \frac{4}{25}\pi (20)^2 \frac{dh'}{dt}\\
+                  24 &= 64\pi \frac{dh'}{dt}\\
+                  \frac{dh'}{dt} &= \frac{24}{64\pi} = \frac{3}{8\pi}\text{ m/menit}
+                \end{align*}
+                Jadi, laju pertambahan kedalaman air adalah $\boxed{\dfrac{3}{8\pi}}\text{ m/menit}$.
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <button id="submitAnswer">Cek Jawaban</button>
+        <div id="loading" class="hidden"></div>
+      </div>
+    </main>
+
+    <script type="module">
+      import { setupQuiz } from "../../Js/quiz-checker.js";
+      import "//unpkg.com/@cortex-js/compute-engine";
+
+      const ce = MathfieldElement.computeEngine;
+      const correctAnswers = [
+        ce.parse("1000\\sqrt{34}"),
+        ce.parse("\\frac{3}{8\\pi}")
+      ];
+
+      setupQuiz(correctAnswers, {
+        0: (el, ce) => {
+          const val = (el.value || "").replace(/\s/g, "");
+          return val.includes("1000\\sqrt{34}") || val.includes("1000\\sqrt{136}/2") || (el.expression && el.expression.isSame(ce.parse("1000\\sqrt{34}")));
+        },
+        1: (el, ce) => {
+          const val = (el.value || "").replace(/\s/g, "");
+          return val.includes("\\frac{3}{8\\pi}") || val.includes("3/(8\\pi)") || (el.expression && el.expression.isSame(ce.parse("\\frac{3}{8\\pi}")));
+        }
+      });
+    </script>
+  </body>
+</html>

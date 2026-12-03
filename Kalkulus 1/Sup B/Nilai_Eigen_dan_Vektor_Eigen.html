@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- shortcut icon -->
+    <link
+      rel="shortcut icon"
+      href="https://www.its.ac.id/pendidikan/wp-content/themes/UnitITS/assets/img/favicon.png"
+    />
+
+    <!-- custom css file -->
+    <link rel="stylesheet" href="../../style/learn.css" />
+
+    <title>Kalkulus 1</title>
+
+    <!-- font awesome for logo FB, IG, etc-->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+
+    <!-- katex for equation -->
+    <script type="text/javascript">
+      document.addEventListener("DOMContentLoaded", function () {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false },
+            { left: "\\[", right: "\\]", display: true },
+            {
+              left: "\\begin{equation*}",
+              right: "\\end{equation*}",
+              display: true,
+            },
+            {
+              left: "\\begin{equation}",
+              right: "\\end{equation}",
+              display: true,
+            },
+            { left: "\\begin{align}", right: "\\end{align}", display: true },
+            { left: "\\begin{align*}", right: "\\end{align*}", display: true },
+          ],
+          throwOnError: false,
+        });
+      });
+    </script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css"
+      crossorigin="anonymous"
+    />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"
+      crossorigin="anonymous"
+      onload="renderMathInElement(document.body);"
+    ></script>
+
+    <!-- math input -->
+    <script src="https://unpkg.com/mathlive"></script>
+
+    <script
+      type="text/javascript"
+      src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.2.3/purify.min.js"
+    ></script>
+  </head>
+  <body>
+    <nav class="sidebar hidden-nav" id="sidebar"></nav>
+    <header id="header"></header>
+    <script type="text/javascript" src="../../Js/import.js" defer></script>
+
+    <div class="progress-container">
+      <div class="progress-bar" id="myBar"></div>
+    </div>
+
+    <main class="content" id="main-content">
+      <h2 class="judul-bab-container">
+        <section class="no-subbab">B.5</section>
+        <span class="judul-bab">Nilai Eigen dan Vektor Eigen</span>
+      </h2>
+
+      <div class="dfn-box definisi">
+        <div class="dfn-header">Definisi Nilai Eigen dan Vektor Eigen</div>
+        <div class="dfn-content">
+          Jika $A$ adalah matriks persegi berukuran $n \times n$, maka vektor tak nol $\vec{x} \in \mathbb{R}^n$ disebut <b>vektor eigen</b> dari $A$ apabila terdapat skalar $\lambda \in \mathbb{R}$ sedemikian hingga:
+          $$A\vec{x} = \lambda \vec{x}$$
+          Skalar $\lambda$ disebut <b>nilai eigen</b> dari $A$, dan $\vec{x}$ adalah vektor eigen yang bersesuaian dengan $\lambda$.
+        </div>
+      </div>
+
+      <h3 class="subtitle">Persamaan Karakteristik</h3>
+      <p>
+        Persamaan $A\vec{x} = \lambda\vec{x}$ dapat dituliskan sebagai $(\lambda I - A)\vec{x} = \vec{0}$ atau $(A - \lambda I)\vec{x} = \vec{0}$.
+        <br />
+        Agar persamaan homogen ini memiliki solusi non-trivial ($\vec{x} \neq \vec{0}$), haruslah determinan matriks koefisiennya bernilai nol:
+        $$\det(A - \lambda I) = 0$$
+        Persamaan polinomial ini dinamakan <b>persamaan karakteristik</b> dari matriks $A$.
+      </p>
+
+      <div class="dfn-box latihan">
+        <div class="dfn-header">Latihan!</div>
+        <div class="dfn-content">
+          <div class="latihan-box">
+            <div class="evaluation-label"><span>Latihan Mandiri</span></div>
+            <div class="soal-latihan">
+              Diberikan matriks $A = \begin{pmatrix} 2 & 1 \\ 2 & 3 \end{pmatrix}$. Tentukan himpunan nilai eigen dari matriks $A$.
+            </div>
+            <div class="answer-container" style="--hint: --H1">
+              Jawab:
+              <math-field class="answer" style="--math-field: --M1"></math-field>
+              <div class="hint">
+                <button class="hint-button">
+                  <svg viewBox="0 0 500 500" width="30" height="30">
+                    <path fill="currentColor" d="M250,50 C167,50 100,117 100,200 C100,255 130,303 175,329 L175,375 C175,389 186,400 200,400 L300,400 C314,400 325,389 325,375 L325,329 C370,303 400,255 400,200 C400,117 333,50 250,50 Z"/>
+                  </svg>
+                </button>
+                <dialog class="hint-content" style="--hint: --H1">
+                  Hitung determinan $\det(A - \lambda I) = (2-\lambda)(3-\lambda) - 2 = 0$.
+                </dialog>
+              </div>
+            </div>
+            <details class="jawaban-latihan hidden">
+              <summary>Lihat Solusi</summary>
+              <div class="solution-step">
+                Persamaan karakteristik:
+                \begin{align*}
+                  \det(A - \lambda I) = \begin{vmatrix} 2-\lambda & 1 \\ 2 & 3-\lambda \end{vmatrix} &= 0\\
+                  (2-\lambda)(3-\lambda) - 2 &= 0\\
+                  \lambda^2 - 5\lambda + 4 &= 0\\
+                  (\lambda - 1)(\lambda - 4) &= 0
+                \end{align*}
+                Maka nilai eigen adalah $\lambda = 1$ dan $\lambda = 4$, ditulis $\boxed{\{1, 4\}}$.
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <button id="submitAnswer">Cek Jawaban</button>
+        <div id="loading" class="hidden"></div>
+      </div>
+    </main>
+
+    <script type="module">
+      import { setupQuiz } from "../../Js/quiz-checker.js";
+      import "//unpkg.com/@cortex-js/compute-engine";
+
+      const ce = MathfieldElement.computeEngine;
+      const correctAnswers = [
+        ce.parse("\\{1, 4\\}")
+      ];
+
+      setupQuiz(correctAnswers, {
+        0: (el, ce) => {
+          const val = (el.value || "").replace(/\s/g, "");
+          return val === "\\{1,4\\}" || val === "\\{4,1\\}" || val === "1,4" || val === "4,1" || (val.includes("1") && val.includes("4"));
+        }
+      });
+    </script>
+  </body>
+</html>

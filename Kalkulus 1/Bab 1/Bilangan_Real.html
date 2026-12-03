@@ -825,67 +825,47 @@
         <div id="loading" class="hidden"></div>
       </div>
     </main>
-    <script type="module">
-      import "//unpkg.com/mathlive?module";
-      import "//unpkg.com/@cortex-js/compute-engine";
-
+            <script type="module">
+      import { setupQuiz } from "../../Js/quiz-checker.js";
       const ce = MathfieldElement.computeEngine;
 
-      const answerButton = document.getElementById("submitAnswer");
-      const answerElements = document.querySelectorAll(".answer");
-      const bgColorAnswer = answerElements[0].style.backgroundColor;
-      const borderColorAnswer = answerElements[0].style.borderColor;
-
-      const correctAnswers = [
-        ce.parse("\\left\\lbrace x\\le\\frac94\\right\\rbrace"),
-        ce.parse("\\left\\lbrace x>\\frac13\\right\\rbrace"),
-      ];
-
-      answerButton.addEventListener("click", () => {
-        answerElements.forEach((answerElement) => {
-          answerElement.style.backgroundColor = bgColorAnswer;
-          answerElement.style.borderColor = borderColorAnswer;
-        });
-        answerElements.forEach((answerElement, index) => {
-          let studentInput = answerElement.expression;
-          const expectedAnswer = correctAnswers[index];
-
-          if (
-            index == 0 &&
-            (answerElement.value ===
-              "\\left(-\\infty,\\frac94\\right\\rbrack" ||
-              answerElement.value === "(-\\infty,\\frac94\\rbrack" ||
-              answerElement.value === "\\left(-\\infty,\\9/4\\right\\rbrack" ||
-              answerElement.value === "(-\\infty,\\9/4\\rbrack")
-          ) {
-            studentInput = expectedAnswer;
-          }
-
-          if (
-            studentInput.isSame(ce.parse("\\left(\\frac13,+\\infty\\right)"))
-          ) {
-            studentInput = expectedAnswer;
-          }
-
-          const loading = document.getElementById("loading");
-          const feedback = document.querySelectorAll(".jawaban-latihan");
-
-          loading.classList.remove("hidden");
-
-          setTimeout(() => {
-            loading.classList.add("hidden");
-            feedback.forEach((el) => {
-              el.classList.remove("hidden");
-            });
-            if (!studentInput.isSame(expectedAnswer)) {
-              answerElement.style.backgroundColor = "rgba(255, 192, 203, 0.5)";
-              answerElement.style.borderColor = "red";
-            } else {
-              answerElement.style.backgroundColor = "rgba(172, 255, 47, 0.5)";
-              answerElement.style.borderColor = "green";
-            }
-          }, 2000);
-        });
+      setupQuiz([
+        [
+          ce.parse("\\left\\lbrace x\\le\\frac94\\right\\rbrace"),
+          ce.parse("(-\\infty,\\frac{9}{4}]"),
+        ],
+        [
+          ce.parse("\\left\\lbrace x>\\frac13\\right\\rbrace"),
+          ce.parse("(\\frac{1}{3},+\\infty)"),
+          ce.parse("(\\frac{1}{3},\\infty)"),
+        ],
+      ], {
+        0: (el, ce) => {
+          const val = (el.value || "").replace(/\s/g, "");
+          return (
+            val === "\\left(-\\infty,\\frac94\\right\\rbrack" ||
+            val === "(-\\infty,\\frac94\\rbrack" ||
+            val === "(-\\infty,\\frac{9}{4}]" ||
+            val === "(-\\infty,9/4]" ||
+            (el.expression && (
+              el.expression.isSame(ce.parse("\\left\\lbrace x\\le\\frac94\\right\\rbrace")) ||
+              el.expression.isSame(ce.parse("x\\le\\frac94"))
+            ))
+          );
+        },
+        1: (el, ce) => {
+          const val = (el.value || "").replace(/\s/g, "");
+          return (
+            val === "\\left(\\frac13,+\\infty\\right)" ||
+            val === "(\\frac{1}{3},+\\infty)" ||
+            val === "(1/3,+\\infty)" ||
+            val === "(1/3,\\infty)" ||
+            (el.expression && (
+              el.expression.isSame(ce.parse("\\left\\lbrace x>\\frac13\\right\\rbrace")) ||
+              el.expression.isSame(ce.parse("x>\\frac13"))
+            ))
+          );
+        }
       });
     </script>
   </body>

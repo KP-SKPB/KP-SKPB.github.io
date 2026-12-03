@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- shortcut icon -->
+    <link
+      rel="shortcut icon"
+      href="https://www.its.ac.id/pendidikan/wp-content/themes/UnitITS/assets/img/favicon.png"
+    />
+
+    <!-- custom css file -->
+    <link rel="stylesheet" href="../../style/learn.css" />
+
+    <title>Kalkulus 1</title>
+
+    <!-- font awesome for logo FB, IG, etc-->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+
+    <!-- katex for equation -->
+    <script type="text/javascript">
+      document.addEventListener("DOMContentLoaded", function () {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false },
+            { left: "\\[", right: "\\]", display: true },
+            {
+              left: "\\begin{equation*}",
+              right: "\\end{equation*}",
+              display: true,
+            },
+            {
+              left: "\\begin{equation}",
+              right: "\\end{equation}",
+              display: true,
+            },
+            { left: "\\begin{align}", right: "\\end{align}", display: true },
+            { left: "\\begin{align*}", right: "\\end{align*}", display: true },
+          ],
+          throwOnError: false,
+        });
+      });
+    </script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css"
+      crossorigin="anonymous"
+    />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"
+      crossorigin="anonymous"
+      onload="renderMathInElement(document.body);"
+    ></script>
+
+    <!-- math input -->
+    <script src="https://unpkg.com/mathlive"></script>
+
+    <script
+      type="text/javascript"
+      src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.2.3/purify.min.js"
+    ></script>
+  </head>
+  <body>
+    <nav class="sidebar hidden-nav" id="sidebar"></nav>
+    <header id="header"></header>
+    <script type="text/javascript" src="../../Js/import.js" defer></script>
+
+    <div class="progress-container">
+      <div class="progress-bar" id="myBar"></div>
+    </div>
+
+    <main class="content" id="main-content">
+      <h2 class="judul-bab-container">
+        <section class="no-subbab">6.5</section>
+        <span class="judul-bab">Teorema Fundamental Kalkulus Pertama</span>
+      </h2>
+
+      <div class="dfn-box teorema">
+        <div class="dfn-header">Teorema Fundamental Kalkulus Pertama</div>
+        <div class="dfn-content">
+          Jika $f$ kontinu pada $[a, b]$ dan $F$ adalah antiturunan dari $f$ pada $[a, b]$, maka:
+          $$\int_a^b f(x)\,dx = F(b) - F(a)$$
+        </div>
+      </div>
+
+      <p>
+        Hubungan antara integral tak-tentu dan integral tertentu:
+        $$\int_a^b f(x)\,dx = \left[F(x) + C\right]_a^b = \left[\int f(x)\,dx\right]_a^b$$
+        Konstanta $C$ tidak memengaruhi hasil perhitungan karena $C - C = 0$, sehingga cukup dituliskan sebagai $[F(x)]_a^b$.
+      </p>
+
+      <h3 class="subtitle">Teorema Nilai Rata-Rata untuk Integral</h3>
+      <div class="dfn-box teorema">
+        <div class="dfn-header">Teorema Nilai Rata-Rata untuk Integral</div>
+        <div class="dfn-content">
+          Jika $f$ kontinu pada interval tertutup $[a, b]$, maka terdapat sekurang-kurangnya satu bilangan $x^*$ dalam $[a, b]$ sedemikian hingga:
+          $$\int_a^b f(x)\,dx = f(x^*)(b - a)$$
+        </div>
+      </div>
+
+      <div class="dfn-box definisi">
+        <div class="dfn-header">Definisi Nilai Rata-Rata Fungsi</div>
+        <div class="dfn-content">
+          Jika $f$ terintegralkan pada $[a, b]$, maka nilai rata-rata dari $f$ pada $[a, b]$ didefinisikan dengan:
+          $$f_{\text{rata}} = \frac{1}{b - a}\int_a^b f(x)\,dx$$
+        </div>
+      </div>
+
+      <div class="dfn-box contoh">
+        <div class="dfn-header">Contoh 1</div>
+        <div class="dfn-content">
+          Dapatkan $f_{\text{rata}}$ dari $f(x) = 2x$ pada interval $[0, 4]$ dan carilah suatu titik $x^*$ sedemikian hingga $f(x^*) = f_{\text{rata}}$.
+          <details class="solution">
+            <summary>Pembahasan</summary>
+            <div class="solution-step">
+              Diketahui $f(x) = 2x$ pada $[0, 4]$ dengan $a=0$ dan $b=4$.
+              \begin{align*}
+                f_{\text{rata}} &= \frac{1}{4 - 0}\int_0^4 2x\,dx = \frac{1}{4}\left[x^2\right]_0^4 = \frac{1}{4}(16 - 0) = 4
+              \end{align*}
+              Mencari titik $x^*$:
+              $$f(x^*) = f_{\text{rata}} \implies 2x^* = 4 \implies x^* = 2$$
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="dfn-box contoh">
+        <div class="dfn-header">Contoh 2 (EAS 2018)</div>
+        <div class="dfn-content">
+          Hitung integral tertentu:
+          $$\int_0^1 x(x + \sqrt{x})\,dx$$
+          <details class="solution">
+            <summary>Pembahasan</summary>
+            <div class="solution-step">
+              Sederhanakan integran:
+              $$\int_0^1 (x^2 + x^{3/2})\,dx = \left[\frac{1}{3}x^3 + \frac{2}{5}x^{5/2}\right]_0^1 = \left(\frac{1}{3} + \frac{2}{5}\right) - 0 = \frac{11}{15}$$
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="dfn-box latihan">
+        <div class="dfn-header">Latihan!</div>
+        <div class="dfn-content">
+          <div class="latihan-box">
+            <div class="evaluation-label"><span>Latihan Mandiri</span></div>
+            <div class="soal-latihan">
+              Dapatkan nilai rata-rata $f_{\text{rata}}$ dari fungsi $f(x) = x^2$ pada interval $[0, 2]$.
+            </div>
+            <div class="answer-container" style="--hint: --H1">
+              Jawab:
+              <math-field class="answer" style="--math-field: --M1"></math-field>
+              <div class="hint">
+                <button class="hint-button">
+                  <svg viewBox="0 0 500 500" width="30" height="30">
+                    <path fill="currentColor" d="M250,50 C167,50 100,117 100,200 C100,255 130,303 175,329 L175,375 C175,389 186,400 200,400 L300,400 C314,400 325,389 325,375 L325,329 C370,303 400,255 400,200 C400,117 333,50 250,50 Z"/>
+                  </svg>
+                </button>
+                <dialog class="hint-content" style="--hint: --H1">
+                  Gunakan rumus $f_{\text{rata}} = \frac{1}{b-a}\int_a^b f(x)\,dx$.
+                </dialog>
+              </div>
+            </div>
+            <details class="jawaban-latihan hidden">
+              <summary>Lihat Solusi</summary>
+              <div class="solution-step">
+                \begin{align*}
+                  f_{\text{rata}} &= \frac{1}{2 - 0}\int_0^2 x^2\,dx = \frac{1}{2}\left[\frac{1}{3}x^3\right]_0^2 = \frac{1}{6}(8) = \frac{4}{3}
+                \end{align*}
+                Jadi, nilai rata-rata fungsi adalah $\boxed{\dfrac{4}{3}}$ (dan titik $x^* = \dfrac{2}{\sqrt{3}} = \dfrac{2}{3}\sqrt{3}$).
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="dfn-content">
+          <div class="latihan-box">
+            <div class="evaluation-label"><span>EAS 2021</span></div>
+            <div class="soal-latihan">
+              Selesaikan integral tertentu yang melibatkan nilai mutlak:
+              $$\int_0^{2\pi} |\cos x|\,dx$$
+            </div>
+            <div class="answer-container" style="--hint: --H2">
+              Jawab:
+              <math-field class="answer" style="--math-field: --M2"></math-field>
+              <div class="hint">
+                <button class="hint-button">
+                  <svg viewBox="0 0 500 500" width="30" height="30">
+                    <path fill="currentColor" d="M250,50 C167,50 100,117 100,200 C100,255 130,303 175,329 L175,375 C175,389 186,400 200,400 L300,400 C314,400 325,389 325,375 L325,329 C370,303 400,255 400,200 C400,117 333,50 250,50 Z"/>
+                  </svg>
+                </button>
+                <dialog class="hint-content" style="--hint: --H2">
+                  Pecah interval $[0, 2\pi]$ menjadi tiga bagian: $[0, \pi/2]$, $[\pi/2, 3\pi/2]$, dan $[3\pi/2, 2\pi]$ berdasarkan tanda $\cos x$.
+                </dialog>
+              </div>
+            </div>
+            <details class="jawaban-latihan hidden">
+              <summary>Lihat Solusi</summary>
+              <div class="solution-step">
+                Nilai mutlak cosinus:
+                $$|\cos x| = \begin{cases} \cos x, & x \in [0, \pi/2] \cup [3\pi/2, 2\pi] \\ -\cos x, & x \in (\pi/2, 3\pi/2) \end{cases}$$
+                Maka:
+                \begin{align*}
+                  \int_0^{2\pi} |\cos x|\,dx &= \int_0^{\pi/2}\cos x\,dx + \int_{\pi/2}^{3\pi/2}(-\cos x)\,dx + \int_{3\pi/2}^{2\pi}\cos x\,dx\\
+                  &= [\sin x]_0^{\pi/2} + [-\sin x]_{\pi/2}^{3\pi/2} + [\sin x]_{3\pi/2}^{2\pi}\\
+                  &= (1 - 0) + (-(-1) - (-1)) + (0 - (-1)) = 1 + 2 + 1 = 4
+                \end{align*}
+                Jadi, hasil integralnya adalah $\boxed{4}$.
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <button id="submitAnswer">Cek Jawaban</button>
+        <div id="loading" class="hidden"></div>
+      </div>
+    </main>
+
+    <script type="module">
+      import { setupQuiz } from "../../Js/quiz-checker.js";
+      import "//unpkg.com/@cortex-js/compute-engine";
+
+      const ce = MathfieldElement.computeEngine;
+      const correctAnswers = [
+        ce.parse("\\frac{4}{3}"),
+        ce.parse("4")
+      ];
+
+      setupQuiz(correctAnswers, {
+        0: (el, ce) => {
+          const val = (el.value || "").replace(/\s/g, "");
+          return val.includes("4/3") || val.includes("\\frac{4}{3}") || (el.expression && el.expression.isSame(ce.parse("\\frac{4}{3}")));
+        },
+        1: (el, ce) => {
+          const val = (el.value || "").trim();
+          return val === "4";
+        }
+      });
+    </script>
+  </body>
+</html>

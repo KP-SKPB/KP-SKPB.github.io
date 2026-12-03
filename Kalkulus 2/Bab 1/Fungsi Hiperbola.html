@@ -1,170 +1,89 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- custom css file -->
-    <link rel="stylesheet" href="../../styles/Subbab.css">
+    <link
+      rel="shortcut icon"
+      href="https://www.its.ac.id/pendidikan/wp-content/themes/UnitITS/assets/img/favicon.png"
+    />
+    <link rel="stylesheet" href="../../style/learn.css" />
+    <title>Kalkulus 2</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
 
-    <link rel="icon" type="image/png" href="../images/logo.png">
-
-    <title>Kalkulus II</title>
-
-    <!-- font awesome for logo FB, IG, etc-->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-
-    <link rel="icon" type="image/png" href="../../images/logo.png">
-    <!-- jquery cdn link  -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-    <!-- custom js file -->
-    <script type="text/javascript" src="../../jscript/learn.js" defer></script>
-    <!-- mathjax for equation -->
-    <script id="MathJax-script" async
-          src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    <!-- math input -->
+    <script type="text/javascript">
+      document.addEventListener("DOMContentLoaded", function () {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false },
+            { left: "\\[", right: "\\]", display: true },
+            { left: "\\begin{equation*}", right: "\\end{equation*}", display: true },
+            { left: "\\begin{equation}", right: "\\end{equation}", display: true },
+            { left: "\\begin{align}", right: "\\end{align}", display: true },
+            { left: "\\begin{align*}", right: "\\end{align*}", display: true },
+          ],
+          throwOnError: false,
+        });
+      });
+    </script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css"
+      integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib"
+      crossorigin="anonymous"
+    />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"
+      integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"
+      integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh"
+      crossorigin="anonymous"
+      onload="renderMathInElement(document.body);"
+    ></script>
     <script src="https://unpkg.com/mathlive"></script>
+    <script
+      type="text/javascript"
+      src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.2.3/purify.min.js"
+    ></script>
+  </head>
+  <body>
+    <nav class="sidebar hidden-nav" id="sidebar"></nav>
+    <header id="header"></header>
+    <script type="text/javascript" src="../../Js/import2.js" defer></script>
 
-    <style>
-      body {
-        background-image: url(../images/Rectorate\ of\ ITS.jpg);
-        background-size: cover;
-        background-attachment: fixed;
-        background-repeat: no-repeat;
-        background-position: center;
-        z-index: -1;
-      }
-
-      
-    </style>
-    
-</head>
-<body>
-  <!-- <header>RANGKUMAN MATERI BAB </header> -->
-    <!-- MENU SIDEBAR -->
-
-        <nav class="sidebar">
-      <ol id="menu">
-        <div id="sidebar-btn">
-          <span class="logo" title="Beranda"><a href="../Kalkulus_2.html"> KALKULUS II</a></span>
-          <button onclick="toggleSidebar()" id="toggle-btn" title="fullscreen">
-            <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill=""><path d="m313-480 155 156q11 11 11.5 27.5T468-268q-11 11-28 11t-28-11L228-452q-6-6-8.5-13t-2.5-15q0-8 2.5-15t8.5-13l184-184q11-11 27.5-11.5T468-692q11 11 11 28t-11 28L313-480Zm264 0 155 156q11 11 11.5 27.5T732-268q-11 11-28 11t-28-11L492-452q-6-6-8.5-13t-2.5-15q0-8 2.5-15t8.5-13l184-184q11-11 27.5-11.5T732-692q11 11 11 28t-11 28L577-480Z"/></svg>
-          </button>
-        </div>
-        <li class="active" id="size">
-          <a>
-            <button onclick="toggleSubMenu(this.parentElement)" class="dropdown-btn">
-              <span class="link-text" id="bold" title="1. Fungsi Transenden">[1] Fungsi Transenden</span>
-            </button>
-          </a>
-          <ol class="sub-menu">
-            <div>
-              <li><a href="../Bab 1/1F Eksponen dan Log.html">Fungsi Eksponensial dan Logaritma</a></li>
-              <li><a href="../Bab 1/2F Invers n Trigono.html">Fungsi Invers Trigonometri</a></li>
-              <li><a href="../Bab 1/Fungsi Hiperbola.html">Fungsi Hiperbola</a></li>
-            </div>
-            </ol>
-        </li>
-        <li class="active" id="size">
-          <a>
-            <button onclick="toggleSubMenu(this)" class="dropdown-btn">
-              <span class="link-text" id="bold" title="2. Teknik Integrasi">[2] Teknik Integrasi</span>
-            </button>
-          </a>
-          <ol class="sub-menu">
-            <div>
-            <li><a href="../Bab 2/1Integrasi Parsial dan Integrasi Fungsi Trigonometri.html">Integrasi Parsial dan Interaksi <br> Fungsi Trigonometri</a></li>
-            <li><a href="../Bab 2/Integrasi Fungsi Rasional dan Pecahan Rasional.html">Integrasi Fungsi Rasional <br> dan Pecahan Rasional</a></li>
-            <li><a href="../Bab 2/Teknik-teknik integrasi yang lalu.html">Teknik-teknik integrasi <br>yang lalu</a></li>
-            </div>
-          </ol>
-        </li>
-        <li class="active" id="size">
-          <a>
-            <button onclick="toggleSubMenu(this)" class="dropdown-btn">
-              <span class="link-text" id="bold" title="3. Integrasi Numerik Integrasi Tak Wajar" >[3] Integrasi Numerik <br>dan Integrasi Tak Wajar</span>
-            </button>
-          </a>
-          <ol class="sub-menu">
-            <div>
-            <li><a href="../Bab 3/Integrasi Numerik.html">Integrasi Numerik</a></li>
-            <li><a href="../Bab 3/Integrasi Tak Wajar.html">Integrasi Tak Wajar</a></li>
-            <li><a href="../Bab 3/Limit Bentuk Tak Tentu.html">Limit Bentuk Tak Tentu</a></li>
-            </div>
-          </ol>
-        </li>
-        <li class="active" id="size">
-          <a>
-            <button onclick="toggleSubMenu(this)" class="dropdown-btn">
-              <span class="link-text" id="bold" title="4. Aplikasi Integral Tertentu">[4] Aplikasi Integral Tertentu</span>
-            </button>
-          </a>
-          <ol class="sub-menu">
-            <div>
-            <li><a href="../Bab 4/1Luas antara Dua Kurva.html">Luas antara Dua Kurva</a></li>
-            <li><a href="../Bab 4/2Menghitung Volume Benda Putar.html">Menghitung Volume Benda Putar</a></li>
-            <li><a href="../Bab 4/3Panjang suatu Kurva.html">Panjang Suatu Kurva</a></li>
-            <li><a href="../Bab 4/4Luas Permukaan Benda Putar.html">Luas Permukaan Benda Putar</a></li>
-            <li><a href="../Bab 4/Titik Berat (Pusat Massa dan Centroid).html">Titik Berat (Pusat Massa <br>dan Centroid)</a></li>
-            </div>
-          </ol>
-        </li>
-        <li class="active" id="size">
-          <a>
-            <button onclick="toggleSubMenu(this)" class="dropdown-btn">
-              <span class="link-text" id="bold" title="5. Persamaan Parametrik dan Koordinat Kutub">[5] Persamaan Parametrik <br>dan Koordinat Kutub</span>
-            </button>
-          </a>
-          <ol class="sub-menu">
-            <div>
-              <li><a href="../Bab 5/1Persamaan Parametrik.html">Persamaan Parametrik</a></li>
-              <li><a href="../Bab 5/2Koordinat Kutub.html">Koordinat Kutub</a></li>
-              <li><a href="../Bab 5/3Grafik dalam Koordinat Kutub.html">Grafik dalam Koordinat Kutub</a></li>
-              <li><a href="../Bab 5/4Luas dan Volume dalam Koordinat Kutub.html">Luas dan Volume dalam <br>Koordinat Kutub</a></li>
-              <li><a href="../Bab 5/Garis Singgung dan Panjang Busur di Koordinat Kutub.html">Garis Singgung dan Panjang <br> Busur di Koordinat Kutub</a></li>
-            </div>
-          </ol>
-        </li>
-        <li class="active" id="size">
-          <a>
-            <button onclick="toggleSubMenu(this)" class="dropdown-btn">
-              <span class="link-text" id="bold" title="6. Barisan dan Deret">[6] Barisan dan Deret</span>
-            </button>
-          </a>
-          <ol class="sub-menu">
-            <div>
-              <li><a href="../Bab 6/1Barisan Tak Hingga.html">Barisan Tak Hingga</a></li>
-              <li><a href="../Bab 6/2Deret Tak Hingga.html">Deret Tak Hingga</a></li>
-              <li><a href="../Bab 6/3Uji Konvergensi.html">Uji Konvergensi</a></li>
-              <li><a href="../Bab 6/Deret Pangkat, Deret Taylor dan Mclaurin.html">Deret Pangkat; Deret Taylor <br> dan Mclaurin</a></li>
-              <li><a href="../Bab 6/Diferensiasi dan Integrasi Deret Pangkat.html">Diferensiasi dan Integrasi <br> Deret Pangkat</a></li>
-            </div>
-          </ol>
-        </li>
-        <li><a href="../../mainWeb/Web.html" title="Beranda SKPB" id="Back">Kembali</a></li>
-      </ol>
-    </nav>
-   <main class="content">
-      <h1 style="display: flex; justify-content: left; font-family:Verdana;"> <u>BAB 1 : FUNGSI TRANSENDEN</u></h1><br>
-      <h2 style="display: flex; justify-content: left; font-family:Arial;">1.3 Fungsi Hiperbolik</h2> <br>
-
-    <div id="home">
-      <h2 style="display: flex; justify-content: center;">A) Rangkuman Materi</h2> <br>
-        <p style="font-size: 118%;"><b>1 Definisi Fungsi Hiperbolik</b> </p>
-    <div class="dfn-box definisi">
-      <div class="dfn-header">
-        Definisi 1.1</div>
-      <div class="dfn-content"> 
-        Fungsi sinus hiperbolik dan cosinus hiperbolik, masing-masing dinotasikan dengan \(\sinh\) dan \(\cosh\), dan didefinisikan dengan        
-        <p style="text-align: center;">\( \sinh x= \frac{e^x-e^{-x}}{2} \) &nbsp; \(\cosh x = \frac{e^x+e^{-x}}{2}\)</p>
-
-      </div>
+    <div class="progress-container">
+      <div class="progress-bar" id="myBar"></div>
     </div>
-   <br>
-<p style="font-size: 118%;"><b>2 Kesamaan Hiperbolik</b> </p>
 
+    <main class="content" id="main-content">
+      <h2 class="judul-bab-container">
+        <section class="no-subbab">1.3</section>
+        <span class="judul-subbab">Fungsi Hiperbolik</span>
+      </h2>
+
+      <div id="home">
+        <p style="font-size: 118%;"><b>1 Definisi Fungsi Hiperbolik</b> </p>
+<div class="dfn-box definisi">
+<div class="dfn-header">
+        Definisi 1.1</div>
+<div class="dfn-content"> 
+        Fungsi sinus hiperbolik dan cosinus hiperbolik, masing-masing dinotasikan dengan \(\sinh\) dan \(\cosh\), dan didefinisikan dengan        
+        <p style="text-align: center;">\( \sinh x= \frac{e^x-e^{-x}}{2} \)   \(\cosh x = \frac{e^x+e^{-x}}{2}\)</p>
+</div>
+</div>
+<br/>
+<p style="font-size: 118%;"><b>2 Kesamaan Hiperbolik</b> </p>
 <div style="text-align: center;">
 <p>\(\cosh (-x)=\cosh x\)</p>
 <p>\(\sinh (-x)=-\cosh x\)</p>
@@ -181,10 +100,9 @@
 <p>\(\sinh(x-y)=\sinh x \cosh y - \cosh x \sinh y\)</p>
 <p>\(\cosh (x+y)=\cosh x \cosh y + \sinh x \sinh y\)</p>
 <p>\(\cosh(x-y)=\cosh x \cosh y - \sinh x \sinh y\)</p>
-</div><br>
-
+</div><br/>
 <p style="font-size: 118%;"><b>3 Rumus Turunan Fungsi Hiperbolik </b> </p>
-    <ol class="materi1">
+<ol class="materi1">
 <div style="text-align: center;">
 <p>\(\frac{d}{dx}(\sinh u) = \cosh u \frac{du}{dx}\)</p>
 <p>\(\frac{d}{dx}(\cosh u) = \sinh u \frac{du}{dx}\)</p>
@@ -192,371 +110,464 @@
 <p>\(\frac{d}{dx}(\coth u) = -\mathrm{csch}^2 {u} \frac{du}{dx}\)</p>
 <p>\(\frac{d}{dx}(\mathrm{sech} {u}) = -\mathrm{sech} {u} \tanh u \frac{du}{dx}\)</p>
 <p>\(\frac{d}{dx}(\mathrm{csch} {u}) = -\mathrm{csch} {u} \coth u \frac{du}{dx}\)</p>
-</div> <br>
-    <p style="font-size: 118%;"><b>4 Rumus Integral Fungsi Hiperbolik </b> </p> <br>
+</div> <br/>
+<p style="font-size: 118%;"><b>4 Rumus Integral Fungsi Hiperbolik </b> </p> <br/>
 <div style="text-align: center;">
-  \(\int \sinh u \, du = \cosh u + C\) <br> <br>
-  \(\int \cosh u \, du = \sinh u + C\) <br> <br>
-  \(\int \tanh u \, du = \ln |\cosh u| + C\) <br> <br>
-  \(\int \coth u \, du = \ln |\sinh u| + C\) <br> <br>
-  \(\int \mathrm{sech}^2 {u} \, du = \tanh u + C\) <br> <br>
-  \(\int \mathrm{csch}^2 {u} \, du = -\coth u + C\) <br> <br>
-  \(\int (\mathrm{sech} {u}\) \(\tanh u ) du = -\mathrm{sech} {u} + C\) <br> <br>
-  \(\int (\mathrm{csch} {u}\)  \(\mathrm{coth} {u}) du = -\mathrm{csch} {u} + C\) <br> <br>
-
-  </div>    
- 
-
+  \(\int \sinh u \, du = \cosh u + C\) <br/> <br/>
+  \(\int \cosh u \, du = \sinh u + C\) <br/> <br/>
+  \(\int \tanh u \, du = \ln |\cosh u| + C\) <br/> <br/>
+  \(\int \coth u \, du = \ln |\sinh u| + C\) <br/> <br/>
+  \(\int \mathrm{sech}^2 {u} \, du = \tanh u + C\) <br/> <br/>
+  \(\int \mathrm{csch}^2 {u} \, du = -\coth u + C\) <br/> <br/>
+  \(\int (\mathrm{sech} {u}\) \(\tanh u ) du = -\mathrm{sech} {u} + C\) <br/> <br/>
+  \(\int (\mathrm{csch} {u}\)  \(\mathrm{coth} {u}) du = -\mathrm{csch} {u} + C\) <br/> <br/>
+</div>
 <p style="font-size: 118%;"><b>5 Invers Fungsi Hiperbolik </b> </p>
-  <!-- Tambahkan MathJax -->
-  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-  <script id="MathJax-script" async
-    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
-  </script>
-</head>
-<body>
-<table> 
-  <tr style="background-color: rgb(209, 209, 209);">
-    <th>Fungsi</th>
-    <th>Domain</th>
-    <th>Range</th>
-    <th>Hubungan Dasar</th>
-  </tr>
-  <tr>
-    <td>\(\sinh^{-1} x\)</td>
-    <td>\((-\infty, +\infty)\)</td>
-    <td>\((-\infty, +\infty)\)</td>
-    <td>
-      \(\sinh^{-1}(\sinh x) = x \text{ jika } -\infty < x < +\infty\) <br>
-      \(\sinh(\sinh^{-1} x) = x \text{ jika } -\infty < x < +\infty\)
+
+<table>
+<tr style="background-color: rgb(209, 209, 209);">
+<th>Fungsi</th>
+<th>Domain</th>
+<th>Range</th>
+<th>Hubungan Dasar</th>
+</tr>
+<tr>
+<td>\(\sinh^{-1} x\)</td>
+<td>\((-\infty, +\infty)\)</td>
+<td>\((-\infty, +\infty)\)</td>
+<td>
+      \(\sinh^{-1}(\sinh x) = x \text{ jika } -\infty &lt; x &lt; +\infty\) <br/>
+      \(\sinh(\sinh^{-1} x) = x \text{ jika } -\infty &lt; x &lt; +\infty\)
     </td>
-  </tr>
-  <tr>
-    <td>\(\cosh^{-1} x\)</td>
-    <td>\([1, +\infty)\)</td>
-    <td>\([0, +\infty)\)</td>
-    <td>
-      \(\cosh^{-1}(\cosh x) = x \text{ jika } x \ge 0\) <br>
+</tr>
+<tr>
+<td>\(\cosh^{-1} x\)</td>
+<td>\([1, +\infty)\)</td>
+<td>\([0, +\infty)\)</td>
+<td>
+      \(\cosh^{-1}(\cosh x) = x \text{ jika } x \ge 0\) <br/>
       \(\cosh(\cosh^{-1} x) = x \text{ jika } x \ge 1\)
     </td>
-  </tr>
-  <tr>
-    <td>\(\tanh^{-1} x\)</td>
-    <td>\((-1, 1)\)</td>
-    <td>\((-\infty, +\infty)\)</td>
-    <td>
-      \(\tanh^{-1}(\tanh x) = x \text{ jika } -\infty < x < +\infty\) <br>
-      \(\tanh(\tanh^{-1} x) = x \text{ jika } -1 < x < 1\)
+</tr>
+<tr>
+<td>\(\tanh^{-1} x\)</td>
+<td>\((-1, 1)\)</td>
+<td>\((-\infty, +\infty)\)</td>
+<td>
+      \(\tanh^{-1}(\tanh x) = x \text{ jika } -\infty &lt; x &lt; +\infty\) <br/>
+      \(\tanh(\tanh^{-1} x) = x \text{ jika } -1 &lt; x &lt; 1\)
     </td>
-  </tr>
-  <tr>
-    <td>\(\coth^{-1} x\)</td>
-    <td>\((-\infty, -1) \cup (1, +\infty)\)</td>
-    <td>\((-\infty, 0) \cup (0, +\infty)\)</td>
-    <td>
-      \(\coth^{-1}(\coth x) = x \text{ jika } x < 0 \text{ atau } x > 0\) <br>
-      \(\coth(\coth^{-1} x) = x \text{ jika } x < -1 \text{ atau } x > 1\)
+</tr>
+<tr>
+<td>\(\coth^{-1} x\)</td>
+<td>\((-\infty, -1) \cup (1, +\infty)\)</td>
+<td>\((-\infty, 0) \cup (0, +\infty)\)</td>
+<td>
+      \(\coth^{-1}(\coth x) = x \text{ jika } x &lt; 0 \text{ atau } x &gt; 0\) <br/>
+      \(\coth(\coth^{-1} x) = x \text{ jika } x &lt; -1 \text{ atau } x &gt; 1\)
     </td>
-  </tr>
-  <tr>
-    <td>\(\mathrm{sech}^{-1} {x}\)</td>
-    <td>\((0, 1]\)</td>
-    <td>\([0, +\infty)\)</td>
-    <td>
-      \(\mathrm{sech}^{-1}{\mathrm{(sech)} {x}} = x \text{ jika } x \ge 0\) <br>
-      \(\mathrm{sech}{\mathrm{(sech)}^{-1} {x}} = x \text{ jika } 0 < x \le 1\) <br>
+</tr>
+<tr>
+<td>\(\mathrm{sech}^{-1} {x}\)</td>
+<td>\((0, 1]\)</td>
+<td>\([0, +\infty)\)</td>
+<td>
+      \(\mathrm{sech}^{-1}{\mathrm{(sech)} {x}} = x \text{ jika } x \ge 0\) <br/>
+      \(\mathrm{sech}{\mathrm{(sech)}^{-1} {x}} = x \text{ jika } 0 &lt; x \le 1\) <br/>
+</td>
+</tr>
+<tr>
+<td>\(\mathrm{csch}^{-1} x\)</td>
+<td>\((-\infty, 0) \cup (0, +\infty)\)</td>
+<td>\((-\infty, 0) \cup (0, +\infty)\)</td>
+<td>
+      \(\mathrm{csch}^{-1}(\mathrm{csch} {x}) = x \text{ jika } x &lt; 0 \text{ atau } x &gt; 0\) <br/>
+      \(\mathrm{csch}(\mathrm{csch}^{-1} {x}) = x \text{ jika } x &lt; 0 \text{ atau } x &gt; 0\)
     </td>
-  </tr>
-  <tr>
-    <td>\(\mathrm{csch}^{-1} x\)</td>
-    <td>\((-\infty, 0) \cup (0, +\infty)\)</td>
-    <td>\((-\infty, 0) \cup (0, +\infty)\)</td>
-    <td>
-      \(\mathrm{csch}^{-1}(\mathrm{csch} {x}) = x \text{ jika } x < 0 \text{ atau } x > 0\) <br>
-      \(\mathrm{csch}(\mathrm{csch}^{-1} {x}) = x \text{ jika } x < 0 \text{ atau } x > 0\)
-    </td>
-  </tr>
+</tr>
 </table>
 <p style="text-align: center;"><b>Tabel 5.1</b> Hubungan Dasar Fungsi Invers Hiperbolik</p>
-
-    <div class="dfn-box teorema">
-      <div class="dfn-header" id="satulima">
+<div class="dfn-box teorema">
+<div class="dfn-header" id="satulima">
         Teorema 5.1</div>
-      <div class="dfn-content"> 
-        <p style="text-align: center;">\(y=\sinh^{-1}x \) ekuivalen dengan \(\sinh y = x\) untuk semua \(x,y\)</p>
-        <p style="text-align: center;">\(y=\cosh^{-1}x \) ekuivalen dengan \(\cosh y = x\) jika \(\begin{cases} x \ge 1 \\ y \ge 0. \end{cases}\)</p>
-        <p style="text-align: center;">\(y=\tanh^{-1}x \) ekuivalen dengan \(\tanh y = x\) jika \(\begin{cases} -1 < x < 1 \\ -\infty < y < +\infty. \end{cases}\)</p>
-        <p style="text-align: center;">\(y=\coth^{-1}x \) ekuivalen dengan \(\coth y = x\) jika \(\begin{cases} |x| > 1 \\ y &ne; 0 \end{cases}\)</p>
-        <p style="text-align: center;">\(y=\mathrm{sech}^{-1}x \) ekuivalen dengan \(\mathrm{sech} {y} = x\) jika \(\begin{cases} 0 < x \le 1 \\ y \ge 0. \end{cases}\)</p>
-        <p style="text-align: center;">\(y=\mathrm{csch}^{-1}x \) ekuivalen dengan \(\mathrm{csch} {y} = x\) jika \(\begin{cases} x &ne; 0 \\ y &ne; 0. \end{cases}\)</p>
-
-      </div>
-    </div> 
-    
+<div class="dfn-content">
+<p style="text-align: center;">\(y=\sinh^{-1}x \) ekuivalen dengan \(\sinh y = x\) untuk semua \(x,y\)</p>
+<p style="text-align: center;">\(y=\cosh^{-1}x \) ekuivalen dengan \(\cosh y = x\) jika \(\begin{cases} x \ge 1 \\ y \ge 0. \end{cases}\)</p>
+<p style="text-align: center;">\(y=\tanh^{-1}x \) ekuivalen dengan \(\tanh y = x\) jika \(\begin{cases} -1 &lt; x &lt; 1 \\ -\infty &lt; y &lt; +\infty. \end{cases}\)</p>
+<p style="text-align: center;">\(y=\coth^{-1}x \) ekuivalen dengan \(\coth y = x\) jika \(\begin{cases} |x| &gt; 1 \\ y ≠ 0 \end{cases}\)</p>
+<p style="text-align: center;">\(y=\mathrm{sech}^{-1}x \) ekuivalen dengan \(\mathrm{sech} {y} = x\) jika \(\begin{cases} 0 &lt; x \le 1 \\ y \ge 0. \end{cases}\)</p>
+<p style="text-align: center;">\(y=\mathrm{csch}^{-1}x \) ekuivalen dengan \(\mathrm{csch} {y} = x\) jika \(\begin{cases} x ≠ 0 \\ y ≠ 0. \end{cases}\)</p>
+</div>
+</div>
 <p style="font-size: 118%;"><b>6 Bentuk Logaritma Fungsi Invers Hiperbolik</b> </p>
-    <div class="dfn-box teorema">
-      <div class="dfn-header">
+<div class="dfn-box teorema">
+<div class="dfn-header">
         Teorema 6.1</div>
-      <div class="dfn-content"> 
-        Hubungan berikut ini berlaku, dengan pembatasan pada \(x\) dalam <a href="#satulima">(1.5.1)</a>  <br>
-        <div style="text-align: center;">
-      <p>\(\sinh^{-1}x = \ln\left(x + \sqrt{x^2 + 1}\right)\)</p>
-      <p>\(\cosh^{-1}x = \ln\left(x + \sqrt{x^2 - 1}\right)\)</p>
-      <p>\(\tanh^{-1}x = \frac{1}{2} \ln\left(\frac{1 + x}{1 - x}\right)\)</p>
-      <p>\(\coth^{-1}x = \frac{1}{2} \ln\left(\frac{x + 1}{x - 1}\right)\)</p>
-      <p>\(\mathrm{sech}^{-1}x = \ln\left(\frac{1 + \sqrt{1 - x^2}}{x}\right)\)</p>
-      <p>\(\mathrm{csch}^{-1}x = \ln\left(\frac{1}{x} + \frac{\sqrt{1 + x^2}}{|x|}\right)\)</p>
+<div class="dfn-content"> 
+        Hubungan berikut ini berlaku, dengan pembatasan pada \(x\) dalam <a href="#satulima">(1.5.1)</a> <br/>
+<div style="text-align: center;">
+<p>\(\sinh^{-1}x = \ln\left(x + \sqrt{x^2 + 1}\right)\)</p>
+<p>\(\cosh^{-1}x = \ln\left(x + \sqrt{x^2 - 1}\right)\)</p>
+<p>\(\tanh^{-1}x = \frac{1}{2} \ln\left(\frac{1 + x}{1 - x}\right)\)</p>
+<p>\(\coth^{-1}x = \frac{1}{2} \ln\left(\frac{x + 1}{x - 1}\right)\)</p>
+<p>\(\mathrm{sech}^{-1}x = \ln\left(\frac{1 + \sqrt{1 - x^2}}{x}\right)\)</p>
+<p>\(\mathrm{csch}^{-1}x = \ln\left(\frac{1}{x} + \frac{\sqrt{1 + x^2}}{|x|}\right)\)</p>
 </div>
-
-      </div>
-    </div>
-   
+</div>
+</div>
 <p style="font-size: 118%;"><b>7 Rumus Turunan Fungsi Invers Hiperbolik</b> </p>
-    <div class="dfn-box teorema">
-      <div class="dfn-header" id="satutujuh">
+<div class="dfn-box teorema">
+<div class="dfn-header" id="satutujuh">
         Teorema 7.1</div>
-      <div class="dfn-content"> 
-        Hubungan berikut ini berlaku, dengan pembatasan pada \(x\) dalam <a href="#satulima">(1.5.1)</a>  <br>
-        <div style="text-align: center;">
-          <p>\(\frac{d}{dx}[\sinh^{-1}x] = \frac{1}{\sqrt{x^2 + 1}}\)</p>
-          <p>\(\frac{d}{dx}[\cosh^{-1}x] = \frac{1}{\sqrt{x^2 - 1}}\)</p>
-          <p>\(\frac{d}{dx}[\tanh^{-1}x] = \frac{1}{1 - x^2}\)</p>
-          <p>\(\frac{d}{dx}[\coth^{-1}x] = -\frac{1}{1 - x^2}\)</p>
-          <p>\(\frac{d}{dx}[\mathrm{sech}^{-1}x] = -\frac{1}{x\sqrt{1 - x^2}}\)</p>
-          <p>\(\frac{d}{dx}[\mathrm{csch}^{-1}x] = -\frac{1}{|x|\sqrt{1 + x^2}}\)</p>
+<div class="dfn-content"> 
+        Hubungan berikut ini berlaku, dengan pembatasan pada \(x\) dalam <a href="#satulima">(1.5.1)</a> <br/>
+<div style="text-align: center;">
+<p>\(\frac{d}{dx}[\sinh^{-1}x] = \frac{1}{\sqrt{x^2 + 1}}\)</p>
+<p>\(\frac{d}{dx}[\cosh^{-1}x] = \frac{1}{\sqrt{x^2 - 1}}\)</p>
+<p>\(\frac{d}{dx}[\tanh^{-1}x] = \frac{1}{1 - x^2}\)</p>
+<p>\(\frac{d}{dx}[\coth^{-1}x] = -\frac{1}{1 - x^2}\)</p>
+<p>\(\frac{d}{dx}[\mathrm{sech}^{-1}x] = -\frac{1}{x\sqrt{1 - x^2}}\)</p>
+<p>\(\frac{d}{dx}[\mathrm{csch}^{-1}x] = -\frac{1}{|x|\sqrt{1 + x^2}}\)</p>
 </div>
-        
 </div>
-
 </div>
   Rumus integrasi berdasarkan teorema <a href="#satutujuh">(7.1)</a>
-    <div class="dfn-box teorema">
-      <div class="dfn-header" id="satutujuh">
+<div class="dfn-box teorema">
+<div class="dfn-header" id="satutujuh">
         Teorema 7.2</div>
-      <div class="dfn-content"> 
-        <div style="text-align: center;">
-          <p>\(\int \frac{dx}{\sqrt{x^2 + 1}} = \sinh^{-1}x + C\)</p>
-          <p>\(\int \frac{dx}{\sqrt{x^2 - 1}} = \cosh^{-1}x + C,\) &nbsp; untuk \(u > 1\)</p>
-          <p>\(\int \frac{dx}{1 - x^2} = \tanh^{-1}x + C,\) &nbsp; untuk \(|u| < 1\)</p>
-          <p>\(\int \frac{dx}{1 - x^2} = -\coth^{-1}x + C,\) &nbsp; untuk \(|u| > 1\)</p>
-          <p>\(\int \frac{dx}{x\sqrt{1 - x^2}} = -\mathrm{sech}^{-1}x + C\)</p>
-          <p>\(\int \frac{dx}{|x|\sqrt{1 + x^2}} = -\mathrm{csch}^{-1}x + C\)</p>
+<div class="dfn-content">
+<div style="text-align: center;">
+<p>\(\int \frac{dx}{\sqrt{x^2 + 1}} = \sinh^{-1}x + C\)</p>
+<p>\(\int \frac{dx}{\sqrt{x^2 - 1}} = \cosh^{-1}x + C,\)   untuk \(u &gt; 1\)</p>
+<p>\(\int \frac{dx}{1 - x^2} = \tanh^{-1}x + C,\)   untuk \(|u| &lt; 1\)</p>
+<p>\(\int \frac{dx}{1 - x^2} = -\coth^{-1}x + C,\)   untuk \(|u| &gt; 1\)</p>
+<p>\(\int \frac{dx}{x\sqrt{1 - x^2}} = -\mathrm{sech}^{-1}x + C\)</p>
+<p>\(\int \frac{dx}{|x|\sqrt{1 + x^2}} = -\mathrm{csch}^{-1}x + C\)</p>
+</div>
+</div>
 </div>
 
-
-
+</ol>
       </div>
-    </div>
 
-</div>
+      <div class="dfn-box contoh">
+        <div class="dfn-header">Contoh 1</div>
+        <div class="dfn-content">
+          Dapatkan \(\frac{dy}{dx}\) dari <br/>
+<p style="text-align: center;">\(y=\sinh (\cos 3x)\)</p>
+<br/>
+          <details class="solution">
+            <summary>Pembahasan</summary>
+            <div class="solution-step">
+              Diketahui bahwa \(\frac {d}{dx}[\sinh u]= \cosh u \frac{du}{dx}\), sehingga <br/>
+<p style="text-align: center;">\(\frac{dy}{dx}=\frac{d}{dx}[\sinh (\cos 3x)]\)</p>
+<p style="text-align: center;">\(= \cosh (\cos 3x) \frac{d}{dx}(\cos 3x)\)</p>
+<p style="text-align: center;">\(= \cosh (\cos 3x) (-3 \sin 3x)\)</p>
+<p style="text-align: center;">\(= -3 \sin 3x \cosh (\cos 3x))\)</p>
+            </div>
+          </details>
+        </div>
+      </div>
 
-<div id="homeContoh">
-<h2>B) Contoh Soal</h2> <br><hr><br>
-
-1. Dapatkan \(\frac{dy}{dx}\) dari <br>
-<p style="text-align: center;">\(y=\sinh (cos3x)\)</p>
-<br>
-<h4>Jawab:</h4>
-Diketahui bahwa \(\frac {d}{dx}[\sinh u]= \cosh u \frac{du}{dx}\), sehingga <br>
-<p style="text-align: center;">\(\frac{dy}{dx}=\frac{d}{dx}[\sinh (cos3x)]\)</p>
-<p style="text-align: center;">\(= \cosh (cos3x) \frac{d}{dx}(cos3x)\)</p>
-<p style="text-align: center;">\(= \cosh (cos3x) (-3 \sin 3x)\)</p>
-<p style="text-align: center;">\(= -3 \sin 3x \cosh (cos3x))\)</p> <br>
-
-<hr><br>
-2. Dapatkan \(\frac{dy}{dx}\) dari <br>
+      <div class="dfn-box contoh">
+        <div class="dfn-header">Contoh 2</div>
+        <div class="dfn-content">
+          Dapatkan \(\frac{dy}{dx}\) dari <br/>
 <p style="text-align: center;">\(y=\sinh^{-1} (\tan x)\)</p>
-<br> 
-<h4>Jawab:</h4>
-Diketahui bahwa \(\frac {d}{dx}[\sinh^{-1} u]= \frac{1}{\sqrt{u^2 + 1}} \frac{du}{dx}\), sehingga <br>
+<br/>
+          <details class="solution">
+            <summary>Pembahasan</summary>
+            <div class="solution-step">
+              Diketahui bahwa \(\frac {d}{dx}[\sinh^{-1} u]= \frac{1}{\sqrt{u^2 + 1}} \frac{du}{dx}\), sehingga <br/>
 <p style="text-align: center;">\(\frac{dy}{dx}=\frac{d}{dx}[\sinh^{-1} (\tan x)]\)</p>
 <p style="text-align: center;">\(= \frac{1}{\sqrt{(\tan x)^2 + 1}} \frac{d}{dx}(\tan x)\)</p>
 <p style="text-align: center;">\(= \frac{1}{\sqrt{\sec^2 x}} \sec^2 x\)</p>
-<p style="text-align: center;">\(= \sec x\)</p><br>
+<p style="text-align: center;">\(= \sec x\)</p>
+            </div>
+          </details>
+        </div>
+      </div>
 
-<hr><br>
-3. Hitung integral <br>
+      <div class="dfn-box contoh">
+        <div class="dfn-header">Contoh 3</div>
+        <div class="dfn-content">
+          Hitung integral <br/>
 <div style="text-align: center;"> \(\int \tanh 2x, dx\) </div>
-<br>
-<b>Jawab::</b><br>
-Misalkan \(u=sech 2x,\) sehingga \(du=-2 sech 2x \tanh 2x dx\) &hArr; \(\frac{du}{-2 sech 2x} = \frac{du}{-2u} = \tanh 2x dx\) <br> <br>
-
+<br/>
+          <details class="solution">
+            <summary>Pembahasan</summary>
+            <div class="solution-step">
+              Misalkan \(u=sech 2x,\) sehingga \(du=-2 sech 2x \tanh 2x dx\) ⇔ \(\frac{du}{-2 sech 2x} = \frac{du}{-2u} = \tanh 2x dx\) <br/> <br/>
 <p style="text-align:center;">\(\int \tanh 2x dx = \int \frac{du}{2u}\)</p>
 <p style="text-align:center;">\(=-\frac{1}{2} ln u + C\)</p>
-<p style="text-align:center;">\(-\frac{1}{2} \ln(\mathrm{sech} 2x) + C\)</p> <hr><br>
+<p style="text-align:center;">\(-\frac{1}{2} \ln(\mathrm{sech} 2x) + C\)</p>
+            </div>
+          </details>
+        </div>
+      </div>
 
-4. Hitung integral <br>
+      <div class="dfn-box contoh">
+        <div class="dfn-header">Contoh 4</div>
+        <div class="dfn-content">
+          Hitung integral <br/>
 <div style="text-align: center;">
-\(\frac{dx}{\sqrt{1-e^{2x}}}\) </div><br>
-<b>Jawab::</b><br>
-Misalkan \(u=e^x,\) sehingga \(du=e^xdx &hArr; dx=\frac{du}{e^x}=\frac{du}{u}\) <br> <br>
-
+\(\frac{dx}{\sqrt{1-e^{2x}}}\) </div><br/>
+          <details class="solution">
+            <summary>Pembahasan</summary>
+            <div class="solution-step">
+              Misalkan \(u=e^x,\) sehingga \(du=e^xdx ⇔\,dx=\frac{du}{e^x}=\frac{du}{u}\) <br/> <br/>
 <p style="text-align:center;">\(\int \frac{dx}{\sqrt{1-e^{2x}}} = \int \frac{1}{\sqrt{1-u^2}} \frac{du}{u}\)</p>
 <p style="text-align:center;">\(= \int \frac{1}{u \sqrt{1-u^2}} \frac{du}{u}\)</p>
 <p style="text-align: center;">\(= -\mathrm{sech}^{-1}|u| + C\)</p>
 <p style="text-align: center;">\(= -\mathrm{sech}^{-1}|e^x| + C\)</p>
+            </div>
+          </details>
+        </div>
+      </div>
 
-</div>
-</div>
-
-
-<div id="homeSoal">
-<h2 style="display: flex; justify-content: center;">C) Latihan Soal</h2><br>
-<div class="content">
-  <div class="home">
-1. <b>Soal ETS 2024</b><br>
-Dapatkan turunan dari <br><div style="text-align: center;">
+      <div class="dfn-box latihan">
+        <div class="dfn-header">Latihan!</div>
+        <div class="dfn-content">
+          <div class="latihan-box">
+            <div class="evaluation-label"><span>Soal ETS 2024</span></div>
+            <div class="soal-latihan">
+              Dapatkan turunan dari <br/><div style="text-align: center;">
 \(f(x) = \frac{e^x+ \ln x}{\sinh 3x}\)
-</div> <br>
-
-      <details class="solution">
-        <summary>Pembahasan</summary>
-        <div class="solution-step">
-          Misalkan \(u=e^{x}+ \ln x\) dan \(v= \sinh 3x\), sehingga \(u'=e^x + \frac{1}{x} dan v'=3\cosh 3x\) <br>
+</div>
+            </div>
+            <div class="answer-container" style="--hint: --H1">
+              Jawab:
+              <math-field
+                class="answer"
+                style="--math-field: --M1"
+              ></math-field>
+              
+            </div>
+            <details class="jawaban-latihan hidden">
+              <summary>Lihat Solusi</summary>
+              <div class="solution-step">
+                Misalkan \(u=e^{x}+ \ln x\) dan \(v= \sinh 3x\), sehingga \(u'=e^x + \frac{1}{x} dan v'=3\cosh 3x\) <br/>
           Dengan rumus turunan fungsi pecahan, diperoleh
           <p style="display: flex;justify-content: center;">\(f'(x)=\frac{u'v-uv'}{v^2}\)</p>
-          <p style="display: flex;justify-content: center;">\(=\frac{(e^x+\frac{1}{x})\sinh 3x- (e^x+ \ln x)3\cosh 3x}{\sinh^2 3x}\)</p>
-          <p style="display: flex;justify-content: center;">\(=\frac{e^x \sinh 3x+\frac{1}{x}\sinh 3x-3e^x\cosh 3x-3\ln x \cosh 3x}{\sinh^2 3x}\)</p>
+<p style="display: flex;justify-content: center;">\(=\frac{(e^x+\frac{1}{x})\sinh 3x- (e^x+ \ln x)3\cosh 3x}{\sinh^2 3x}\)</p>
+<p style="display: flex;justify-content: center;">\(=\frac{e^x \sinh 3x+\frac{1}{x}\sinh 3x-3e^x\cosh 3x-3\ln x \cosh 3x}{\sinh^2 3x}\)</p>
           Jadi, turunan dari fungsi tersebut adalah
-          <p style="display: flex;justify-content: center;">\(f'(x)=\frac{e^x \sinh 3x+\frac{1}{x}\sinh 3x-3e^x\cosh 3x-3\ln x \cosh 3x}{\sinh^2 3x}\)</p> 
-          <p style="text-align: center;">atau</p>
-          <p style="text-align: center;">\(= \frac{xe^x \sinh 3x + \sinh 3x - 3xe^x \cosh 3x - 3x \ln x cosh 3x}{x \sinh^2 3x} \)</p>
-
-          
-      </div>
-      </details>
-    </div>
-<hr><br> <br>
-2. <b>Soal ETS 2021</b><br>
-Dapatkan \(\frac{dy}{dx}\) dari  <br>
+          <p style="display: flex;justify-content: center;">\(f'(x)=\frac{e^x \sinh 3x+\frac{1}{x}\sinh 3x-3e^x\cosh 3x-3\ln x \cosh 3x}{\sinh^2 3x}\)</p>
+<p style="text-align: center;">atau</p>
+<p style="text-align: center;">\(= \frac{xe^x \sinh 3x + \sinh 3x - 3xe^x \cosh 3x - 3x \ln x cosh 3x}{x \sinh^2 3x} \)</p>
+              </div>
+            </details>
+          </div>
+        </div>
+        <div class="dfn-content">
+          <div class="latihan-box">
+            <div class="evaluation-label"><span>Soal ETS 2021</span></div>
+            <div class="soal-latihan">
+              Dapatkan \(\frac{dy}{dx}\) dari  <br/>
 <div style="text-align: center;">
   \(y=\ln(\cosh^{-1}x)\)
 </div>
-      <details class="solution">
-        <summary>Pembahasan</summary>
-        <div class="solution-step" style="text-align: center;">
-          <p>\(\frac{dy}{dx}=\frac{d}{dx}[\ln(\cosh^{-1}x)]\)</p>
-          <p>=\(\frac{1}{\cosh^{-1}x}\frac{d}{dx}[\cosh^{-1}x]\)</p>
-           <p>=\(\frac{1}{\cosh^{-1}x}\cdot\frac{1}{\sqrt{x^2-1}}\)</p>
-          
-
-      </div>
-      </details>
-      <hr><br> <br>
-
-3. <b>Soal kuis</b>
-Dapatkan bahwa <br> 
-<p style="text-align: center;">\(\tanh^{-1}x = \frac{1}{2} \ln (\frac{1+x}{1-x}); -1 < x < 1 \)</p><br>
-
-<details class="solution">
-  <summary>Pembahasan:</summary>
-  <div class="solution-step">
-
-    Dapatkan \(y = \tanh^{-1}x, \) sehingga \(x = \tanh y\)
-    <div style="text-align: center;">
-\( x = \frac{\sinh y}{\cosh y} \)<br>
-\(= \frac{\frac{e^y - e^{-y}}{2}}{\frac{e^y+e^{-y}}{2}}\)<br>
-\(= \frac{e^y - e^{-y}}{e^y + e^{-y}}\) <br>
-\(= \frac{e^{2y} - 1}{e^{2y} + 1}\)<br><br>
-\(xe^{2y}+x = e^{2y}- 1 \)<br>
-\(e^{2y} - xe^{2y} = 1 + x\) <br>
-\(e^{2y}(1-x) = 1+x\) <br>
-\(e^{2y} = \frac{1+x}{1-x}\) <br>
-\(2y = \ln(\frac{1+x}{1-x})\) <br>
-\(y = \frac{1}{2} \ln(\frac{1+x}{1-x})\) <br>
-
-
-    </div>
-  </div>
-
-</details><hr><br> <br>
-
-
-
-4. <b>Soal Kuis</b>
-Selesaikan \(\int e^{-x} \tanh(2-e^{-x});dx \)<br>
-<b>Hint 1:</b> Substitusi \(u=2-e^{-x}\) <br>
-<details class="solution">
-  <summary>Pembahasan:</summary><br>
-      <div class="solution-step">
-        Misalkan \(u=2-e{-x}\), sehingga \(du=e^{-x} dx\) 
-            <p style="display: flex; justify-content: center;">\(\int e^{-x} \tanh(2-e^{-x});dx = \int \tanh(u) du\)</p>
-        Misalkan \(a=\mathrm{sech} {u},\) sehingga \(da=-\mathrm{sech} {u} \tanh u du\) &hArr; \(\frac{da}{-\mathrm{sech}{u}} = \tanh u du\) <br> <br>
-            <p style="display: flex; justify-content: center;">\(\int \tanh(u) du = \int \frac{da}{-a}\)</p>
-            <p style="display: flex; justify-content: center;">\(= -\ln |a| + C\)</p>
-            <p style="display: flex; justify-content: center;">\(= -\ln |\mathrm{sech} {u}| + C\)</p>
-            <p style="display: flex; justify-content: center;">\(= -\ln |\mathrm{sech}(2-e^{-x})| + C\)</p>
-            <p style="display: flex; justify-content: center;">\(= -\ln \left(\frac{1}{\sqrt{1-(2-e^{-x})^2}}\right) + C\)</p>
-            <p style="display: flex; justify-content: center;">\(= \frac{1}{2} \ln(1-(2-e^{-x})^2) + C\)</p>
-            <p style="display: flex; justify-content: center;">\(= \frac{1}{2} \ln(1-(4-4e^{-x}+e^{-2x})) + C\)</p>
-            <p style="display: flex; justify-content: center;">\(= \frac{1}{2} \ln(e^{-2x}-4e^{-x}+3) + C\)</p>
-            <p style="display: flex; justify-content: center;">\(= \frac{1}{2} \ln((e^{-x}-3)(e^{-x}-1)) + C\)</p>
-            <p style="display: flex; justify-content: center;">\(= \frac{1}{2} \ln(e^{-x}-3) + \frac{1}{2} \ln(e^{-x}-1) + C\)</p>
-
-      </div>
-</details>
-    </div>
-<hr><br> <br>
-
-5. Hitung integral <br>
-<p style="text-align: center;">\(\int \frac{1}{\sqrt{9x^2-25}};dx \)</p><br>
-<b>Hint 1:</b> Substitusi \(x=5u\) <br>
-<details class="solution">
-  <summary>Pembahasan:</summary><br>
-      <div class="solution-step">
-        Misalkan \(x=5u,\) sehingga \(dx=5du\) <br>
-        <p style="display: flex; justify-content: center;">\(\int \frac{1}{\sqrt{9x^2-25}};dx = 5\int \frac{1}{\sqrt{9(5u)^2-25}};du\)</p>
-        <p style="display: flex; justify-content: center;">\(= 5\int \frac{1}{\sqrt{225u^2-25}};du\)</p>
-        <p style="display: flex; justify-content: center;">\(= 5\int \frac{1}{\sqrt{25(9u^2-1)}};du\)</p>
-        <p style="display: flex; justify-content: center;">\(= \int \frac{1}{\sqrt{9u^2-1}};du\)</p> <br>
-
-
-        Misalkan \(u=\frac{1}{3} \sec v,\) sehingga \(du=\frac{1}{3} \sec v \tan v dv\) <br>
-        <p style="display: flex; justify-content: center;">\(= \int \frac{1}{\sqrt{9(\frac{1}{3} \sec v)^2-1}} \cdot \frac{1}{3} \sec v \tan v dv\)</p>
-        <p style="display: flex; justify-content: center;">\(= \int \frac{1}{\sqrt{\sec^2 v-1}} \cdot \frac{1}{3} \sec v \tan v dv\)</p>
-        <p style="display: flex; justify-content: center;">\(= \int \frac{1}{\tan v} \cdot \frac{1}{3} \sec v \tan v dv\)</p>
-        <p style="display: flex; justify-content: center;">\(= \frac{1}{3} \int \sec v dv\)</p>
-        <p style="display: flex; justify-content: center;">\(= \frac{1}{3} \ln |\sec v + \tan v| + C\)</p>
-        <p style="display: flex; justify-content: center;">\(= \frac{1}{3} \ln |\sec(\frac{1}{3} \sec^{-1}(3u)) + \tan(\frac{1}{3} \sec^{-1}(3u))| + C\)</p>
-        <p style="display: flex; justify-content: center;">\(= \frac{1}{3} \ln |\sec(\sec^{-1}(3u)) + \tan(\sec^{-1}(3u))| + C\)</p>
-        <p style="display: flex; justify-content: center;">\(= \frac{1}{3} \ln |3u + \sqrt{9u^2-1}| + C\)</p>
-        <p style="display: flex; justify-content: center;">\(= \frac{1}{3} \ln |3(\frac{x}{5}) + \sqrt{9(\frac{x}{5})^2-1}| + C\)</p>
-        <p style="display: flex; justify-content: center;">\(= \frac{1}{3} \ln |3(\frac{x}{5}) + \sqrt{\frac{9x^2}{25}-1}| + C\)</p>
-        <p style="display: flex; justify-content: center;">\(= \frac{1}{3} \ln |3(\frac{x}{5}) + \sqrt{\frac{9x^2-25}{25}}| + C\)</p>
-        <p style="display: flex; justify-content: center;">\(= \frac{1}{3} \ln |3x + \sqrt{9x^2-25}| - \frac{1}{3} \ln 5 + C\)</p>
-
-
-      </div>
-</details>
-<hr><br> <br>
-6. Hitung integral <br>
-<p style="text-align: center;">\(\int \sqrt{\tanh x} &nbsp;\mathrm{sech}^2{x};dx \)</p><br>
-<b>Hint 1:</b> Substitusi \(u = \tanh x\) <br>
-<details class="solution">
-  <summary>Pembahasan:</summary><br>
-      <div class="solution-step">
-        Misalkan \(u= \tanh x,\) sehingga \(du= \mathrm{sech}^2x ;dx\) <br>
-        <p style="display: flex; justify-content: center;">\(\int \sqrt{\tanh x}\mathrm{sech}^2x;dx = \int \sqrt{u} du\)</p>
-        <p style="display: flex; justify-content: center;">\(= \frac{2}{3} u^{\frac{3}{2}} + C\)</p>
-        <p style="display: flex; justify-content: center;">\(= \frac{2}{3} (\tanh x)^{\frac{3}{2}} + C\)</p>
+            </div>
+            <div class="answer-container" style="--hint: --H2">
+              Jawab:
+              <math-field
+                class="answer"
+                style="--math-field: --M2"
+              ></math-field>
+              
+            </div>
+            <details class="jawaban-latihan hidden">
+              <summary>Lihat Solusi</summary>
+              <div class="solution-step">
+                <p>\(\frac{dy}{dx}=\frac{d}{dx}[\ln(\cosh^{-1}x)]\)</p>
+<p>=\(\frac{1}{\cosh^{-1}x}\frac{d}{dx}[\cosh^{-1}x]\)</p>
+<p>=\(\frac{1}{\cosh^{-1}x}\cdot\frac{1}{\sqrt{x^2-1}}\)</p>
+              </div>
+            </details>
+          </div>
         </div>
+        <div class="dfn-content">
+          <div class="latihan-box">
+            <div class="evaluation-label"><span>Soal kuis</span></div>
+            <div class="soal-latihan">
+              Dapatkan bahwa <br/>
+<p style="text-align: center;">\(\tanh^{-1}x = \frac{1}{2} \ln (\frac{1+x}{1-x}); -1 &lt; x &lt; 1 \)</p>
+            </div>
+            <div class="answer-container" style="--hint: --H3">
+              Jawab:
+              <math-field
+                class="answer"
+                style="--math-field: --M3"
+              ></math-field>
+              
+            </div>
+            <details class="jawaban-latihan hidden">
+              <summary>Lihat Solusi</summary>
+              <div class="solution-step">
+                Dapatkan \(y = \tanh^{-1}x, \) sehingga \(x = \tanh y\)
+    <div style="text-align: center;">
+\( x = \frac{\sinh y}{\cosh y} \)<br/>
+\(= \frac{\frac{e^y - e^{-y}}{2}}{\frac{e^y+e^{-y}}{2}}\)<br/>
+\(= \frac{e^y - e^{-y}}{e^y + e^{-y}}\) <br/>
+\(= \frac{e^{2y} - 1}{e^{2y} + 1}\)<br/><br/>
+\(xe^{2y}+x = e^{2y}- 1 \)<br/>
+\(e^{2y} - xe^{2y} = 1 + x\) <br/>
+\(e^{2y}(1-x) = 1+x\) <br/>
+\(e^{2y} = \frac{1+x}{1-x}\) <br/>
+\(2y = \ln(\frac{1+x}{1-x})\) <br/>
+\(y = \frac{1}{2} \ln(\frac{1+x}{1-x})\) <br/>
+</div>
+              </div>
+            </details>
+          </div>
+        </div>
+        <div class="dfn-content">
+          <div class="latihan-box">
+            <div class="evaluation-label"><span>Soal Kuis</span></div>
+            <div class="soal-latihan">
+              Selesaikan \(\int e^{-x} \tanh(2-e^{-x})\,dx \)
+            </div>
+            <div class="answer-container" style="--hint: --H4">
+              Jawab:
+              <math-field
+                class="answer"
+                style="--math-field: --M4"
+              ></math-field>
+              <div class="hint">
+                <button class="hint-button" type="button">
+                  <svg viewBox="0 0 500 500" width="30" height="30"><g><path class="path_1" style="fill: #ffffff00" d="M352.583,211.919c0-67.689-54.588-122.629-122.143-123.197c-67.974-0.572-124.261,55.222-124.26,123.198c0,33.247,13.171,63.416,34.579,85.577c25.593,26.494,40.024,61.808,40.024,98.645v13.156h97.197v-13.15c0-36.544,13.862-71.932,39.432-98.042C339.169,275.889,352.583,245.472,352.583,211.919z"/><rect class="path_2" x="180.783" y="409.297" style="fill: #ffffff00" width="97.197" height="57.125"/><path class="path_3" style="fill: #ffffff00" d="M253.254,466.422c0,14.126-11.452,25.578-25.578,25.578s-25.578-11.452-25.578-25.578H253.254z"/><g><path d="M230.523,78.722c-35.583-0.342-69.221,13.48-94.756,38.802C110.239,142.84,96.18,176.363,96.18,211.92c0,34.708,13.278,67.567,37.387,92.524c24,24.844,37.216,57.409,37.216,91.697v13.156v57.125c0,5.523,4.477,10,10,10h12.756C197.871,491.185,211.53,502,227.676,502s29.805-10.815,34.138-25.578h16.166c5.523,0,10-4.477,10-10v-57.125v-13.15c0-34.627,12.99-66.961,36.576-91.044c24.522-25.04,38.027-58.133,38.027-93.185c0-35.38-13.723-68.697-38.64-93.812C299.041,93.006,265.864,79.02,230.523,78.722z M227.676,482c-4.787,0-9.076-2.17-11.936-5.578h23.872C236.752,479.83,232.463,482,227.676,482z M267.98,456.422h-14.726h-51.156h-11.315v-37.125h77.197V456.422z M310.267,291.109c-27.269,27.844-42.287,65.148-42.287,105.039v3.15h-77.197v-3.156c0-39.5-15.211-77-42.832-105.593c-20.488-21.208-31.771-49.133-31.771-78.629c0-30.183,11.958-58.663,33.67-80.194c21.72-21.538,50.338-33.226,80.505-33.005c61.882,0.521,112.228,51.301,112.228,113.197C342.583,241.707,331.106,269.83,310.267,291.109z"/><path d="M229.381,55.584c5.523,0,10-4.477,10-10V10c0-5.523-4.477-10-10-10s-10,4.477-10,10v35.584C219.381,51.107,223.858,55.584,229.381,55.584z"/></g></g></svg>
+                </button>
+                <dialog class="hint-content" style="--hint: --H4">
+                  Substitusi \(u=2-e^{-x}\)
+                </dialog>
+              </div>
+            </div>
+            <details class="jawaban-latihan hidden">
+              <summary>Lihat Solusi</summary>
+              <div class="solution-step">
+                <br/>
 
-      </details>
-<hr><br>
+        Misalkan \(u=2-e{-x}\), sehingga \(du=e^{-x} dx\) 
+            <p style="display: flex; justify-content: center;">\(\int e^{-x} \tanh(2-e^{-x})\,dx = \int \tanh(u) du\)</p>
+        Misalkan \(a=\mathrm{sech} {u},\) sehingga \(da=-\mathrm{sech} {u} \tanh u du\) ⇔ \(\frac{da}{-\mathrm{sech}{u}} = \tanh u du\) <br/> <br/>
+<p style="display: flex; justify-content: center;">\(\int \tanh(u) du = \int \frac{da}{-a}\)</p>
+<p style="display: flex; justify-content: center;">\(= -\ln |a| + C\)</p>
+<p style="display: flex; justify-content: center;">\(= -\ln |\mathrm{sech} {u}| + C\)</p>
+<p style="display: flex; justify-content: center;">\(= -\ln |\mathrm{sech}(2-e^{-x})| + C\)</p>
+<p style="display: flex; justify-content: center;">\(= -\ln \left(\frac{1}{\sqrt{1-(2-e^{-x})^2}}\right) + C\)</p>
+<p style="display: flex; justify-content: center;">\(= \frac{1}{2} \ln(1-(2-e^{-x})^2) + C\)</p>
+<p style="display: flex; justify-content: center;">\(= \frac{1}{2} \ln(1-(4-4e^{-x}+e^{-2x})) + C\)</p>
+<p style="display: flex; justify-content: center;">\(= \frac{1}{2} \ln(e^{-2x}-4e^{-x}+3) + C\)</p>
+<p style="display: flex; justify-content: center;">\(= \frac{1}{2} \ln((e^{-x}-3)(e^{-x}-1)) + C\)</p>
+<p style="display: flex; justify-content: center;">\(= \frac{1}{2} \ln(e^{-x}-3) + \frac{1}{2} \ln(e^{-x}-1) + C\)</p>
+              </div>
+            </details>
+          </div>
+        </div>
+        <div class="dfn-content">
+          <div class="latihan-box">
+            <div class="soal-latihan">
+              Hitung integral <br/>
+<p style="text-align: center;">\(\int \frac{1}{\sqrt{9x^2-25}}\,dx \)</p>
+            </div>
+            <div class="answer-container" style="--hint: --H5">
+              Jawab:
+              <math-field
+                class="answer"
+                style="--math-field: --M5"
+              ></math-field>
+              <div class="hint">
+                <button class="hint-button" type="button">
+                  <svg viewBox="0 0 500 500" width="30" height="30"><g><path class="path_1" style="fill: #ffffff00" d="M352.583,211.919c0-67.689-54.588-122.629-122.143-123.197c-67.974-0.572-124.261,55.222-124.26,123.198c0,33.247,13.171,63.416,34.579,85.577c25.593,26.494,40.024,61.808,40.024,98.645v13.156h97.197v-13.15c0-36.544,13.862-71.932,39.432-98.042C339.169,275.889,352.583,245.472,352.583,211.919z"/><rect class="path_2" x="180.783" y="409.297" style="fill: #ffffff00" width="97.197" height="57.125"/><path class="path_3" style="fill: #ffffff00" d="M253.254,466.422c0,14.126-11.452,25.578-25.578,25.578s-25.578-11.452-25.578-25.578H253.254z"/><g><path d="M230.523,78.722c-35.583-0.342-69.221,13.48-94.756,38.802C110.239,142.84,96.18,176.363,96.18,211.92c0,34.708,13.278,67.567,37.387,92.524c24,24.844,37.216,57.409,37.216,91.697v13.156v57.125c0,5.523,4.477,10,10,10h12.756C197.871,491.185,211.53,502,227.676,502s29.805-10.815,34.138-25.578h16.166c5.523,0,10-4.477,10-10v-57.125v-13.15c0-34.627,12.99-66.961,36.576-91.044c24.522-25.04,38.027-58.133,38.027-93.185c0-35.38-13.723-68.697-38.64-93.812C299.041,93.006,265.864,79.02,230.523,78.722z M227.676,482c-4.787,0-9.076-2.17-11.936-5.578h23.872C236.752,479.83,232.463,482,227.676,482z M267.98,456.422h-14.726h-51.156h-11.315v-37.125h77.197V456.422z M310.267,291.109c-27.269,27.844-42.287,65.148-42.287,105.039v3.15h-77.197v-3.156c0-39.5-15.211-77-42.832-105.593c-20.488-21.208-31.771-49.133-31.771-78.629c0-30.183,11.958-58.663,33.67-80.194c21.72-21.538,50.338-33.226,80.505-33.005c61.882,0.521,112.228,51.301,112.228,113.197C342.583,241.707,331.106,269.83,310.267,291.109z"/><path d="M229.381,55.584c5.523,0,10-4.477,10-10V10c0-5.523-4.477-10-10-10s-10,4.477-10,10v35.584C219.381,51.107,223.858,55.584,229.381,55.584z"/></g></g></svg>
+                </button>
+                <dialog class="hint-content" style="--hint: --H5">
+                  Substitusi \(x=5u\)
+                </dialog>
+              </div>
+            </div>
+            <details class="jawaban-latihan hidden">
+              <summary>Lihat Solusi</summary>
+              <div class="solution-step">
+                <br/>
 
-    </div>
+        Misalkan \(x=5u,\) sehingga \(dx=5du\) <br/>
+<p style="display: flex; justify-content: center;">\(\int \frac{1}{\sqrt{9x^2-25}}\,dx = 5\int \frac{1}{\sqrt{9(5u)^2-25}}\,du\)</p>
+<p style="display: flex; justify-content: center;">\(= 5\int \frac{1}{\sqrt{225u^2-25}}\,du\)</p>
+<p style="display: flex; justify-content: center;">\(= 5\int \frac{1}{\sqrt{25(9u^2-1)}}\,du\)</p>
+<p style="display: flex; justify-content: center;">\(= \int \frac{1}{\sqrt{9u^2-1}}\,du\)</p> <br/>
 
 
+        Misalkan \(u=\frac{1}{3} \sec v,\) sehingga \(du=\frac{1}{3} \sec v \tan v dv\) <br/>
+<p style="display: flex; justify-content: center;">\(= \int \frac{1}{\sqrt{9(\frac{1}{3} \sec v)^2-1}} \cdot \frac{1}{3} \sec v \tan v dv\)</p>
+<p style="display: flex; justify-content: center;">\(= \int \frac{1}{\sqrt{\sec^2 v-1}} \cdot \frac{1}{3} \sec v \tan v dv\)</p>
+<p style="display: flex; justify-content: center;">\(= \int \frac{1}{\tan v} \cdot \frac{1}{3} \sec v \tan v dv\)</p>
+<p style="display: flex; justify-content: center;">\(= \frac{1}{3} \int \sec v dv\)</p>
+<p style="display: flex; justify-content: center;">\(= \frac{1}{3} \ln |\sec v + \tan v| + C\)</p>
+<p style="display: flex; justify-content: center;">\(= \frac{1}{3} \ln |\sec(\frac{1}{3} \sec^{-1}(3u)) + \tan(\frac{1}{3} \sec^{-1}(3u))| + C\)</p>
+<p style="display: flex; justify-content: center;">\(= \frac{1}{3} \ln |\sec(\sec^{-1}(3u)) + \tan(\sec^{-1}(3u))| + C\)</p>
+<p style="display: flex; justify-content: center;">\(= \frac{1}{3} \ln |3u + \sqrt{9u^2-1}| + C\)</p>
+<p style="display: flex; justify-content: center;">\(= \frac{1}{3} \ln |3(\frac{x}{5}) + \sqrt{9(\frac{x}{5})^2-1}| + C\)</p>
+<p style="display: flex; justify-content: center;">\(= \frac{1}{3} \ln |3(\frac{x}{5}) + \sqrt{\frac{9x^2}{25}-1}| + C\)</p>
+<p style="display: flex; justify-content: center;">\(= \frac{1}{3} \ln |3(\frac{x}{5}) + \sqrt{\frac{9x^2-25}{25}}| + C\)</p>
+<p style="display: flex; justify-content: center;">\(= \frac{1}{3} \ln |3x + \sqrt{9x^2-25}| - \frac{1}{3} \ln 5 + C\)</p>
+              </div>
+            </details>
+          </div>
+        </div>
+        <div class="dfn-content">
+          <div class="latihan-box">
+            <div class="soal-latihan">
+              Hitung integral <br/>
+<p style="text-align: center;">\(\int \sqrt{\tanh x}  \mathrm{sech}^2{x}\,dx \)</p>
+            </div>
+            <div class="answer-container" style="--hint: --H6">
+              Jawab:
+              <math-field
+                class="answer"
+                style="--math-field: --M6"
+              ></math-field>
+              <div class="hint">
+                <button class="hint-button" type="button">
+                  <svg viewBox="0 0 500 500" width="30" height="30"><g><path class="path_1" style="fill: #ffffff00" d="M352.583,211.919c0-67.689-54.588-122.629-122.143-123.197c-67.974-0.572-124.261,55.222-124.26,123.198c0,33.247,13.171,63.416,34.579,85.577c25.593,26.494,40.024,61.808,40.024,98.645v13.156h97.197v-13.15c0-36.544,13.862-71.932,39.432-98.042C339.169,275.889,352.583,245.472,352.583,211.919z"/><rect class="path_2" x="180.783" y="409.297" style="fill: #ffffff00" width="97.197" height="57.125"/><path class="path_3" style="fill: #ffffff00" d="M253.254,466.422c0,14.126-11.452,25.578-25.578,25.578s-25.578-11.452-25.578-25.578H253.254z"/><g><path d="M230.523,78.722c-35.583-0.342-69.221,13.48-94.756,38.802C110.239,142.84,96.18,176.363,96.18,211.92c0,34.708,13.278,67.567,37.387,92.524c24,24.844,37.216,57.409,37.216,91.697v13.156v57.125c0,5.523,4.477,10,10,10h12.756C197.871,491.185,211.53,502,227.676,502s29.805-10.815,34.138-25.578h16.166c5.523,0,10-4.477,10-10v-57.125v-13.15c0-34.627,12.99-66.961,36.576-91.044c24.522-25.04,38.027-58.133,38.027-93.185c0-35.38-13.723-68.697-38.64-93.812C299.041,93.006,265.864,79.02,230.523,78.722z M227.676,482c-4.787,0-9.076-2.17-11.936-5.578h23.872C236.752,479.83,232.463,482,227.676,482z M267.98,456.422h-14.726h-51.156h-11.315v-37.125h77.197V456.422z M310.267,291.109c-27.269,27.844-42.287,65.148-42.287,105.039v3.15h-77.197v-3.156c0-39.5-15.211-77-42.832-105.593c-20.488-21.208-31.771-49.133-31.771-78.629c0-30.183,11.958-58.663,33.67-80.194c21.72-21.538,50.338-33.226,80.505-33.005c61.882,0.521,112.228,51.301,112.228,113.197C342.583,241.707,331.106,269.83,310.267,291.109z"/><path d="M229.381,55.584c5.523,0,10-4.477,10-10V10c0-5.523-4.477-10-10-10s-10,4.477-10,10v35.584C219.381,51.107,223.858,55.584,229.381,55.584z"/></g></g></svg>
+                </button>
+                <dialog class="hint-content" style="--hint: --H6">
+                  Substitusi \(u = \tanh x\)
+                </dialog>
+              </div>
+            </div>
+            <details class="jawaban-latihan hidden">
+              <summary>Lihat Solusi</summary>
+              <div class="solution-step">
+                <br/>
 
-    </div>
+        Misalkan \(u= \tanh x,\) sehingga \(du= \mathrm{sech}^2x \,dx\) <br/>
+<p style="display: flex; justify-content: center;">\(\int \sqrt{\tanh x}\mathrm{sech}^2x\,dx = \int \sqrt{u} du\)</p>
+<p style="display: flex; justify-content: center;">\(= \frac{2}{3} u^{\frac{3}{2}} + C\)</p>
+<p style="display: flex; justify-content: center;">\(= \frac{2}{3} (\tanh x)^{\frac{3}{2}} + C\)</p>
+              </div>
+            </details>
+          </div>
+        </div>
+        <button id="submitAnswer">Cek Jawaban</button>
+        <div id="loading" class="hidden"></div>
+      </div>
 
-    </div>
-</div> </div> 
-  
-    
-    <p id="AnakKP">&copy; Copyright 2025 | KP Mahasiswa Matematika 2022</p>
-  </div>
-  </main>
-  
-</body>
+      <div>
+        <p id="AnakKP">&copy; Copyright 2025 | KP Mahasiswa Matematika 2022</p>
+      </div>
+    </main>
+    <script type="module">
+      import { setupQuiz } from "../../Js/quiz-checker.js";
+      const ce = MathfieldElement.computeEngine;
+
+      setupQuiz([
+        [ce.parse("\\frac{e^x\\sinh(3x)+\\frac{1}{x}\\sinh(3x)-3e^x\\cosh(3x)-3\\ln(x)\\cosh(3x)}{\\sinh^2(3x)}"), ce.parse("\\frac{xe^x\\sinh(3x)+\\sinh(3x)-3xe^x\\cosh(3x)-3x\\ln(x)\\cosh(3x)}{x\\sinh^2(3x)}")],
+        ce.parse("\\frac{1}{\\operatorname{arccosh}(x)\\sqrt{x^2-1}}"),
+        ce.parse("\\frac{1}{2}\\ln\\left(\\frac{1+x}{1-x}\\right)"),
+        [ce.parse("\\ln|\\cosh(2-e^{-x})|+C"), ce.parse("\\ln|\\cosh(2-e^{-x})|"), ce.parse("\\frac{1}{2}\\ln(e^{-x}-3)+\\frac{1}{2}\\ln(e^{-x}-1)+C")],
+        [ce.parse("\\frac{1}{3}\\ln|3x+\\sqrt{9x^2-25}|+C"), ce.parse("\\frac{1}{3}\\ln|3x+\\sqrt{9x^2-25}|-\\frac{1}{3}\\ln(5)+C"), ce.parse("\\frac{1}{3}\\ln|3x+\\sqrt{9x^2-25}|")],
+        [ce.parse("\\frac{2}{3}(\\tanh(x))^{3/2}+C"), ce.parse("\\frac{2}{3}(\\tanh(x))^{3/2}")],
+      ]);
+    </script>
+  </body>
 </html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- shortcut icon -->
+    <link
+      rel="shortcut icon"
+      href="https://www.its.ac.id/pendidikan/wp-content/themes/UnitITS/assets/img/favicon.png"
+    />
+
+    <!-- custom css file -->
+    <link rel="stylesheet" href="../../style/learn.css" />
+
+    <title>Kalkulus 1</title>
+
+    <!-- font awesome for logo FB, IG, etc-->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+
+    <!-- katex for equation -->
+    <script type="text/javascript">
+      document.addEventListener("DOMContentLoaded", function () {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false },
+            { left: "\\[", right: "\\]", display: true },
+            {
+              left: "\\begin{equation*}",
+              right: "\\end{equation*}",
+              display: true,
+            },
+            {
+              left: "\\begin{equation}",
+              right: "\\end{equation}",
+              display: true,
+            },
+            { left: "\\begin{align}", right: "\\end{align}", display: true },
+            { left: "\\begin{align*}", right: "\\end{align*}", display: true },
+          ],
+          throwOnError: false,
+        });
+      });
+    </script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css"
+      crossorigin="anonymous"
+    />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"
+      crossorigin="anonymous"
+      onload="renderMathInElement(document.body);"
+    ></script>
+
+    <!-- math input -->
+    <script src="https://unpkg.com/mathlive"></script>
+
+    <script
+      type="text/javascript"
+      src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.2.3/purify.min.js"
+    ></script>
+  </head>
+  <body>
+    <nav class="sidebar hidden-nav" id="sidebar"></nav>
+    <header id="header"></header>
+    <script type="text/javascript" src="../../Js/import.js" defer></script>
+
+    <div class="progress-container">
+      <div class="progress-bar" id="myBar"></div>
+    </div>
+
+    <main class="content" id="main-content">
+      <h2 class="judul-bab-container">
+        <section class="no-subbab">6.6</section>
+        <span class="judul-bab">Integral Tertentu dengan Substitusi</span>
+      </h2>
+
+      <p>
+        Pada bagian ini akan dibahas cara menyelesaikan suatu integral tertentu:
+        $$\int_a^b h(x)\,dx$$
+        dengan metode substitusi. Terdapat dua metode yang dapat digunakan:
+      </p>
+
+      <div class="dfn-box definisi">
+        <div class="dfn-header">Metode Penyelesaian Integral Tertentu dengan Substitusi</div>
+        <div class="dfn-content">
+          <b>Cara 1 (Tanpa Mengubah Batas Integrasi):</b>
+          <ol class="itemaze arabic">
+            <li>Selesaikan bentuk integral tak-tentu $\displaystyle \int h(x)\,dx$ dengan substitusi $u = g(x)$ sampai kembali ke variabel $x$.</li>
+            <li>Gunakan teorema fundamental kalkulus: $\displaystyle \int_a^b h(x)\,dx = \left[\int h(x)\,dx\right]_a^b$.</li>
+          </ol>
+          <br />
+          <b>Cara 2 (Dengan Mengubah Batas Integrasi):</b>
+          <ol class="itemaze arabic">
+            <li>Nyatakan integral dalam bentuk $\displaystyle \int_a^b f(g(x))g'(x)\,dx$.</li>
+            <li>Lakukan substitusi $u = g(x)$ dan $du = g'(x)\,dx$.</li>
+            <li>Ubah batas integrasi: ketika $x = a \implies u = g(a)$ dan ketika $x = b \implies u = g(b)$.</li>
+            <li>Hitung langsung dalam variabel $u$:
+              $$\int_a^b f(g(x))g'(x)\,dx = \int_{g(a)}^{g(b)} f(u)\,du$$
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="dfn-box contoh">
+        <div class="dfn-header">Contoh 1 (EAS 2022)</div>
+        <div class="dfn-content">
+          Jika diketahui $\displaystyle \int_{-7}^1 f(x)\,dx = 6$, maka hitunglah $\displaystyle \int_{-2}^0 x^2 f(x^3+1)\,dx$.
+          <details class="solution">
+            <summary>Pembahasan</summary>
+            <div class="solution-step">
+              Gunakan Cara 2 (penyesuaian batas integrasi).
+              <br />
+              Pilih $u = x^3 + 1 \implies du = 3x^2\,dx \iff x^2\,dx = \dfrac{1}{3}du$.
+              <br /><br />
+              Penyesuaian batas integrasi:
+              <ul>
+                <li>Batas bawah: $x = -2 \implies u = (-2)^3 + 1 = -7$</li>
+                <li>Batas atas: $x = 0 \implies u = 0^3 + 1 = 1$</li>
+              </ul>
+              Substitusikan ke integral:
+              $$\int_{-2}^0 x^2 f(x^3+1)\,dx = \int_{-7}^1 f(u) \cdot \frac{1}{3}du = \frac{1}{3}\int_{-7}^1 f(u)\,du$$
+              Karena $\int_{-7}^1 f(u)\,du = 6$, maka hasilnya adalah:
+              $$\frac{1}{3}(6) = 2$$
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="dfn-box contoh">
+        <div class="dfn-header">Contoh 2 (EAS 2023)</div>
+        <div class="dfn-content">
+          Hitung integral tertentu:
+          $$\int_0^4 \frac{4x}{\sqrt{2x+1}}\,dx$$
+          <details class="solution">
+            <summary>Pembahasan</summary>
+            <div class="solution-step">
+              Gunakan Cara 1. Pertama, selesaikan integral tak-tentunya:
+              $$\int \frac{4x}{\sqrt{2x+1}}\,dx$$
+              Misalkan $u = 2x+1 \implies du = 2\,dx \iff dx = \frac{du}{2}$ dan $x = \frac{u-1}{2}$.
+              \begin{align*}
+                \int \frac{4x}{\sqrt{2x+1}}\,dx &= \int \frac{4\left(\frac{u-1}{2}\right)}{\sqrt{u}}\frac{du}{2} = \int (u-1)u^{-1/2}\,du\\
+                &= \int (u^{1/2} - u^{-1/2})\,du = \frac{2}{3}u^{3/2} - 2u^{1/2} + C\\
+                &= \frac{2}{3}(2x+1)\sqrt{2x+1} - 2\sqrt{2x+1} + C
+              \end{align*}
+              Evaluasi dari batas $x=0$ sampai $x=4$:
+              \begin{align*}
+                \left[\frac{2}{3}(2x+1)\sqrt{2x+1} - 2\sqrt{2x+1}\right]_0^4 &= \left(\frac{2}{3}(9)(3) - 2(3)\right) - \left(\frac{2}{3}(1)(1) - 2(1)\right)\\
+                &= (18 - 6) - \left(\frac{2}{3} - 2\right) = 12 - \left(-\frac{4}{3}\right)\\
+                &= 12 + \frac{4}{3} = \frac{40}{3}
+              \end{align*}
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="dfn-box latihan">
+        <div class="dfn-header">Latihan!</div>
+        <div class="dfn-content">
+          <div class="latihan-box">
+            <div class="evaluation-label"><span>EAS 2023</span></div>
+            <div class="soal-latihan">
+              Hitung integral tertentu:
+              $$\int_0^2 (2-x)^{10}\,dx$$
+            </div>
+            <div class="answer-container" style="--hint: --H1">
+              Jawab:
+              <math-field class="answer" style="--math-field: --M1"></math-field>
+              <div class="hint">
+                <button class="hint-button">
+                  <svg viewBox="0 0 500 500" width="30" height="30">
+                    <path fill="currentColor" d="M250,50 C167,50 100,117 100,200 C100,255 130,303 175,329 L175,375 C175,389 186,400 200,400 L300,400 C314,400 325,389 325,375 L325,329 C370,303 400,255 400,200 C400,117 333,50 250,50 Z"/>
+                  </svg>
+                </button>
+                <dialog class="hint-content" style="--hint: --H1">
+                  Substitusi $u = 2-x$, sehingga $du = -dx$. Batas berubah dari $x=0 \implies u=2$ dan $x=2 \implies u=0$.
+                </dialog>
+              </div>
+            </div>
+            <details class="jawaban-latihan hidden">
+              <summary>Lihat Solusi</summary>
+              <div class="solution-step">
+                Misalkan $u = 2 - x \implies du = -dx$.
+                <br />
+                Batas integrasi:
+                $$x = 0 \implies u = 2, \quad x = 2 \implies u = 0$$
+                Maka:
+                $$\int_0^2 (2-x)^{10}\,dx = \int_2^0 u^{10}(-du) = \int_0^2 u^{10}\,du = \left[\frac{u^{11}}{11}\right]_0^2 = \frac{2^{11}}{11} = \frac{2048}{11}$$
+                Jadi, hasil integrasinya adalah $\boxed{\dfrac{2048}{11}}$.
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="dfn-content">
+          <div class="latihan-box">
+            <div class="evaluation-label"><span>EAS 2023</span></div>
+            <div class="soal-latihan">
+              Hitung integral tertentu:
+              $$\int_0^1 \frac{x+2}{\sqrt{x^2+4x+5}}\,dx$$
+            </div>
+            <div class="answer-container" style="--hint: --H2">
+              Jawab:
+              <math-field class="answer" style="--math-field: --M2"></math-field>
+              <div class="hint">
+                <button class="hint-button">
+                  <svg viewBox="0 0 500 500" width="30" height="30">
+                    <path fill="currentColor" d="M250,50 C167,50 100,117 100,200 C100,255 130,303 175,329 L175,375 C175,389 186,400 200,400 L300,400 C314,400 325,389 325,375 L325,329 C370,303 400,255 400,200 C400,117 333,50 250,50 Z"/>
+                  </svg>
+                </button>
+                <dialog class="hint-content" style="--hint: --H2">
+                  Misalkan $u = x^2 + 4x + 5$, sehingga $du = (2x+4)\,dx = 2(x+2)\,dx$.
+                </dialog>
+              </div>
+            </div>
+            <details class="jawaban-latihan hidden">
+              <summary>Lihat Solusi</summary>
+              <div class="solution-step">
+                Pilih $u = x^2 + 4x + 5 \implies du = (2x+4)\,dx = 2(x+2)\,dx \iff (x+2)\,dx = \frac{1}{2}du$.
+                <br /><br />
+                Penyesuaian batas:
+                <ul>
+                  <li>Batas bawah: $x = 0 \implies u = 0^2 + 4(0) + 5 = 5$</li>
+                  <li>Batas atas: $x = 1 \implies u = 1^2 + 4(1) + 5 = 10$</li>
+                </ul>
+                Maka:
+                $$\int_0^1 \frac{x+2}{\sqrt{x^2+4x+5}}\,dx = \int_5^{10} \frac{1}{\sqrt{u}} \cdot \frac{1}{2}du = \frac{1}{2}\left[2\sqrt{u}\right]_5^{10} = \sqrt{10} - \sqrt{5}$$
+                Jadi, hasil integrasi adalah $\boxed{\sqrt{10} - \sqrt{5}}$.
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <button id="submitAnswer">Cek Jawaban</button>
+        <div id="loading" class="hidden"></div>
+      </div>
+    </main>
+
+    <script type="module">
+      import { setupQuiz } from "../../Js/quiz-checker.js";
+      import "//unpkg.com/@cortex-js/compute-engine";
+
+      const ce = MathfieldElement.computeEngine;
+      const correctAnswers = [
+        ce.parse("\\frac{2048}{11}"),
+        ce.parse("\\sqrt{10}-\\sqrt{5}")
+      ];
+
+      setupQuiz(correctAnswers, {
+        0: (el, ce) => {
+          const val = (el.value || "").replace(/\s/g, "");
+          return val.includes("2048/11") || val.includes("\\frac{2048}{11}") || (el.expression && el.expression.isSame(ce.parse("\\frac{2048}{11}")));
+        },
+        1: (el, ce) => {
+          const val = (el.value || "").replace(/\s/g, "");
+          return val.includes("\\sqrt{10}-\\sqrt{5}") || val.includes("-\\sqrt{5}+\\sqrt{10}") || (el.expression && el.expression.isSame(ce.parse("\\sqrt{10}-\\sqrt{5}")));
+        }
+      });
+    </script>
+  </body>
+</html>

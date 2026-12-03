@@ -483,59 +483,23 @@
       </div>
     </main>
     <script type="module">
-      import "//unpkg.com/mathlive?module";
-      import "//unpkg.com/@cortex-js/compute-engine";
+      import { setupQuiz } from "../../Js/quiz-checker.js";
 
-      const ce = MathfieldElement.computeEngine;
-
-      const answerButton = document.getElementById("submitAnswer");
-      const answerElements = document.querySelectorAll(".answer");
-
-      const correctAnswers = ["E", ["B", "E"]];
-
-      answerButton.addEventListener("click", () => {
-        const loading = document.getElementById("loading");
-        const feedback = document.querySelectorAll(".jawaban-latihan");
-        const option = document.querySelectorAll(".option input");
-        const choice_1 = document.querySelector(
-          ".option input[name=question1]:checked"
-        );
-        const choice_2 = document.querySelectorAll(
-          ".option input[name=question2]:checked"
-        );
-        option.forEach((op) => {
-          op.parentElement.style.backgroundColor = "rgba(255, 192, 203, 0)";
-          op.parentElement.style.color = "black";
-        });
-
-        loading.classList.remove("hidden");
-
-        setTimeout(() => {
-          loading.classList.add("hidden");
-          feedback.forEach((el) => {
-            el.classList.remove("hidden");
-          });
-          if (choice_1.value != correctAnswers[0]) {
-            choice_1.parentElement.style.backgroundColor =
-              "rgba(255, 192, 203, 0.5)";
-            choice_1.parentElement.style.color = "red";
-          } else {
-            choice_1.parentElement.style.backgroundColor =
-              "rgba(172, 255, 47, 0.5)";
-            choice_1.parentElement.style.color = "green";
+      setupQuiz([], {
+        multipleChoice: () => {
+          const choice_1 = document.querySelector(".option input[name=question1]:checked");
+          const choice_2 = document.querySelectorAll(".option input[name=question2]:checked");
+          if (choice_1) {
+            const ok = choice_1.value === "E";
+            choice_1.parentElement.style.backgroundColor = ok ? "rgba(172, 255, 47, 0.5)" : "rgba(255, 192, 203, 0.5)";
+            choice_1.parentElement.style.color = ok ? "green" : "red";
           }
           choice_2.forEach((choice) => {
-            if (!correctAnswers[1].includes(choice.value)) {
-              choice.parentElement.style.backgroundColor =
-                "rgba(255, 192, 203, 0.5)";
-              choice.parentElement.style.color = "red";
-            } else {
-              choice.parentElement.style.backgroundColor =
-                "rgba(172, 255, 47, 0.5)";
-              choice.parentElement.style.color = "green";
-            }
+            const ok = ["B", "E"].includes(choice.value);
+            choice.parentElement.style.backgroundColor = ok ? "rgba(172, 255, 47, 0.5)" : "rgba(255, 192, 203, 0.5)";
+            choice.parentElement.style.color = ok ? "green" : "red";
           });
-        }, 2000);
+        }
       });
     </script>
   </body>

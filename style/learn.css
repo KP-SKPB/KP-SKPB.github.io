@@ -571,6 +571,7 @@ math-field {
   border: 2px solid var(--second-color);
   margin-left: -0.1em;
   float: right;
+  anchor-name: var(--hint);
 }
 
 .hint-content {
@@ -586,6 +587,7 @@ math-field {
 
 .hint-button {
   background-color: rgba(240, 240, 151, 0.5);
+  width: 68px;
   height: 68px;
   border: none;
   font-size: 16px;
@@ -668,6 +670,53 @@ details.jawaban-latihan::details-content {
   background-color: #a98600;
   font-size: 0.8em;
   transition: color 0.5s ease, font-size 0.5s ease;
+}
+
+/* Shared Kalkulus 1/2 material layout */
+.materi1 {
+  padding-left: 1.25em;
+}
+
+main.content h3 {
+  margin-top: 1rem;
+  margin-bottom: 0.75rem;
+  font-size: 118%;
+}
+
+main.content table {
+  margin: 1rem auto;
+  border-collapse: collapse;
+  max-width: 100%;
+}
+
+main.content table th,
+main.content table td {
+  border: 1px solid var(--text-color);
+  padding: 0.35em 0.6em;
+  vertical-align: top;
+}
+
+#homeContoh,
+#homeSoal {
+  margin-top: 2rem;
+}
+
+#homeContoh > h2,
+#homeSoal > h2,
+#home > h2[style] {
+  display: none;
+}
+
+#homeSoal {
+  border: 5px solid var(--latihan-color);
+  border-radius: 10px;
+  padding: 10px;
+  background-color: var(--bg-color);
+}
+
+#homeSoal .content,
+#homeSoal .home {
+  max-width: none;
 }
 
 .illust {

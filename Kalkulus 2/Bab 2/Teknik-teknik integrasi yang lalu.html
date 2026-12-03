@@ -1,308 +1,247 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- custom css file -->
-    <link rel="stylesheet" href="../../styles/Subbab.css">
+    <link
+      rel="shortcut icon"
+      href="https://www.its.ac.id/pendidikan/wp-content/themes/UnitITS/assets/img/favicon.png"
+    />
+    <link rel="stylesheet" href="../../style/learn.css" />
+    <title>Kalkulus 2</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
 
-    <link rel="icon" type="image/png" href="../images/logo.png">
-
-    <title>Kalkulus II</title>
-
-    <!-- font awesome for logo FB, IG, etc-->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-
-    <link rel="icon" type="image/png" href="../../images/logo.png">
-    <!-- jquery cdn link  -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-    <!-- custom js file -->
-    <script type="text/javascript" src="../../jscript/learn.js" defer></script>
-    <!-- mathjax for equation -->
-    <script id="MathJax-script" async
-          src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    <!-- math input -->
+    <script type="text/javascript">
+      document.addEventListener("DOMContentLoaded", function () {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false },
+            { left: "\\[", right: "\\]", display: true },
+            { left: "\\begin{equation*}", right: "\\end{equation*}", display: true },
+            { left: "\\begin{equation}", right: "\\end{equation}", display: true },
+            { left: "\\begin{align}", right: "\\end{align}", display: true },
+            { left: "\\begin{align*}", right: "\\end{align*}", display: true },
+          ],
+          throwOnError: false,
+        });
+      });
+    </script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css"
+      integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib"
+      crossorigin="anonymous"
+    />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"
+      integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"
+      integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh"
+      crossorigin="anonymous"
+      onload="renderMathInElement(document.body);"
+    ></script>
     <script src="https://unpkg.com/mathlive"></script>
+    <script
+      type="text/javascript"
+      src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.2.3/purify.min.js"
+    ></script>
+  </head>
+  <body>
+    <nav class="sidebar hidden-nav" id="sidebar"></nav>
+    <header id="header"></header>
+    <script type="text/javascript" src="../../Js/import2.js" defer></script>
 
-    <style>
-      body {
-        background-image: url(../images/Rectorate\ of\ ITS.jpg);
-        background-size: cover;
-        background-attachment: fixed;
-        background-repeat: no-repeat;
-        background-position: center;
-        z-index: -1;
-      }
+    <div class="progress-container">
+      <div class="progress-bar" id="myBar"></div>
+    </div>
 
-      
-    </style>
-    
-</head>
-<body>
-  <!-- <header>RANGKUMAN MATERI BAB </header> -->
-    <!-- MENU SIDEBAR -->
-    <nav class="sidebar">
-      <ol id="menu">
-        <div id="sidebar-btn">
-          <span class="logo" title="Beranda"><a href="../Kalkulus_2.html"> KALKULUS II</a></span>
-          <button onclick="toggleSidebar()" id="toggle-btn" title="fullscreen">
-            <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill=""><path d="m313-480 155 156q11 11 11.5 27.5T468-268q-11 11-28 11t-28-11L228-452q-6-6-8.5-13t-2.5-15q0-8 2.5-15t8.5-13l184-184q11-11 27.5-11.5T468-692q11 11 11 28t-11 28L313-480Zm264 0 155 156q11 11 11.5 27.5T732-268q-11 11-28 11t-28-11L492-452q-6-6-8.5-13t-2.5-15q0-8 2.5-15t8.5-13l184-184q11-11 27.5-11.5T732-692q11 11 11 28t-11 28L577-480Z"/></svg>
-          </button>
-        </div>
-        <li class="active" id="size">
-          <a>
-            <button onclick="toggleSubMenu(this.parentElement)" class="dropdown-btn">
-              <span class="link-text" id="bold" title="1. Fungsi Transenden">[1] Fungsi Transenden</span>
-            </button>
-          </a>
-          <ol class="sub-menu">
-            <div>
-              <li><a href="../Bab 1/1F Eksponen dan Log.html">Fungsi Eksponensial dan Logaritma</a></li>
-              <li><a href="../Bab 1/2F Invers n Trigono.html">Fungsi Invers Trigonometri</a></li>
-              <li><a href="../Bab 1/Fungsi Hiperbola.html">Fungsi Hiperbola</a></li>
-            </div>
-            </ol>
-        </li>
-        <li class="active" id="size">
-          <a>
-            <button onclick="toggleSubMenu(this)" class="dropdown-btn">
-              <span class="link-text" id="bold" title="2. Teknik Integrasi">[2] Teknik Integrasi</span>
-            </button>
-          </a>
-          <ol class="sub-menu">
-            <div>
-            <li><a href="../Bab 2/1Integrasi Parsial dan Integrasi Fungsi Trigonometri.html">Integrasi Parsial dan Interaksi <br> Fungsi Trigonometri</a></li>
-            <li><a href="../Bab 2/Integrasi Fungsi Rasional dan Pecahan Rasional.html">Integrasi Fungsi Rasional <br> dan Pecahan Rasional</a></li>
-            <li><a href="../Bab 2/Teknik-teknik integrasi yang lalu.html">Teknik-teknik integrasi <br>yang lalu</a></li>
-            </div>
-          </ol>
-        </li>
-        <li class="active" id="size">
-          <a>
-            <button onclick="toggleSubMenu(this)" class="dropdown-btn">
-              <span class="link-text" id="bold" title="3. Integrasi Numerik Integrasi Tak Wajar" >[3] Integrasi Numerik <br>dan Integrasi Tak Wajar</span>
-            </button>
-          </a>
-          <ol class="sub-menu">
-            <div>
-            <li><a href="../Bab 3/Integrasi Numerik.html">Integrasi Numerik</a></li>
-            <li><a href="../Bab 3/Integrasi Tak Wajar.html">Integrasi Tak Wajar</a></li>
-            <li><a href="../Bab 3/Limit Bentuk Tak Tentu.html">Limit Bentuk Tak Tentu</a></li>
-            </div>
-          </ol>
-        </li>
-        <li class="active" id="size">
-          <a>
-            <button onclick="toggleSubMenu(this)" class="dropdown-btn">
-              <span class="link-text" id="bold" title="4. Aplikasi Integral Tertentu">[4] Aplikasi Integral Tertentu</span>
-            </button>
-          </a>
-          <ol class="sub-menu">
-            <div>
-            <li><a href="../Bab 4/1Luas antara Dua Kurva.html">Luas antara Dua Kurva</a></li>
-            <li><a href="../Bab 4/2Menghitung Volume Benda Putar.html">Menghitung Volume Benda Putar</a></li>
-            <li><a href="../Bab 4/3Panjang suatu Kurva.html">Panjang Suatu Kurva</a></li>
-            <li><a href="../Bab 4/4Luas Permukaan Benda Putar.html">Luas Permukaan Benda Putar</a></li>
-            <li><a href="../Bab 4/Titik Berat (Pusat Massa dan Centroid).html">Titik Berat (Pusat Massa <br>dan Centroid)</a></li>
-            </div>
-          </ol>
-        </li>
-        <li class="active" id="size">
-          <a>
-            <button onclick="toggleSubMenu(this)" class="dropdown-btn">
-              <span class="link-text" id="bold" title="5. Persamaan Parametrik dan Koordinat Kutub">[5] Persamaan Parametrik <br>dan Koordinat Kutub</span>
-            </button>
-          </a>
-          <ol class="sub-menu">
-            <div>
-              <li><a href="../Bab 5/1Persamaan Parametrik.html">Persamaan Parametrik</a></li>
-              <li><a href="../Bab 5/2Koordinat Kutub.html">Koordinat Kutub</a></li>
-              <li><a href="../Bab 5/3Grafik dalam Koordinat Kutub.html">Grafik dalam Koordinat Kutub</a></li>
-              <li><a href="../Bab 5/Luas dan Volume dalam Koordinat Kutub.html">Luas dan Volume dalam <br>Koordinat Kutub</a></li>
-              <li><a href="../Bab 5/Garis Singgung dan Panjang Busur di Koordinat Kutub.html">Garis Singgung dan Panjang <br> Busur di Koordinat Kutub</a></li>
-            </div>
-          </ol>
-        </li>
-        <li class="active" id="size">
-          <a>
-            <button onclick="toggleSubMenu(this)" class="dropdown-btn">
-              <span class="link-text" id="bold" title="6. Barisan dan Deret">[6] Barisan dan Deret</span>
-            </button>
-          </a>
-          <ol class="sub-menu">
-            <div>
-              <li><a href="../Bab 6/1Barisan Tak Hingga.html">Barisan Tak Hingga</a></li>
-              <li><a href="../Bab 6/2Deret Tak Hingga.html">Deret Tak Hingga</a></li>
-              <li><a href="../Bab 6/3Uji Konvergensi.html">Uji Konvergensi</a></li>
-              <li><a href="../Bab 6/Deret Pangkat, Deret Taylor dan Mclaurin.html">Deret Pangkat; Deret Taylor <br> dan Mclaurin</a></li>
-              <li><a href="../Bab 6/Diferensiasi dan Integrasi Deret Pangkat.html">Diferensiasi dan Integrasi <br> Deret Pangkat</a></li>
-            </div>
-          </ol>
-        </li>
-        <li><a href="../../mainWeb/Web.html" title="Beranda SKPB" id="Back">Kembali</a></li>
-      </ol>
-    </nav>
+    <main class="content" id="main-content">
+      <h2 class="judul-bab-container">
+        <section class="no-subbab">2.3</section>
+        <span class="judul-subbab">Teknik-teknik Integrasi yang Lain</span>
+      </h2>
 
-   <main class="content">
-      <h1 style="display: flex; justify-content: left; font-family:Verdana;"> <u>BAB 2 : TEKNIK INTEGRASI</u></h1><br>
-      <h2 style="display: flex; justify-content: left; font-family:Arial;">2.3 Teknik-teknik Integrasi yang Lain</h2> <br>
-
-    <div id="home">
-      <h2 style="text-align: center;">A) Rangkuman Materi</h2> <br>
+      <div id="home">
         <p style="font-size: 118%;"><b>1 Substitusi trigonometri</b> </p>
 <table border="1">
-  <head>
-    <tr>
-      <th>Ekspresi dalam integran</th>
-      <th>Substitusi</th>
-      <th>Pembatasan &theta;</th>
-      <th>Kesamaan trigonometri</th>
-    </tr>
-  </head>
-  <tbody>
-    <tr>
-      <td>\(\sqrt{a^2 - x^2}\)</td>
-      <td>\(x = a \sin &theta;\)</td>
-      <td>\(-\pi/2 \le &theta; \le \pi/2\)</td>
-      <td>\(a^2 - a^2 \sin^2 &theta; = a^2 \cos^2 &theta;\)</td>
-    </tr>
-    <tr>
-      <td>\(\sqrt{a^2 + x^2}\)</td>
-      <td>\(x = a \tan &theta;\)</td>
-      <td>\(-\pi/2 < &theta; < \pi/2\)</td>
-      <td>\(a^2 + a^2 \tan^2 &theta; = a^2 \sec^2 &theta;\)</td>
-    </tr>
-    <tr>
-      <td>\(\sqrt{x^2 - a^2}\)</td>
-      <td>\(x = a \sec &theta;\)</td>
-      <td>
+<thead>
+<tr>
+<th>Ekspresi dalam integran</th>
+<th>Substitusi</th>
+<th>Pembatasan θ</th>
+<th>Kesamaan trigonometri</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>\(\sqrt{a^2 - x^2}\)</td>
+<td>\(x = a \sin θ\)</td>
+<td>\(-\pi/2 \le θ \le \pi/2\)</td>
+<td>\(a^2 - a^2 \sin^2 θ = a^2 \cos^2 θ\)</td>
+</tr>
+<tr>
+<td>\(\sqrt{a^2 + x^2}\)</td>
+<td>\(x = a \tan θ\)</td>
+<td>\(-\pi/2 &lt; θ &lt; \pi/2\)</td>
+<td>\(a^2 + a^2 \tan^2 θ = a^2 \sec^2 θ\)</td>
+</tr>
+<tr>
+<td>\(\sqrt{x^2 - a^2}\)</td>
+<td>\(x = a \sec θ\)</td>
+<td>
         \begin{cases}
         0 ≤ θ ≤ π/2  (x ≥ a) \\
         π ≤ θ &lt; 3π/2  (x ≤ −a)
         \end{cases}
       </td>
-      <td>\(a^2 \sec^2 &theta; - a^2 = a^2 \tan^2 &theta;\)</td>
-    </tr>
-  </tbody>
+<td>\(a^2 \sec^2 θ - a^2 = a^2 \tan^2 θ\)</td>
+</tr>
+</tbody>
 </table>
-        
 <p style="font-size: 118%;"><b>2 Integral yang mencakup \(ax^2+bx+c\)</b> </p>
-Misalkan a,b &ne; 0, integrasi yang mengandung \(ax^2+bx+c\) dapat dilakukan dengan <b>membuat kuadrat sempurna.</b>
-
+Misalkan a,b ≠ 0, integrasi yang mengandung \(ax^2+bx+c\) dapat dilakukan dengan <b>membuat kuadrat sempurna.</b>
 <p style="font-size: 118%;"><b>3 Integral yang Memuat Pangkat Rasional</b> </p>
-Integrasi yang mengandung pangkat rasional dapat diselesaikan dengan <b>substitusi \(u=x^{\frac{1}{n}}\)</b>, dengan n adalah KPK dari penyebut dalam pangkat (\x\). lebih lanjut \(u=(x+a)^\frac{1}{n}\)
+Integrasi yang mengandung pangkat rasional dapat diselesaikan dengan <b>substitusi \(u=x^{\frac{1}{n}}\)</b>, dengan n adalah KPK dari penyebut dalam pangkat \(x\). Lebih lanjut \(u=(x+a)^\frac{1}{n}\)
 
 <p style="font-size: 118%;"><b>4 Integral yang Memuat Fungsi-fungsi rasional dalam \(sin x\) dan \(cos x\)</b> </p>
 <ul>
-  <li>\(tan(\pi/2=u\)</li>
-  <li>\(x=2tan_{-1}u\)</li>
-  <li>\(sin(\pi /2)=\frac{u}{\sqrt{1+u^2}}\)</li>
-  <li>\(cos(\pi /2)=\frac{1}{\sqrt{1+u^2}}\)</li>
-  <li>\(sin x = \frac{2u}{1+u^2}\)</li>
-  <li>\(cos x = \frac{1-u^2}{1+u^2}\)</li>
-  <li>\(tan x = \frac{2u}{1-u^2}\)</li>
-  <li>\(dx = \frac{2}{(1+u^2)^2} du\)</li>
+<li>\(tan(\pi/2=u\)</li>
+<li>\(x=2tan_{-1}u\)</li>
+<li>\(sin(\pi /2)=\frac{u}{\sqrt{1+u^2}}\)</li>
+<li>\(cos(\pi /2)=\frac{1}{\sqrt{1+u^2}}\)</li>
+<li>\(sin x = \frac{2u}{1+u^2}\)</li>
+<li>\(cos x = \frac{1-u^2}{1+u^2}\)</li>
+<li>\(tan x = \frac{2u}{1-u^2}\)</li>
+<li>\(dx = \frac{2}{(1+u^2)^2} du\)</li>
 </ul>
-
 <p style="font-size: 118%;"><b>5 Tambahan: Substitusi Hiperbolik</b></p>
-
 <table>
-  <head>
-    <tr>
-      <th>Ekspresi dalam integran</th>
-      <th>Substitusi</th>
-      <th>Pembatasan &theta;</th>
-      <th>Kesamaan trigonometri</th>
-    </tr>
-    </head>
-    <body>
-      <tr>
-      <td>\(\sqrt{a^2 - x^2}\)</td>
-      <td>\(x = a \sin &theta;\)</td>
-      <td>\(-\pi/2 \le &theta; \le \pi/2\)</td>
-      <td>\(a^2 - a^2 \sin^2 &theta; = a^2 \cos^2 &theta;\)</td>
-    </tr>
-    <tr>
-      <td>\(\sqrt{a^2 + x^2}\)</td>
-      <td>\(x = a \tan &theta;\)</td>
-      <td>\(-\pi/2 < &theta; < \pi/2\)</td>
-      <td>\(a^2 + a^2 \tan^2 &theta; = a^2 \sec^2 &theta;\)</td>
-    </tr>
-    <tr>
-      <td>\(\sqrt{x^2 - a^2}\)</td>
-      <td>\(x = a \sec &theta;\)</td>
-      <td>
+<thead>
+<tr>
+<th>Ekspresi dalam integran</th>
+<th>Substitusi</th>
+<th>Pembatasan θ</th>
+<th>Kesamaan trigonometri</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>\(\sqrt{a^2 - x^2}\)</td>
+<td>\(x = a \sin θ\)</td>
+<td>\(-\pi/2 \le θ \le \pi/2\)</td>
+<td>\(a^2 - a^2 \sin^2 θ = a^2 \cos^2 θ\)</td>
+</tr>
+<tr>
+<td>\(\sqrt{a^2 + x^2}\)</td>
+<td>\(x = a \tan θ\)</td>
+<td>\(-\pi/2 &lt; θ &lt; \pi/2\)</td>
+<td>\(a^2 + a^2 \tan^2 θ = a^2 \sec^2 θ\)</td>
+</tr>
+<tr>
+<td>\(\sqrt{x^2 - a^2}\)</td>
+<td>\(x = a \sec θ\)</td>
+<td>
         \begin{cases}
         0 ≤ θ ≤ π/2  (x ≥ a) \\
         π ≤ θ &lt; 3π/2  (x ≤ −a)
         \end{cases}
       </td>
-      <td>\(a^2 \sec^2 &theta; - a^2 = a^2 \tan^2 &theta;\)</td>
+<td>\(a^2 \sec^2 θ - a^2 = a^2 \tan^2 θ\)</td>
 
-    </body>
-   
-</table>
-    </div>
-<div id="homeContoh">
-<h2>B) Contoh Soal</h2> <br><hr><br>
+</tr></tbody></table>
+      </div>
 
-1. <b>Soal Kuis</b>
-Dapatkan <br>
+      <div class="dfn-box contoh">
+        <div class="dfn-header">Contoh 1 (Soal Kuis)</div>
+        <div class="dfn-content">
+          Dapatkan <br/>
 <p style="text-align: center;">\(\int \frac{1}{x^2 \sqrt{x^2-9}}dx\)</p>
-<b>Pembahasan:</b>
-Perhatikan bahwa \(\sqrt{x^2-9} \) merupakan bentuk \(\sqrt{x^2 - a^2}\), dengan \(a=3\). Substitusi \(x=3 \mathrm{sec} &theta;,\) sehingga \(dx = 3 sec &theta; tan &theta; d&theta;.\)
+          <details class="solution">
+            <summary>Pembahasan</summary>
+            <div class="solution-step">
+              Perhatikan bahwa \(\sqrt{x^2-9} \) merupakan bentuk \(\sqrt{x^2 - a^2}\), dengan \(a=3\). Substitusi \(x=3 \mathrm{sec} θ,\) sehingga \(dx = 3 sec θ tan θ dθ.\)
 
-<p style="text-align: center;">\(\int \frac{1}{x^2 \sqrt{x^2-9}}dx = \int \frac{1}{(3 sec &theta;)^2 \sqrt{(3 sec &theta;)^2-9}}(3 \mathrm{sec} &theta; tan &theta;) d&theta;\)</p>
-<p style="text-align: center;">=\(\int \frac{1}{9 \mathrm{sec}^2 &theta; \sqrt{9 \mathrm{sec}^2 &theta; - 9}}(3 \mathrm{sec} &theta; tan &theta;) d&theta;\)</p>
-<p style="text-align: center;">=\(\int \frac{1}{3 \mathrm{sec}&theta; \sqrt{9 (\mathrm{sec}^2 &theta; - 1)}} tan &theta; d&theta;\)</p>
-<p style="text-align: center;">=\(\int \frac{1}{3 \mathrm{sec}&theta; \sqrt{9 tan^2 &theta;}} tan &theta; d&theta;\)</p>
-<p style="text-align: center;">=\(\int \frac{1}{3 \mathrm{sec} &theta;tan&theta;}tan &theta; d&theta;\)</p>
-<p style="text-align: center;">=\(\int \frac{1}{3 \mathrm{sec} &theta;} d&theta;\)</p>
-<p style="text-align: center;">=\(\int \frac{cos &theta;}{9}d&theta;\)</p>
-<p style="text-align: center;">=\(\frac{1}{9} \int cos &theta; d&theta;\)</p>
-<p style="text-align: center;">=\(\frac{1}{9} sin &theta; + C\)</p>
+<p style="text-align: center;">\(\int \frac{1}{x^2 \sqrt{x^2-9}}dx = \int \frac{1}{(3 sec θ)^2 \sqrt{(3 sec θ)^2-9}}(3 \mathrm{sec} θ tan θ) dθ\)</p>
+<p style="text-align: center;">=\(\int \frac{1}{9 \mathrm{sec}^2 θ \sqrt{9 \mathrm{sec}^2 θ - 9}}(3 \mathrm{sec} θ tan θ) dθ\)</p>
+<p style="text-align: center;">=\(\int \frac{1}{3 \mathrm{sec}θ \sqrt{9 (\mathrm{sec}^2 θ - 1)}} tan θ dθ\)</p>
+<p style="text-align: center;">=\(\int \frac{1}{3 \mathrm{sec}θ \sqrt{9 tan^2 θ}} tan θ dθ\)</p>
+<p style="text-align: center;">=\(\int \frac{1}{3 \mathrm{sec} θtanθ}tan θ dθ\)</p>
+<p style="text-align: center;">=\(\int \frac{1}{3 \mathrm{sec} θ} dθ\)</p>
+<p style="text-align: center;">=\(\int \frac{cos θ}{9}dθ\)</p>
+<p style="text-align: center;">=\(\frac{1}{9} \int cos θ dθ\)</p>
+<p style="text-align: center;">=\(\frac{1}{9} sin θ + C\)</p>
+            </div>
+          </details>
+        </div>
+      </div>
 
-<hr><br>
-2. <b>(Soal ETS 2020)</b> <br>
-Hitung integral 
+      <div class="dfn-box contoh">
+        <div class="dfn-header">Contoh 2 (Soal ETS 2020)</div>
+        <div class="dfn-content">
+          Hitung integral 
 <p style="text-align: center;">\(\int \frac{1}{5+5sinx}\)</p>
-<b>Pembahasan:</b>
-Misalkan \(u = 5 + 5 \sin x\), sehingga \(du = 5 \cos x dx\) &harr; \(\frac{1}{5} du = \cos x dx\) <br>
+          <details class="solution">
+            <summary>Pembahasan</summary>
+            <div class="solution-step">
+              Misalkan \(u = 5 + 5 \sin x\), sehingga \(du = 5 \cos x dx\) ↔ \(\frac{1}{5} du = \cos x dx\) <br/>
 <p style="text-align: center;">\(\int \frac{1}{5 + 5 \sin x} dx = \int \frac{1}{5+5\frac{2u}{1+u^2}} \cdot \frac{2}{(1+u^2)^2} du\)</p>
 <p style="text-align: center;">=\(\frac{1+u^2}{5(1+u^2+2u)} \cdot \frac{2}{(1+u^2)^2} du\)</p>
 <p style="text-align: center;">=\(\frac{2}{5} \int \frac{1+u^2}{(1+u^2+2u)(1+u^2)^2} du\)</p>
 <p style="text-align: center;">=\(\frac{2}{5} \int \frac{1+u^2}{(u+1)^2(u^2+1)} du\)</p>
-Misalkan \(v = u + 1\), sehingga \(du = dv\) <br>
+Misalkan \(v = u + 1\), sehingga \(du = dv\) <br/>
 <p style="text-align: center;">=\(\frac{2}{5} \int \frac{1}{u+1}^2 du\)</p>
 <p style="text-align: center;">=\(\frac{2}{5} \int \frac{1}{v^2} dv\)</p>
 <p style="text-align: center;">=\(\frac{2}{5} \cdot \frac{-1}{v} + C\)</p>
 <p style="text-align: center;">=\(\frac{-2}{5(u+1)} + C\)</p>
-<p style="text-align: center;">=\(\frac{-2}{5(tan(&pi;/2)+1)} + C\)</p>
+<p style="text-align: center;">=\(\frac{-2}{5(tan(π/2)+1)} + C\)</p>
+            </div>
+          </details>
+        </div>
+      </div>
 
-3. Selesaikan 
+      <div class="dfn-box contoh">
+        <div class="dfn-header">Contoh 3</div>
+        <div class="dfn-content">
+          Selesaikan 
 <p style="text-align: center;">\(\int \frac{x}{x+3}^{\frac{1}{5}}dx\)</p>
-
-<b>Pembahasan:</b>
-
-Misalkan \(u = (x+3)^{\frac{1}{5}}\), sehingga \(du = \frac{1}{5}(x+3)^{-\frac{4}{5}}dx\) &harr; \(dx = 5(x+3)^{\frac{4}{5}}du\) &harr; 5u^4du=dx <br>
+          <details class="solution">
+            <summary>Pembahasan</summary>
+            <div class="solution-step">
+              Misalkan \(u = (x+3)^{\frac{1}{5}}\), sehingga \(du = \frac{1}{5}(x+3)^{-\frac{4}{5}}dx\) ↔ \(dx = 5(x+3)^{\frac{4}{5}}du\) ↔ 5u^4du=dx <br/>
 <p style="text-align: center;">\(\int \frac{x}{x+3}^{\frac{1}{5}}dx = \int \frac{(u^5-3)}{u} 5u^4 du\)</p>
 <p style="text-align: center;">=\(5 \int (u^8 - 3u^4) du\)</p>
 <p style="text-align: center;">=\(5 \cdot \frac{1}{9} u^9 - 5 \cdot \frac{3}{5} u^5 + C\)</p>
 <p style="text-align: center;">=\(5 \cdot (\frac{1}{9} u^9 - \frac{3}{4} u^4)+ C\)</p>
 <p style="text-align: center;">=\(\frac{5}{9} (x+3)^{\frac{9}{5}} - \frac{15}{4} (x+3)^{\frac{4}{5}} + C\)</p>
-<hr><br>
-4. Selesaikan
-<p style="text-align: center;">\(\int \frac{1}{\sqrt{5+4x-x^2}}dx\)</p>
+            </div>
+          </details>
+        </div>
+      </div>
 
-<b>Pembahasan:</b>
-Perhatikan bahwa \(5+4x-x^2\) dapat ditulis sebagai \(-1(x^2-4x-5)\) <br>
+      <div class="dfn-box contoh">
+        <div class="dfn-header">Contoh 4</div>
+        <div class="dfn-content">
+          Selesaikan
+<p style="text-align: center;">\(\int \frac{1}{\sqrt{5+4x-x^2}}dx\)</p>
+          <details class="solution">
+            <summary>Pembahasan</summary>
+            <div class="solution-step">
+              Perhatikan bahwa \(5+4x-x^2\) dapat ditulis sebagai \(-1(x^2-4x-5)\) <br/>
 Sehingga,
 \(-1(x^2-4x-5) = -1((x-2)^2-9) = -1((x-2)^2-3^2)\)
 Maka, kita dapat menggunakan substitusi trigonometri:
-Misalkan \(x-2 = 3\sin\theta\), sehingga \(dx = 3\cos\theta d\theta\) <br>
+Misalkan \(x-2 = 3\sin\theta\), sehingga \(dx = 3\cos\theta d\theta\) <br/>
 <p style="text-align: center;">\(\int \frac{1}{\sqrt{5+4x-x^2}}dx = \int \frac{1}{\sqrt{-1((x-2)^2-3^2)}}dx\)</p>
 <p style="text-align: center;">=\(\int \frac{1}{\sqrt{-1(9\sin^2\theta-9)}}(3\cos\theta d\theta)\)</p>
 <p style="text-align: center;">=\(\int \frac{3\cos\theta}{\sqrt{-9(\sin^2\theta-1)}}d\theta\)</p>
@@ -312,23 +251,39 @@ Misalkan \(x-2 = 3\sin\theta\), sehingga \(dx = 3\cos\theta d\theta\) <br>
 <p style="text-align: center;">=\(\int d\theta\)</p>
 <p style="text-align: center;">=\(\theta + C\)</p>
 <p style="text-align: center;">=\(\arcsin\left(\frac{x-2}{3}\right) + C\)</p>
+            </div>
+          </details>
+        </div>
+      </div>
 
-</div>
-
-<div id="homeSoal">
-<h2 style="display: flex; justify-content: center;">C) Latihan Soal</h2><br>
-<div class="content">
-  <div class="home">
-1. <b>Soal ETS 2024</b><br>
-Hitung integral
-<p style="text-align: center;">\(\int \frac{x^2}{\sqrt{4-x^2}} dx\)</p><br>
-
-<b>Hint 1:</b> Substitusi \(x = 2\sin\theta\) <br>
-<b>Hint 2:</b> \(sin^2 x = \frac{1}{2}(1-cos2x)\)<br>
-<details class="solution">
-        <summary>Pembahasan</summary>
-        <div class="solution-step">
-<p style="text-align: center;">\(\int \frac{x^2}{\sqrt{4-x^2}} dx = \int \frac{(2\sin\theta)^2}{\sqrt{4-(2\sin\theta)^2}} (2\cos\theta d\theta)\)</p>
+      <div class="dfn-box latihan">
+        <div class="dfn-header">Latihan!</div>
+        <div class="dfn-content">
+          <div class="latihan-box">
+            <div class="evaluation-label"><span>Soal ETS 2024</span></div>
+            <div class="soal-latihan">
+              Hitung integral
+<p style="text-align: center;">\(\int \frac{x^2}{\sqrt{4-x^2}} dx\)</p>
+            </div>
+            <div class="answer-container" style="--hint: --H1">
+              Jawab:
+              <math-field
+                class="answer"
+                style="--math-field: --M1"
+              ></math-field>
+              <div class="hint">
+                <button class="hint-button" type="button">
+                  <svg viewBox="0 0 500 500" width="30" height="30"><g><path class="path_1" style="fill: #ffffff00" d="M352.583,211.919c0-67.689-54.588-122.629-122.143-123.197c-67.974-0.572-124.261,55.222-124.26,123.198c0,33.247,13.171,63.416,34.579,85.577c25.593,26.494,40.024,61.808,40.024,98.645v13.156h97.197v-13.15c0-36.544,13.862-71.932,39.432-98.042C339.169,275.889,352.583,245.472,352.583,211.919z"/><rect class="path_2" x="180.783" y="409.297" style="fill: #ffffff00" width="97.197" height="57.125"/><path class="path_3" style="fill: #ffffff00" d="M253.254,466.422c0,14.126-11.452,25.578-25.578,25.578s-25.578-11.452-25.578-25.578H253.254z"/><g><path d="M230.523,78.722c-35.583-0.342-69.221,13.48-94.756,38.802C110.239,142.84,96.18,176.363,96.18,211.92c0,34.708,13.278,67.567,37.387,92.524c24,24.844,37.216,57.409,37.216,91.697v13.156v57.125c0,5.523,4.477,10,10,10h12.756C197.871,491.185,211.53,502,227.676,502s29.805-10.815,34.138-25.578h16.166c5.523,0,10-4.477,10-10v-57.125v-13.15c0-34.627,12.99-66.961,36.576-91.044c24.522-25.04,38.027-58.133,38.027-93.185c0-35.38-13.723-68.697-38.64-93.812C299.041,93.006,265.864,79.02,230.523,78.722z M227.676,482c-4.787,0-9.076-2.17-11.936-5.578h23.872C236.752,479.83,232.463,482,227.676,482z M267.98,456.422h-14.726h-51.156h-11.315v-37.125h77.197V456.422z M310.267,291.109c-27.269,27.844-42.287,65.148-42.287,105.039v3.15h-77.197v-3.156c0-39.5-15.211-77-42.832-105.593c-20.488-21.208-31.771-49.133-31.771-78.629c0-30.183,11.958-58.663,33.67-80.194c21.72-21.538,50.338-33.226,80.505-33.005c61.882,0.521,112.228,51.301,112.228,113.197C342.583,241.707,331.106,269.83,310.267,291.109z"/><path d="M229.381,55.584c5.523,0,10-4.477,10-10V10c0-5.523-4.477-10-10-10s-10,4.477-10,10v35.584C219.381,51.107,223.858,55.584,229.381,55.584z"/></g></g></svg>
+                </button>
+                <dialog class="hint-content" style="--hint: --H1">
+                  Substitusi \(x = 2\sin\theta\)<br>\(sin^2 x = \frac{1}{2}(1-cos2x)\)
+                </dialog>
+              </div>
+            </div>
+            <details class="jawaban-latihan hidden">
+              <summary>Lihat Solusi</summary>
+              <div class="solution-step">
+                <p style="text-align: center;">\(\int \frac{x^2}{\sqrt{4-x^2}} dx = \int \frac{(2\sin\theta)^2}{\sqrt{4-(2\sin\theta)^2}} (2\cos\theta d\theta)\)</p>
 <p style="text-align: center;">=\(\int \frac{4\sin^2\theta}{\sqrt{4-4\sin^2\theta}} (2\cos\theta d\theta)\)</p>
 <p style="text-align: center;">=\(\int \frac{4\sin^2\theta}{\sqrt{4cos^2\theta}} (2\cos\theta d\theta)\)</p>
 <p style="text-align: center;">=\(\int \frac{4\sin^2\theta}{2|\cos\theta|} (2\cos\theta d\theta)\)</p>
@@ -336,23 +291,40 @@ Hitung integral
 <p style="text-align: center;">=\(\int 4\cdot \frac{1}{2}(1-\cos(2\theta)) d\theta\)</p>
 <p style="text-align: center;">=\(2\int (1-\cos(2\theta)) d\theta\)</p>
 <p style="text-align: center;">=\(2\theta - \sin(2\theta) + C\)</p>
-
-      </div>
-      </details>
-    </div>
-<hr><br> <br>
-2. <b>Soal Kuis</b><br>
-Selesaikan<br>
+              </div>
+            </details>
+          </div>
+        </div>
+        <div class="dfn-content">
+          <div class="latihan-box">
+            <div class="evaluation-label"><span>Soal Kuis</span></div>
+            <div class="soal-latihan">
+              Selesaikan<br/>
 <p style="text-align: center;">\(\int \frac{x}{x^2-4x+9}dx\)</p>
-<b>Hint 1:</b> \(x^2 -4x+9=(x-2)^2+5\) <br>
-<b>Hint 2:</b> Substitusi \(u=x-2\) <br>
-      <details class="solution">
-        <summary>Pembahasan</summary>
-<p style="text-align: center;">\(\int \frac{x}{x^2-4x+9}dx = \int \frac{x}{(x-2)^2+5}dx\)</p>
-Misalkan \(u=x-2\), sehingga \(x=u+2\) dan \(du=dx\) <br>
+            </div>
+            <div class="answer-container" style="--hint: --H2">
+              Jawab:
+              <math-field
+                class="answer"
+                style="--math-field: --M2"
+              ></math-field>
+              <div class="hint">
+                <button class="hint-button" type="button">
+                  <svg viewBox="0 0 500 500" width="30" height="30"><g><path class="path_1" style="fill: #ffffff00" d="M352.583,211.919c0-67.689-54.588-122.629-122.143-123.197c-67.974-0.572-124.261,55.222-124.26,123.198c0,33.247,13.171,63.416,34.579,85.577c25.593,26.494,40.024,61.808,40.024,98.645v13.156h97.197v-13.15c0-36.544,13.862-71.932,39.432-98.042C339.169,275.889,352.583,245.472,352.583,211.919z"/><rect class="path_2" x="180.783" y="409.297" style="fill: #ffffff00" width="97.197" height="57.125"/><path class="path_3" style="fill: #ffffff00" d="M253.254,466.422c0,14.126-11.452,25.578-25.578,25.578s-25.578-11.452-25.578-25.578H253.254z"/><g><path d="M230.523,78.722c-35.583-0.342-69.221,13.48-94.756,38.802C110.239,142.84,96.18,176.363,96.18,211.92c0,34.708,13.278,67.567,37.387,92.524c24,24.844,37.216,57.409,37.216,91.697v13.156v57.125c0,5.523,4.477,10,10,10h12.756C197.871,491.185,211.53,502,227.676,502s29.805-10.815,34.138-25.578h16.166c5.523,0,10-4.477,10-10v-57.125v-13.15c0-34.627,12.99-66.961,36.576-91.044c24.522-25.04,38.027-58.133,38.027-93.185c0-35.38-13.723-68.697-38.64-93.812C299.041,93.006,265.864,79.02,230.523,78.722z M227.676,482c-4.787,0-9.076-2.17-11.936-5.578h23.872C236.752,479.83,232.463,482,227.676,482z M267.98,456.422h-14.726h-51.156h-11.315v-37.125h77.197V456.422z M310.267,291.109c-27.269,27.844-42.287,65.148-42.287,105.039v3.15h-77.197v-3.156c0-39.5-15.211-77-42.832-105.593c-20.488-21.208-31.771-49.133-31.771-78.629c0-30.183,11.958-58.663,33.67-80.194c21.72-21.538,50.338-33.226,80.505-33.005c61.882,0.521,112.228,51.301,112.228,113.197C342.583,241.707,331.106,269.83,310.267,291.109z"/><path d="M229.381,55.584c5.523,0,10-4.477,10-10V10c0-5.523-4.477-10-10-10s-10,4.477-10,10v35.584C219.381,51.107,223.858,55.584,229.381,55.584z"/></g></g></svg>
+                </button>
+                <dialog class="hint-content" style="--hint: --H2">
+                  \(x^2 -4x+9=(x-2)^2+5\)<br>Substitusi \(u=x-2\)
+                </dialog>
+              </div>
+            </div>
+            <details class="jawaban-latihan hidden">
+              <summary>Lihat Solusi</summary>
+              <div class="solution-step">
+                <p style="text-align: center;">\(\int \frac{x}{x^2-4x+9}dx = \int \frac{x}{(x-2)^2+5}dx\)</p>
+Misalkan \(u=x-2\), sehingga \(x=u+2\) dan \(du=dx\) <br/>
 <p style="text-align: center;">=\(\int \frac{x}{(x-2)^2+5}dx= \int \frac{x}{(x-2)^2+5}dx\)</p>
 <p style="text-align: center;">=\(\int \frac{u+2}{u^2+5}du\)</p>
-Misalkan \(u=\sqrt{5}tan\theta\), sehingga \(du=\sqrt{5}sec^2\theta d\theta\) <br>
+Misalkan \(u=\sqrt{5}tan\theta\), sehingga \(du=\sqrt{5}sec^2\theta d\theta\) <br/>
 <p style="text-align: center;">=\(\int \frac{u+2}{u^2+5}du\)</p>
 <p style="text-align: center;">=\(\int \frac{\sqrt{5}tan\theta+2}{5sec^2\theta} \cdot \sqrt{5}sec^2\theta d\theta\)</p>
 <p style="text-align: center;">=\(\int \frac{\sqrt{5}tan\theta+2}{5\mathrm{sec}^2\theta} \cdot d\theta\)</p>
@@ -360,27 +332,45 @@ Misalkan \(u=\sqrt{5}tan\theta\), sehingga \(du=\sqrt{5}sec^2\theta d\theta\) <b
 <p style="text-align: center;">=\(\int tan \theta d\theta + \frac{2\sqrt{5}{5} d\theta}\)</p>
 <p style="text-align: center;">=\(\frac{2\sqrt{5}}{5}\theta + \int tan \theta d\theta\) 
 <p style="text-align: center;">=\(\frac{2\sqrt{5}}{5}\theta + \int \frac{sin\theta}{cos\theta} d\theta\)
-Misalkan a = cos θ, sehingga \(da=-sin\theta d\theta\) <br>
+Misalkan a = cos θ, sehingga \(da=-sin\theta d\theta\) <br/>
 <p style="text-align: center;">=\(\frac{2\sqrt{5}}{5}\theta - \int \frac{1}{a} da\)</p>
 <p style="text-align: center;">=\(\frac{2\sqrt{5}}{5}\theta - ln|a| + C\)</p>
-<p style="text-align: center;">=\(\frac{2\sqrt{5}}{5}\theta - ln|cos\theta| + C\)</p> 
+<p style="text-align: center;">=\(\frac{2\sqrt{5}}{5}\theta - ln|cos\theta| + C\)</p>
 <p style="text-align: center;">=\(\frac{2\sqrt{5}}{5}tan^{-1}(\frac{x-2}{\sqrt{5}}) - ln|cos(tan^{-1}(\frac{x-2}{\sqrt{5}}))| + C\)</p>
-
-      </details>
-      <hr> <br>
-
-3. <b>Soal ETS 2024</b>
-Hitung integral<br>
+</p></p>
+              </div>
+            </details>
+          </div>
+        </div>
+        <div class="dfn-content">
+          <div class="latihan-box">
+            <div class="evaluation-label"><span>Soal ETS 2024</span></div>
+            <div class="soal-latihan">
+              Hitung integral<br/>
 <p style="text-align: center;">\(\int \frac{1}{t^{\frac{1}{2}} - t^\frac{1}{3}} dt\) </p>
-<b>Hint 1:</b> KPK (2,3)=6 <br>
-<b>Hint 2:</b> Substitusi t = u^6 <br>
-<details class="solution">
-  <summary>Pembahasan:</summary>
-  <div class="solution-step">
-    Misalkan \(t=u^6,\) sehingga \(dt = 6u^5 du\)
+            </div>
+            <div class="answer-container" style="--hint: --H3">
+              Jawab:
+              <math-field
+                class="answer"
+                style="--math-field: --M3"
+              ></math-field>
+              <div class="hint">
+                <button class="hint-button" type="button">
+                  <svg viewBox="0 0 500 500" width="30" height="30"><g><path class="path_1" style="fill: #ffffff00" d="M352.583,211.919c0-67.689-54.588-122.629-122.143-123.197c-67.974-0.572-124.261,55.222-124.26,123.198c0,33.247,13.171,63.416,34.579,85.577c25.593,26.494,40.024,61.808,40.024,98.645v13.156h97.197v-13.15c0-36.544,13.862-71.932,39.432-98.042C339.169,275.889,352.583,245.472,352.583,211.919z"/><rect class="path_2" x="180.783" y="409.297" style="fill: #ffffff00" width="97.197" height="57.125"/><path class="path_3" style="fill: #ffffff00" d="M253.254,466.422c0,14.126-11.452,25.578-25.578,25.578s-25.578-11.452-25.578-25.578H253.254z"/><g><path d="M230.523,78.722c-35.583-0.342-69.221,13.48-94.756,38.802C110.239,142.84,96.18,176.363,96.18,211.92c0,34.708,13.278,67.567,37.387,92.524c24,24.844,37.216,57.409,37.216,91.697v13.156v57.125c0,5.523,4.477,10,10,10h12.756C197.871,491.185,211.53,502,227.676,502s29.805-10.815,34.138-25.578h16.166c5.523,0,10-4.477,10-10v-57.125v-13.15c0-34.627,12.99-66.961,36.576-91.044c24.522-25.04,38.027-58.133,38.027-93.185c0-35.38-13.723-68.697-38.64-93.812C299.041,93.006,265.864,79.02,230.523,78.722z M227.676,482c-4.787,0-9.076-2.17-11.936-5.578h23.872C236.752,479.83,232.463,482,227.676,482z M267.98,456.422h-14.726h-51.156h-11.315v-37.125h77.197V456.422z M310.267,291.109c-27.269,27.844-42.287,65.148-42.287,105.039v3.15h-77.197v-3.156c0-39.5-15.211-77-42.832-105.593c-20.488-21.208-31.771-49.133-31.771-78.629c0-30.183,11.958-58.663,33.67-80.194c21.72-21.538,50.338-33.226,80.505-33.005c61.882,0.521,112.228,51.301,112.228,113.197C342.583,241.707,331.106,269.83,310.267,291.109z"/><path d="M229.381,55.584c5.523,0,10-4.477,10-10V10c0-5.523-4.477-10-10-10s-10,4.477-10,10v35.584C219.381,51.107,223.858,55.584,229.381,55.584z"/></g></g></svg>
+                </button>
+                <dialog class="hint-content" style="--hint: --H3">
+                  KPK (2,3)=6<br>Substitusi t = u^6
+                </dialog>
+              </div>
+            </div>
+            <details class="jawaban-latihan hidden">
+              <summary>Lihat Solusi</summary>
+              <div class="solution-step">
+                Misalkan \(t=u^6,\) sehingga \(dt = 6u^5 du\)
     <p style="text-align: center;">\(\int \frac{1}{t^{\frac{1}{2}} - t^\frac{1}{3}} dt = \int \frac{1}{u^\frac{6}{2}-u^{\frac{6}{3}}6u^5du}\) </p>
-    <p style="text-align: center;">\(\int \frac{1}{u^3-u^2}6u^5 du\)</p>
-    <p style="text-align: center;">\(6\int \frac{u^3}{u-1}du \)</p>
+<p style="text-align: center;">\(\int \frac{1}{u^3-u^2}6u^5 du\)</p>
+<p style="text-align: center;">\(6\int \frac{u^3}{u-1}du \)</p>
 
     
     Perhatikan bahwa \(u^3 = (u^2+u+1)(u-1)+1,\) sehingga
@@ -389,57 +379,73 @@ Hitung integral<br>
 <p style="text-align: center;">6(\int ((u^2+u+1)du + \int \frac{1}{u-1}du ))
 <p style="text-align: center;">\(6(\frac{1}{3}u^3 + \frac{1}{2}u^2 +u + \ln (u-1)) + C\)</p>
 <p style="text-align: center;">\(2t^{\frac{1}{2}}+3t^{\frac{1}{3}}+6t^{\frac{1}{6}}+6\ln(t^{\frac{1}{6}-1})+ C\)</p>
-
 </p>
-
-
-    </div>
-  </div>
-
-</details><hr><br> <br>
-
-4. <b>Soal Kuis</b>
-Selesaikan 
+              </div>
+            </details>
+          </div>
+        </div>
+        <div class="dfn-content">
+          <div class="latihan-box">
+            <div class="evaluation-label"><span>Soal Kuis</span></div>
+            <div class="soal-latihan">
+              Selesaikan 
 <p style="text-align: center;">\(\int \frac{dx}{4sinx + 3 cos x }\)</p>
-<b>Hint 1:</b> Substitusi \(sin x = \frac{2u}{1+u^2}\) dan \(cosx = \frac{1-u^2}{1+u^2}\) <br>
+            </div>
+            <div class="answer-container" style="--hint: --H4">
+              Jawab:
+              <math-field
+                class="answer"
+                style="--math-field: --M4"
+              ></math-field>
+              <div class="hint">
+                <button class="hint-button" type="button">
+                  <svg viewBox="0 0 500 500" width="30" height="30"><g><path class="path_1" style="fill: #ffffff00" d="M352.583,211.919c0-67.689-54.588-122.629-122.143-123.197c-67.974-0.572-124.261,55.222-124.26,123.198c0,33.247,13.171,63.416,34.579,85.577c25.593,26.494,40.024,61.808,40.024,98.645v13.156h97.197v-13.15c0-36.544,13.862-71.932,39.432-98.042C339.169,275.889,352.583,245.472,352.583,211.919z"/><rect class="path_2" x="180.783" y="409.297" style="fill: #ffffff00" width="97.197" height="57.125"/><path class="path_3" style="fill: #ffffff00" d="M253.254,466.422c0,14.126-11.452,25.578-25.578,25.578s-25.578-11.452-25.578-25.578H253.254z"/><g><path d="M230.523,78.722c-35.583-0.342-69.221,13.48-94.756,38.802C110.239,142.84,96.18,176.363,96.18,211.92c0,34.708,13.278,67.567,37.387,92.524c24,24.844,37.216,57.409,37.216,91.697v13.156v57.125c0,5.523,4.477,10,10,10h12.756C197.871,491.185,211.53,502,227.676,502s29.805-10.815,34.138-25.578h16.166c5.523,0,10-4.477,10-10v-57.125v-13.15c0-34.627,12.99-66.961,36.576-91.044c24.522-25.04,38.027-58.133,38.027-93.185c0-35.38-13.723-68.697-38.64-93.812C299.041,93.006,265.864,79.02,230.523,78.722z M227.676,482c-4.787,0-9.076-2.17-11.936-5.578h23.872C236.752,479.83,232.463,482,227.676,482z M267.98,456.422h-14.726h-51.156h-11.315v-37.125h77.197V456.422z M310.267,291.109c-27.269,27.844-42.287,65.148-42.287,105.039v3.15h-77.197v-3.156c0-39.5-15.211-77-42.832-105.593c-20.488-21.208-31.771-49.133-31.771-78.629c0-30.183,11.958-58.663,33.67-80.194c21.72-21.538,50.338-33.226,80.505-33.005c61.882,0.521,112.228,51.301,112.228,113.197C342.583,241.707,331.106,269.83,310.267,291.109z"/><path d="M229.381,55.584c5.523,0,10-4.477,10-10V10c0-5.523-4.477-10-10-10s-10,4.477-10,10v35.584C219.381,51.107,223.858,55.584,229.381,55.584z"/></g></g></svg>
+                </button>
+                <dialog class="hint-content" style="--hint: --H4">
+                  Substitusi \(sin x = \frac{2u}{1+u^2}\) dan \(cosx = \frac{1-u^2}{1+u^2}\)
+                </dialog>
+              </div>
+            </div>
+            <details class="jawaban-latihan hidden">
+              <summary>Lihat Solusi</summary>
+              <div class="solution-step">
+                <br/>
 
-<details class="solution">
-  <summary>Pembahasan:</summary><br>
-      <div class="solution-step">
-        <p style="text-align: center;">\(\int \frac{dx}{4\sin x + 3\cos x} = \int \frac{1}{\frac{4 \cdot 2u}{1+u^2} + 3 \cdot \frac{1-u^2}{1+u^2}} \cdot \frac{2}{(1+u^2)^2} du\)</p>
-        <p style="text-align: center;">\(= \int \frac{2}{8u + 3(1-u^2) + 3(1-u^2)} \cdot \frac{1}{(1+u^2)^2} du\)</p>
-        <p style="text-align: center;">\(= \int \frac{2}{8u + 3 - 3u^2} \cdot \frac{1}{(1+u^2)} du\)</p>
-        <p style="text-align: center;">\(= \int \frac{2}{-3u^2 + 8u + 3} du\)</p>
-        <p style="text-align: center;">Pecah menjadi pecahan parsial, lalu integrasikan sesuai bentuknya.</p>
-        <p style="text-align: center;">\(= \int \frac{2}{-3(u-1)(u+1)} du\)</p>
-        <p style="text-align: center;">\(= \frac{2}{-3} \int \left(\frac{1}{u-1} - \frac{1}{u+1}\right) du\)</p>
-        <p style="text-align: center;">\(= \frac{2}{-3} \left(\ln|u-1| - \ln|u+1|\right) + C\)</p>
-        <p style="text-align: center;">\(= \frac{2}{-3} \ln\left|\frac{u-1}{u+1}\right| + C\)</p>
-        <p style="text-align: center;">\(= \frac{2}{-3} \ln\left|\frac{\frac{2\sin x}{1+\tan^2 x}-1}{\frac{1-\tan^2 x}{1+\tan^2 x}+1}\right| + C\)</p>
-        <p style="text-align: center;">\(= \frac{2}{-3} \ln\left|\frac{2\sin x - (1+\tan^2 x)}{(1-\tan^2 x) + (1+\tan^2 x)}\right| + C\)</p>
-        <p style="text-align: center;">\(= \frac{2}{-3} \ln\left|\frac{2\sin x - 1 - \tan^2 x}{2}\right| + C\)</p>
-        <p style="text-align: center;">\(= \frac{2}{-3} \ln\left|2\sin x - 1 - \tan^2 x\right| + C\)</p>
-
-
-
+<p style="text-align: center;">\(\int \frac{dx}{4\sin x + 3\cos x} = \int \frac{1}{\frac{4 \cdot 2u}{1+u^2} + 3 \cdot \frac{1-u^2}{1+u^2}} \cdot \frac{2}{(1+u^2)^2} du\)</p>
+<p style="text-align: center;">\(= \int \frac{2}{8u + 3(1-u^2) + 3(1-u^2)} \cdot \frac{1}{(1+u^2)^2} du\)</p>
+<p style="text-align: center;">\(= \int \frac{2}{8u + 3 - 3u^2} \cdot \frac{1}{(1+u^2)} du\)</p>
+<p style="text-align: center;">\(= \int \frac{2}{-3u^2 + 8u + 3} du\)</p>
+<p style="text-align: center;">Pecah menjadi pecahan parsial, lalu integrasikan sesuai bentuknya.</p>
+<p style="text-align: center;">\(= \int \frac{2}{-3(u-1)(u+1)} du\)</p>
+<p style="text-align: center;">\(= \frac{2}{-3} \int \left(\frac{1}{u-1} - \frac{1}{u+1}\right) du\)</p>
+<p style="text-align: center;">\(= \frac{2}{-3} \left(\ln|u-1| - \ln|u+1|\right) + C\)</p>
+<p style="text-align: center;">\(= \frac{2}{-3} \ln\left|\frac{u-1}{u+1}\right| + C\)</p>
+<p style="text-align: center;">\(= \frac{2}{-3} \ln\left|\frac{\frac{2\sin x}{1+\tan^2 x}-1}{\frac{1-\tan^2 x}{1+\tan^2 x}+1}\right| + C\)</p>
+<p style="text-align: center;">\(= \frac{2}{-3} \ln\left|\frac{2\sin x - (1+\tan^2 x)}{(1-\tan^2 x) + (1+\tan^2 x)}\right| + C\)</p>
+<p style="text-align: center;">\(= \frac{2}{-3} \ln\left|\frac{2\sin x - 1 - \tan^2 x}{2}\right| + C\)</p>
+<p style="text-align: center;">\(= \frac{2}{-3} \ln\left|2\sin x - 1 - \tan^2 x\right| + C\)</p>
+              </div>
+            </details>
+          </div>
+        </div>
+        <button id="submitAnswer">Cek Jawaban</button>
+        <div id="loading" class="hidden"></div>
       </div>
-</details>
-<hr><br> <br>
 
+      <div>
+        <p id="AnakKP">&copy; Copyright 2025 | KP Mahasiswa Matematika 2022</p>
+      </div>
+    </main>
+    <script type="module">
+      import { setupQuiz } from "../../Js/quiz-checker.js";
+      const ce = MathfieldElement.computeEngine;
 
-    </div>
-    </div>
-
-
-    </div>
-
-    </div>
-</div> </div> 
-  
-    
-    <p id="AnakKP">&copy; Copyright 2025 | KP Mahasiswa Matematika 2022</p>
-  </div>
-  </main>
-  
-</body>
+      setupQuiz([
+        [ce.parse("2\\arcsin\\left(\\frac{x}{2}\\right)-\\frac{x\\sqrt{4-x^2}}{2}+C"), ce.parse("2\\theta-\\sin(2\\theta)+C")],
+        [ce.parse("\\frac{1}{2}\\ln(x^2-4x+9)+\\frac{2}{\\sqrt{5}}\\arctan\\left(\\frac{x-2}{\\sqrt{5}}\\right)+C"), ce.parse("\\frac{2\\sqrt{5}}{5}\\arctan\\left(\\frac{x-2}{\\sqrt{5}}\\right)-\\ln|\\cos(\\arctan(\\frac{x-2}{\\sqrt{5}}))|+C")],
+        [ce.parse("2t^{1/2}+3t^{1/3}+6t^{1/6}+6\\ln|t^{1/6}-1|+C"), ce.parse("2\\sqrt{t}+3t^{1/3}+6t^{1/6}+6\\ln(t^{1/6}-1)+C")],
+        [ce.parse("\\frac{1}{5}\\ln\\left|\\frac{2\\tan(x/2)+1}{2\\tan(x/2)-3}\\right|+C"), ce.parse("-\\frac{2}{3}\\ln|2\\sin(x)-1-\\tan^2(x)|+C")],
+      ]);
+    </script>
+  </body>
 </html>

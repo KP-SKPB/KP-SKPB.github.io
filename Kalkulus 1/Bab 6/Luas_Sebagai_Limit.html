@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- shortcut icon -->
+    <link
+      rel="shortcut icon"
+      href="https://www.its.ac.id/pendidikan/wp-content/themes/UnitITS/assets/img/favicon.png"
+    />
+
+    <!-- custom css file -->
+    <link rel="stylesheet" href="../../style/learn.css" />
+
+    <title>Kalkulus 1</title>
+
+    <!-- font awesome for logo FB, IG, etc-->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+
+    <!-- katex for equation -->
+    <script type="text/javascript">
+      document.addEventListener("DOMContentLoaded", function () {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false },
+            { left: "\\[", right: "\\]", display: true },
+            {
+              left: "\\begin{equation*}",
+              right: "\\end{equation*}",
+              display: true,
+            },
+            {
+              left: "\\begin{equation}",
+              right: "\\end{equation}",
+              display: true,
+            },
+            { left: "\\begin{align}", right: "\\end{align}", display: true },
+            { left: "\\begin{align*}", right: "\\end{align*}", display: true },
+          ],
+          throwOnError: false,
+        });
+      });
+    </script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css"
+      crossorigin="anonymous"
+    />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"
+      crossorigin="anonymous"
+      onload="renderMathInElement(document.body);"
+    ></script>
+
+    <!-- math input -->
+    <script src="https://unpkg.com/mathlive"></script>
+
+    <script
+      type="text/javascript"
+      src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.2.3/purify.min.js"
+    ></script>
+  </head>
+  <body>
+    <nav class="sidebar hidden-nav" id="sidebar"></nav>
+    <header id="header"></header>
+    <script type="text/javascript" src="../../Js/import.js" defer></script>
+
+    <div class="progress-container">
+      <div class="progress-bar" id="myBar"></div>
+    </div>
+
+    <main class="content" id="main-content">
+      <h2 class="judul-bab-container">
+        <section class="no-subbab">6.3</section>
+        <span class="judul-bab">Luas Sebagai Limit</span>
+      </h2>
+
+      <p>
+        Salah satu motivasi utama integral adalah menghitung luas daerah di bawah kurva yang dibatasi oleh fungsi $y = f(x) \geq 0$, sumbu-$x$, serta garis vertikal $x = a$ dan $x = b$.
+      </p>
+
+      <h3 class="subtitle">Pendekatan Jumlah Riemann</h3>
+      <p>
+        Bagi interval $[a, b]$ menjadi $n$ buah subinterval dengan lebar yang sama:
+        $$\Delta x = \frac{b - a}{n}$$
+        Titik-titik ujung subinterval adalah $x_k = a + k\Delta x$ untuk $k = 0, 1, 2, \dots, n$.
+      </p>
+      <div class="dfn-box definisi">
+        <div class="dfn-header">Definisi Luas Sebagai Limit Jumlah Riemann</div>
+        <div class="dfn-content">
+          Jika $f$ kontinu dan tak negatif pada $[a, b]$, luas daerah $L$ di bawah grafik $f$ pada $[a, b]$ didefinisikan sebagai:
+          $$L = \lim_{n \to \infty} \sum_{k=1}^n f(x_k^*) \Delta x$$
+          di mana $x_k^*$ adalah titik sebarang pada subinterval ke-$k$.
+        </div>
+      </div>
+
+      <div class="dfn-box contoh">
+        <div class="dfn-header">Contoh 1</div>
+        <div class="dfn-content">
+          Gunakan definisi luas sebagai limit jumlah Riemann untuk menghitung luas daerah di bawah kurva $y = 2x$ pada interval $[0, 3]$.
+          <details class="solution">
+            <summary>Pembahasan</summary>
+            <div class="solution-step">
+              Lebar subinterval: $\Delta x = \dfrac{3 - 0}{n} = \dfrac{3}{n}$.
+              <br />
+              Pilih titik ujung kanan: $x_k = 0 + k\Delta x = \dfrac{3k}{n}$.
+              <br />
+              Tinggi persegi panjang: $f(x_k) = 2\left(\dfrac{3k}{n}\right) = \dfrac{6k}{n}$.
+              <br /><br />
+              Jumlah luas persegi panjang:
+              \begin{align*}
+                \sum_{k=1}^n f(x_k)\Delta x &= \sum_{k=1}^n \left(\frac{6k}{n}\right)\left(\frac{3}{n}\right) = \frac{18}{n^2}\sum_{k=1}^n k\\
+                &= \frac{18}{n^2} \cdot \frac{n(n+1)}{2} = 9\left(1 + \frac{1}{n}\right)
+              \end{align*}
+              Ambil limit $n \to \infty$:
+              $$L = \lim_{n \to \infty} 9\left(1 + \frac{1}{n}\right) = 9$$
+              (Sesuai dengan luas segitiga alas $3$ dan tinggi $6$: $\frac{1}{2} \cdot 3 \cdot 6 = 9$).
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="dfn-box latihan">
+        <div class="dfn-header">Latihan!</div>
+        <div class="dfn-content">
+          <div class="latihan-box">
+            <div class="evaluation-label"><span>Latihan Mandiri</span></div>
+            <div class="soal-latihan">
+              Hitunglah luas daerah di bawah kurva $y = x^2$ pada selang $[0, 2]$ menggunakan limit jumlah Riemann.
+            </div>
+            <div class="answer-container" style="--hint: --H1">
+              Jawab:
+              <math-field class="answer" style="--math-field: --M1"></math-field>
+              <div class="hint">
+                <button class="hint-button">
+                  <svg viewBox="0 0 500 500" width="30" height="30">
+                    <path fill="currentColor" d="M250,50 C167,50 100,117 100,200 C100,255 130,303 175,329 L175,375 C175,389 186,400 200,400 L300,400 C314,400 325,389 325,375 L325,329 C370,303 400,255 400,200 C400,117 333,50 250,50 Z"/>
+                  </svg>
+                </button>
+                <dialog class="hint-content" style="--hint: --H1">
+                  $\Delta x = 2/n$, $x_k = 2k/n$. Gunakan rumus $\sum_{k=1}^n k^2 = \frac{n(n+1)(2n+1)}{6}$.
+                </dialog>
+              </div>
+            </div>
+            <details class="jawaban-latihan hidden">
+              <summary>Lihat Solusi</summary>
+              <div class="solution-step">
+                $\Delta x = \dfrac{2}{n}$, $x_k = \dfrac{2k}{n}$, $f(x_k) = \dfrac{4k^2}{n^2}$.
+                \begin{align*}
+                  L &= \lim_{n \to \infty} \sum_{k=1}^n \left(\frac{4k^2}{n^2}\right)\left(\frac{2}{n}\right) = \lim_{n \to \infty} \frac{8}{n^3}\sum_{k=1}^n k^2\\
+                  &= \lim_{n \to \infty} \frac{8}{n^3} \cdot \frac{n(n+1)(2n+1)}{6} = \frac{8 \cdot 2}{6} = \frac{8}{3}
+                \end{align*}
+                Jadi, luasnya adalah $\boxed{\dfrac{8}{3}}$.
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <button id="submitAnswer">Cek Jawaban</button>
+        <div id="loading" class="hidden"></div>
+      </div>
+    </main>
+
+    <script type="module">
+      import { setupQuiz } from "../../Js/quiz-checker.js";
+      import "//unpkg.com/@cortex-js/compute-engine";
+
+      const ce = MathfieldElement.computeEngine;
+      const correctAnswers = [
+        ce.parse("\\frac{8}{3}")
+      ];
+
+      setupQuiz(correctAnswers, {
+        0: (el, ce) => {
+          const val = (el.value || "").replace(/\s/g, "");
+          return val === "8/3" || val === "\\frac{8}{3}";
+        }
+      });
+    </script>
+  </body>
+</html>
