@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- shortcut icon -->
+    <link
+      rel="shortcut icon"
+      href="https://www.its.ac.id/pendidikan/wp-content/themes/UnitITS/assets/img/favicon.png"
+    />
+
+    <!-- custom css file -->
+    <link rel="stylesheet" href="../../style/learn.css" />
+
+    <title>Kalkulus 1</title>
+
+    <!-- font awesome for logo FB, IG, etc-->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+
+    <!-- katex for equation -->
+    <script type="text/javascript">
+      document.addEventListener("DOMContentLoaded", function () {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false },
+            { left: "\\[", right: "\\]", display: true },
+            {
+              left: "\\begin{equation*}",
+              right: "\\end{equation*}",
+              display: true,
+            },
+            {
+              left: "\\begin{equation}",
+              right: "\\end{equation}",
+              display: true,
+            },
+            { left: "\\begin{align}", right: "\\end{align}", display: true },
+            { left: "\\begin{align*}", right: "\\end{align*}", display: true },
+          ],
+          throwOnError: false,
+        });
+      });
+    </script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css"
+      crossorigin="anonymous"
+    />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"
+      crossorigin="anonymous"
+      onload="renderMathInElement(document.body);"
+    ></script>
+
+    <!-- math input -->
+    <script src="https://unpkg.com/mathlive"></script>
+
+    <script
+      type="text/javascript"
+      src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.2.3/purify.min.js"
+    ></script>
+  </head>
+  <body>
+    <nav class="sidebar hidden-nav" id="sidebar"></nav>
+    <header id="header"></header>
+    <script type="text/javascript" src="../../Js/import.js" defer></script>
+
+    <div class="progress-container">
+      <div class="progress-bar" id="myBar"></div>
+    </div>
+
+    <main class="content" id="main-content">
+      <h2 class="judul-bab-container">
+        <section class="no-subbab">A.2</section>
+        <span class="judul-bab">Teorema De Moivre</span>
+      </h2>
+
+      <h3 class="subtitle">Bentuk Kutub dari Bilangan Kompleks</h3>
+      <div class="dfn-box definisi">
+        <div class="dfn-header">Bentuk Kutub (Polar)</div>
+        <div class="dfn-content">
+          Misalkan $z = a + bi$ dengan $a = r\cos\theta$ dan $b = r\sin\theta$. Bentuk kutub dari $z$ adalah:
+          $$z = r(\cos\theta + i\sin\theta) = r\,\text{cis}\,\theta = r e^{i\theta}$$
+          dengan modulus $r = |z| = \sqrt{a^2 + b^2}$ dan argumen $\theta = \operatorname{Arg}(z) + 2k\pi$ di mana $\tan\theta = \dfrac{b}{a}$.
+        </div>
+      </div>
+
+      <div style="text-align: center; margin: 15px 0;">
+        <img src="img/A.2.1.svg" alt="Bentuk Kutub" class="illust" style="max-width: 280px;" />
+      </div>
+
+      <h3 class="subtitle">Teorema De Moivre</h3>
+      <div class="dfn-box teorema">
+        <div class="dfn-header">Teorema De Moivre</div>
+        <div class="dfn-content">
+          Jika $z_1 = r_1\,\text{cis}\,\theta_1$ dan $z_2 = r_2\,\text{cis}\,\theta_2$, maka:
+          $$z_1 z_2 = r_1 r_2\,\text{cis}(\theta_1 + \theta_2)$$
+          $$\frac{z_1}{z_2} = \frac{r_1}{r_2}\,\text{cis}(\theta_1 - \theta_2)$$
+          Secara umum, untuk bilangan bulat $n$:
+          $$z^n = (r\,\text{cis}\,\theta)^n = r^n\,\text{cis}(n\theta) = r^n(\cos n\theta + i\sin n\theta)$$
+        </div>
+      </div>
+
+      <h3 class="subtitle">Akar Pangkat $n$ dari Bilangan Kompleks</h3>
+      <div class="dfn-box definisi">
+        <div class="dfn-header">Akar Bilangan Kompleks</div>
+        <div class="dfn-content">
+          Jika $z = r\,\text{cis}\,\theta$, maka terdapat $n$ buah akar pangkat $n$ dari $z$, yaitu:
+          $$w_k = r^{1/n}\left(\cos\left(\frac{\theta + 2k\pi}{n}\right) + i\sin\left(\frac{\theta + 2k\pi}{n}\right)\right), \quad k = 0, 1, 2, \dots, n-1$$
+          Titik-titik $w_k$ pada bidang kompleks membentuk titik-titik sudut segi-$n$ beraturan pada lingkaran berjari-jari $r^{1/n}$.
+        </div>
+      </div>
+
+      <div class="dfn-box latihan">
+        <div class="dfn-header">Latihan!</div>
+        <div class="dfn-content">
+          <div class="latihan-box">
+            <div class="evaluation-label"><span>ETS 2022</span></div>
+            <div class="soal-latihan">
+              Hitunglah nilai eksak dari:
+              $$\left(\cos\frac{\pi}{40} + i\sin\frac{\pi}{40}\right)^{20}(-1 - i)^{22}$$
+            </div>
+            <div class="answer-container" style="--hint: --H1">
+              Jawab:
+              <math-field class="answer" style="--math-field: --M1"></math-field>
+              <div class="hint">
+                <button class="hint-button">
+                  <svg viewBox="0 0 500 500" width="30" height="30">
+                    <path fill="currentColor" d="M250,50 C167,50 100,117 100,200 C100,255 130,303 175,329 L175,375 C175,389 186,400 200,400 L300,400 C314,400 325,389 325,375 L325,329 C370,303 400,255 400,200 C400,117 333,50 250,50 Z"/>
+                  </svg>
+                </button>
+                <dialog class="hint-content" style="--hint: --H1">
+                  Ubah $-1-i$ ke bentuk kutub: $\sqrt{2}\,\text{cis}(5\pi/4)$. Gunakan De Moivre untuk masing-masing faktor.
+                </dialog>
+              </div>
+            </div>
+            <details class="jawaban-latihan hidden">
+              <summary>Lihat Solusi</summary>
+              <div class="solution-step">
+                Faktor pertama:
+                $$\left(\text{cis}\frac{\pi}{40}\right)^{20} = \text{cis}\left(\frac{20\pi}{40}\right) = \text{cis}\frac{\pi}{2}$$
+                Faktor kedua: $-1-i = \sqrt{2}\,\text{cis}\frac{5\pi}{4}$, maka:
+                $$(-1-i)^{22} = (\sqrt{2})^{22}\text{cis}\left(\frac{110\pi}{4}\right) = 2^{11}\text{cis}\left(\frac{55\pi}{2}\right) = 2^{11}\text{cis}\frac{3\pi}{2}$$
+                Kalikan keduanya:
+                \begin{align*}
+                  \text{cis}\frac{\pi}{2} \cdot 2^{11}\text{cis}\frac{3\pi}{2} &= 2^{11}\text{cis}\left(\frac{\pi}{2} + \frac{3\pi}{2}\right)\\
+                  &= 2^{11}\text{cis}(2\pi) = 2^{11}(1 + 0i) = 2^{11} = 2048
+                \end{align*}
+                Jadi, hasilnya adalah $\boxed{2048}$ (atau $2^{11}$).
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="dfn-content">
+          <div class="latihan-box">
+            <div class="evaluation-label"><span>EAS 2023</span></div>
+            <div class="soal-latihan">
+              Hitung dan nyatakan dalam bentuk Cartesius $x + iy$:
+              $$\frac{(2\,\text{cis}\,20^\circ)^5}{(2\,\text{cis}\,40^\circ)^4}$$
+            </div>
+            <div class="answer-container" style="--hint: --H2">
+              Jawab:
+              <math-field class="answer" style="--math-field: --M2"></math-field>
+              <div class="hint">
+                <button class="hint-button">
+                  <svg viewBox="0 0 500 500" width="30" height="30">
+                    <path fill="currentColor" d="M250,50 C167,50 100,117 100,200 C100,255 130,303 175,329 L175,375 C175,389 186,400 200,400 L300,400 C314,400 325,389 325,375 L325,329 C370,303 400,255 400,200 C400,117 333,50 250,50 Z"/>
+                  </svg>
+                </button>
+                <dialog class="hint-content" style="--hint: --H2">
+                  $(2\,\text{cis}\,20^\circ)^5 = 32\,\text{cis}\,100^\circ$ dan $(2\,\text{cis}\,40^\circ)^4 = 16\,\text{cis}\,160^\circ$.
+                </dialog>
+              </div>
+            </div>
+            <details class="jawaban-latihan hidden">
+              <summary>Lihat Solusi</summary>
+              <div class="solution-step">
+                \begin{align*}
+                  \frac{32\,\text{cis}\,100^\circ}{16\,\text{cis}\,160^\circ} &= 2\,\text{cis}(100^\circ - 160^\circ) = 2\,\text{cis}(-60^\circ)\\
+                  &= 2(\cos(-60^\circ) + i\sin(-60^\circ)) = 2\left(\frac{1}{2} - i\frac{\sqrt{3}}{2}\right)\\
+                  &= 1 - \sqrt{3}i
+                \end{align*}
+                Jadi, bentuk Cartesiusnya adalah $\boxed{1 - \sqrt{3}i}$.
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <button id="submitAnswer">Cek Jawaban</button>
+        <div id="loading" class="hidden"></div>
+      </div>
+    </main>
+
+    <script type="module">
+      import { setupQuiz } from "../../Js/quiz-checker.js";
+      import "//unpkg.com/@cortex-js/compute-engine";
+
+      const ce = MathfieldElement.computeEngine;
+      const correctAnswers = [
+        ce.parse("2048"),
+        ce.parse("1-\\sqrt{3}i")
+      ];
+
+      setupQuiz(correctAnswers, {
+        0: (el, ce) => {
+          const val = (el.value || "").trim();
+          return val === "2048" || val === "2^{11}";
+        },
+        1: (el, ce) => {
+          const val = (el.value || "").replace(/\s/g, "");
+          return val === "1-\\sqrt{3}i" || val === "1-i\\sqrt{3}" || val === "1-\\sqrt{3}\\cdot i";
+        }
+      });
+    </script>
+  </body>
+</html>

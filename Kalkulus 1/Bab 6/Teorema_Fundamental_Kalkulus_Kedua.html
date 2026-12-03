@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- shortcut icon -->
+    <link
+      rel="shortcut icon"
+      href="https://www.its.ac.id/pendidikan/wp-content/themes/UnitITS/assets/img/favicon.png"
+    />
+
+    <!-- custom css file -->
+    <link rel="stylesheet" href="../../style/learn.css" />
+
+    <title>Kalkulus 1</title>
+
+    <!-- font awesome for logo FB, IG, etc-->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+
+    <!-- katex for equation -->
+    <script type="text/javascript">
+      document.addEventListener("DOMContentLoaded", function () {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false },
+            { left: "\\[", right: "\\]", display: true },
+            {
+              left: "\\begin{equation*}",
+              right: "\\end{equation*}",
+              display: true,
+            },
+            {
+              left: "\\begin{equation}",
+              right: "\\end{equation}",
+              display: true,
+            },
+            { left: "\\begin{align}", right: "\\end{align}", display: true },
+            { left: "\\begin{align*}", right: "\\end{align*}", display: true },
+          ],
+          throwOnError: false,
+        });
+      });
+    </script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css"
+      crossorigin="anonymous"
+    />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"
+      crossorigin="anonymous"
+      onload="renderMathInElement(document.body);"
+    ></script>
+
+    <!-- math input -->
+    <script src="https://unpkg.com/mathlive"></script>
+
+    <script
+      type="text/javascript"
+      src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.2.3/purify.min.js"
+    ></script>
+  </head>
+  <body>
+    <nav class="sidebar hidden-nav" id="sidebar"></nav>
+    <header id="header"></header>
+    <script type="text/javascript" src="../../Js/import.js" defer></script>
+
+    <div class="progress-container">
+      <div class="progress-bar" id="myBar"></div>
+    </div>
+
+    <main class="content" id="main-content">
+      <h2 class="judul-bab-container">
+        <section class="no-subbab">6.7</section>
+        <span class="judul-bab">Teorema Fundamental Kalkulus Kedua</span>
+      </h2>
+
+      <div class="dfn-box teorema">
+        <div class="dfn-header">Teorema Fundamental Kalkulus Kedua</div>
+        <div class="dfn-content">
+          Misalkan $f$ fungsi kontinu pada interval $I$, dan $a$ sebarang titik pada $I$. Jika $F$ didefinisikan dengan:
+          $$F(x) = \int_a^x f(t)\,dt$$
+          maka $F'(x) = f(x)$, atau dapat dituliskan sebagai:
+          $$\frac{d}{dx}\left[\int_a^x f(t)\,dt\right] = f(x)$$
+          pada setiap titik $x$ di dalam interval $I$.
+        </div>
+      </div>
+
+      <p>
+        Berdasarkan Teorema Fundamental Kalkulus Kedua, setiap fungsi kontinu pada suatu interval mempunyai antiturunan pada interval tersebut.
+      </p>
+
+      <div class="dfn-box contoh">
+        <div class="dfn-header">Contoh 1</div>
+        <div class="dfn-content">
+          Gunakan Teorema Fundamental Kalkulus Kedua untuk memperoleh turunan dari:
+          $$\frac{d}{dx}\int_0^x \frac{t}{\cos t}\,dt$$
+          <details class="solution">
+            <summary>Pembahasan</summary>
+            <div class="solution-step">
+              Misalkan $a = 0$ dan $f(t) = \dfrac{t}{\cos t}$. Berdasarkan Teorema Fundamental Kalkulus Kedua:
+              $$\frac{d}{dx}\left[\int_a^x f(t)\,dt\right] = f(x)$$
+              sehingga langsung diperoleh:
+              $$\frac{d}{dx}\int_0^x \frac{t}{\cos t}\,dt = \frac{x}{\cos x}$$
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="dfn-box contoh">
+        <div class="dfn-header">Contoh 2 (EAS 2018)</div>
+        <div class="dfn-content">
+          Misalkan $\displaystyle F(x) = \int_2^x \sqrt{2t^2+1}\,dt$. Tentukan:
+          <ol class="itemaze alpha">
+            <li>$F(2)$</li>
+            <li>$F'(2)$</li>
+            <li>$F''(2)$</li>
+          </ol>
+          <details class="solution">
+            <summary>Pembahasan</summary>
+            <div class="solution-step">
+              <ol class="itemaze alpha">
+                <li>Berdasarkan sifat integral $\int_a^a f(t)\,dt = 0$, maka $F(2) = \int_2^2 \sqrt{2t^2+1}\,dt = 0$.</li>
+                <li>Dari TFK II, $F'(x) = f(x) = \sqrt{2x^2+1}$. Maka $F'(2) = \sqrt{2(2)^2+1} = \sqrt{9} = 3$.</li>
+                <li>Turunan kedua: $F''(x) = \frac{d}{dx}\left(\sqrt{2x^2+1}\right) = \frac{4x}{2\sqrt{2x^2+1}} = \frac{2x}{\sqrt{2x^2+1}}$.
+                  <br />
+                  Maka $F''(2) = \frac{2(2)}{\sqrt{2(2)^2+1}} = \frac{4}{3}$.
+                </li>
+              </ol>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="dfn-box latihan">
+        <div class="dfn-header">Latihan!</div>
+        <div class="dfn-content">
+          <div class="latihan-box">
+            <div class="evaluation-label"><span>EAS 2022</span></div>
+            <div class="soal-latihan">
+              Diberikan fungsi akumulasi $\displaystyle F(x) = \int_0^x \frac{t^2-1}{t^3+1}\,dt$. Dapatkan nilai dari $F'(0)$.
+            </div>
+            <div class="answer-container" style="--hint: --H1">
+              Jawab:
+              <math-field class="answer" style="--math-field: --M1"></math-field>
+              <div class="hint">
+                <button class="hint-button">
+                  <svg viewBox="0 0 500 500" width="30" height="30">
+                    <path fill="currentColor" d="M250,50 C167,50 100,117 100,200 C100,255 130,303 175,329 L175,375 C175,389 186,400 200,400 L300,400 C314,400 325,389 325,375 L325,329 C370,303 400,255 400,200 C400,117 333,50 250,50 Z"/>
+                  </svg>
+                </button>
+                <dialog class="hint-content" style="--hint: --H1">
+                  Gunakan TFK II: $F'(x) = f(x)$. Evaluasi pada $x = 0$.
+                </dialog>
+              </div>
+            </div>
+            <details class="jawaban-latihan hidden">
+              <summary>Lihat Solusi</summary>
+              <div class="solution-step">
+                Berdasarkan TFK II:
+                $$F'(x) = \frac{x^2-1}{x^3+1}$$
+                Maka untuk $x = 0$:
+                $$F'(0) = \frac{0^2-1}{0^3+1} = \frac{-1}{1} = -1$$
+                Jadi, nilai $F'(0) = \boxed{-1}$ (dan $F(0)=0$, $F''(0)=0$).
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="dfn-content">
+          <div class="latihan-box">
+            <div class="evaluation-label"><span>Latihan Mandiri</span></div>
+            <div class="soal-latihan">
+              Dapatkan nilai $f(2)$ jika diketahui:
+              $$\int_0^x f(t)\,dt = \frac{2}{3}(x^4+9)^{1/3}$$
+            </div>
+            <div class="answer-container" style="--hint: --H2">
+              Jawab:
+              <math-field class="answer" style="--math-field: --M2"></math-field>
+              <div class="hint">
+                <button class="hint-button">
+                  <svg viewBox="0 0 500 500" width="30" height="30">
+                    <path fill="currentColor" d="M250,50 C167,50 100,117 100,200 C100,255 130,303 175,329 L175,375 C175,389 186,400 200,400 L300,400 C314,400 325,389 325,375 L325,329 C370,303 400,255 400,200 C400,117 333,50 250,50 Z"/>
+                  </svg>
+                </button>
+                <dialog class="hint-content" style="--hint: --H2">
+                  Diferensialkan kedua ruas terhadap $x$ untuk mendapatkan $f(x)$, kemudian evaluasi di $x = 2$.
+                </dialog>
+              </div>
+            </div>
+            <details class="jawaban-latihan hidden">
+              <summary>Lihat Solusi</summary>
+              <div class="solution-step">
+                Diferensialkan kedua ruas terhadap $x$:
+                $$f(x) = \frac{d}{dx}\left[\frac{2}{3}(x^4+9)^{1/3}\right] = \frac{2}{3} \cdot \frac{1}{3}(x^4+9)^{-2/3} \cdot 4x^3 = \frac{8x^3}{9(x^4+9)^{2/3}}$$
+                Evaluasi di $x = 2$:
+                $$f(2) = \frac{8(2)^3}{9(2^4+9)^{2/3}} = \frac{64}{9(25)^{2/3}} = \frac{64}{9\sqrt[3]{625}} = \frac{64}{45\sqrt[3]{5}}$$
+                Jadi, nilai $f(2)$ adalah $\boxed{\dfrac{64}{9\sqrt[3]{625}}}$.
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <button id="submitAnswer">Cek Jawaban</button>
+        <div id="loading" class="hidden"></div>
+      </div>
+    </main>
+
+    <script type="module">
+      import { setupQuiz } from "../../Js/quiz-checker.js";
+      import "//unpkg.com/@cortex-js/compute-engine";
+
+      const ce = MathfieldElement.computeEngine;
+      const correctAnswers = [
+        ce.parse("-1"),
+        ce.parse("\\frac{64}{9\\sqrt[3]{625}}")
+      ];
+
+      setupQuiz(correctAnswers, {
+        0: (el, ce) => {
+          const val = (el.value || "").trim();
+          return val === "-1";
+        },
+        1: (el, ce) => {
+          const val = (el.value || "").replace(/\s/g, "");
+          return val.includes("64") && (val.includes("625") || val.includes("25") || val.includes("5"));
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- shortcut icon -->
+    <link
+      rel="shortcut icon"
+      href="https://www.its.ac.id/pendidikan/wp-content/themes/UnitITS/assets/img/favicon.png"
+    />
+
+    <!-- custom css file -->
+    <link rel="stylesheet" href="../../style/learn.css" />
+
+    <title>Kalkulus 1</title>
+
+    <!-- font awesome for logo FB, IG, etc-->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+
+    <!-- katex for equation -->
+    <script type="text/javascript">
+      document.addEventListener("DOMContentLoaded", function () {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false },
+            { left: "\\[", right: "\\]", display: true },
+            {
+              left: "\\begin{equation*}",
+              right: "\\end{equation*}",
+              display: true,
+            },
+            {
+              left: "\\begin{equation}",
+              right: "\\end{equation}",
+              display: true,
+            },
+            { left: "\\begin{align}", right: "\\end{align}", display: true },
+            { left: "\\begin{align*}", right: "\\end{align*}", display: true },
+          ],
+          throwOnError: false,
+        });
+      });
+    </script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css"
+      crossorigin="anonymous"
+    />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"
+      crossorigin="anonymous"
+      onload="renderMathInElement(document.body);"
+    ></script>
+
+    <!-- math input -->
+    <script src="https://unpkg.com/mathlive"></script>
+
+    <script
+      type="text/javascript"
+      src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.2.3/purify.min.js"
+    ></script>
+  </head>
+  <body>
+    <nav class="sidebar hidden-nav" id="sidebar"></nav>
+    <header id="header"></header>
+    <script type="text/javascript" src="../../Js/import.js" defer></script>
+
+    <div class="progress-container">
+      <div class="progress-bar" id="myBar"></div>
+    </div>
+
+    <main class="content" id="main-content">
+      <h2 class="judul-bab-container">
+        <section class="no-subbab">B.3</section>
+        <span class="judul-bab">Sistem Persamaan Linier</span>
+      </h2>
+
+      <p>
+        Sistem Persamaan Linear (SPL) merupakan sistem persamaan yang terdiri dari sejumlah persamaan linear berderajat satu. Terdapat 3 kemungkinan banyaknya penyelesaian suatu SPL:
+      </p>
+      <ol class="itemaze arabic">
+        <li>Mempunyai tepat satu penyelesaian (tunggal/konsisten).</li>
+        <li>Mempunyai tak hingga banyak penyelesaian (konsisten dengan variabel bebas).</li>
+        <li>Tidak mempunyai penyelesaian (tidak konsisten / *inconsistent*).</li>
+      </ol>
+
+      <h3 class="subtitle">Metode Penyelesaian SPL</h3>
+      <ol class="itemaze arabic">
+        <li><b>Metode Matriks Invers:</b> Jika $A$ mempunyai invers, maka $A\vec{x} = \vec{b} \implies \vec{x} = A^{-1}\vec{b}$.</li>
+        <li><b>Metode Eliminasi Gauss:</b> Mengubah matriks augmentasi $(A \mid \vec{b})$ menjadi bentuk eselon baris melalui OBE, lalu diselesaikan dengan substitusi balik.</li>
+        <li><b>Metode Eliminasi Gauss-Jordan:</b> Mengubah matriks augmentasi $(A \mid \vec{b})$ menjadi bentuk eselon baris tereduksi (RREF) sehingga nilai variabel langsung didapatkan.</li>
+      </ol>
+
+      <div class="dfn-box latihan">
+        <div class="dfn-header">Latihan!</div>
+        <div class="dfn-content">
+          <div class="latihan-box">
+            <div class="evaluation-label"><span>EAS 2023/2024</span></div>
+            <div class="soal-latihan">
+              Diberikan sistem persamaan linear:
+              \begin{align*}
+                2x - 3y + 3z &= -17\\
+                x + 2y - 2z &= 9\\
+                3x + y + 2z &= -7
+              \end{align*}
+              Tentukan tripel penyelesaian $(x, y, z)$.
+            </div>
+            <div class="answer-container" style="--hint: --H1">
+              Jawab:
+              <math-field class="answer" style="--math-field: --M1"></math-field>
+              <div class="hint">
+                <button class="hint-button">
+                  <svg viewBox="0 0 500 500" width="30" height="30">
+                    <path fill="currentColor" d="M250,50 C167,50 100,117 100,200 C100,255 130,303 175,329 L175,375 C175,389 186,400 200,400 L300,400 C314,400 325,389 325,375 L325,329 C370,303 400,255 400,200 C400,117 333,50 250,50 Z"/>
+                  </svg>
+                </button>
+                <dialog class="hint-content" style="--hint: --H1">
+                  Bentuk matriks augmentasi $\begin{pmatrix} 2 & -3 & 3 & \mid & -17 \\ 1 & 2 & -2 & \mid & 9 \\ 3 & 1 & 2 & \mid & -7 \end{pmatrix}$ lalu gunakan eliminasi Gauss-Jordan.
+                </dialog>
+              </div>
+            </div>
+            <details class="jawaban-latihan hidden">
+              <summary>Lihat Solusi</summary>
+              <div class="solution-step">
+                Dengan eliminasi Gauss-Jordan pada matriks augmentasi:
+                $$\begin{pmatrix} 2 & -3 & 3 & \mid & -17 \\ 1 & 2 & -2 & \mid & 9 \\ 3 & 1 & 2 & \mid & -7 \end{pmatrix} \xrightarrow{\text{OBE}} \begin{pmatrix} 1 & 0 & 0 & \mid & -1 \\ 0 & 1 & 0 & \mid & 2 \\ 0 & 0 & 1 & \mid & -3 \end{pmatrix}$$
+                Diperoleh solusi unik:
+                $$x = -1, \quad y = 2, \quad z = -3$$
+                atau dalam bentuk tripel $\boxed{(-1, 2, -3)}$.
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <button id="submitAnswer">Cek Jawaban</button>
+        <div id="loading" class="hidden"></div>
+      </div>
+    </main>
+
+    <script type="module">
+      import { setupQuiz } from "../../Js/quiz-checker.js";
+      import "//unpkg.com/@cortex-js/compute-engine";
+
+      const ce = MathfieldElement.computeEngine;
+      const correctAnswers = [
+        ce.parse("(-1, 2, -3)")
+      ];
+
+      setupQuiz(correctAnswers, {
+        0: (el, ce) => {
+          const val = (el.value || "").replace(/\s/g, "");
+          return val === "(-1,2,-3)" || val === "x=-1,y=2,z=-3" || (val.includes("-1") && val.includes("2") && val.includes("-3"));
+        }
+      });
+    </script>
+  </body>
+</html>

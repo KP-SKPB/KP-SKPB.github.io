@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- shortcut icon -->
+    <link
+      rel="shortcut icon"
+      href="https://www.its.ac.id/pendidikan/wp-content/themes/UnitITS/assets/img/favicon.png"
+    />
+
+    <!-- custom css file -->
+    <link rel="stylesheet" href="../../style/learn.css" />
+
+    <title>Kalkulus 1</title>
+
+    <!-- font awesome for logo FB, IG, etc-->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+
+    <!-- katex for equation -->
+    <script type="text/javascript">
+      document.addEventListener("DOMContentLoaded", function () {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false },
+            { left: "\\[", right: "\\]", display: true },
+            {
+              left: "\\begin{equation*}",
+              right: "\\end{equation*}",
+              display: true,
+            },
+            {
+              left: "\\begin{equation}",
+              right: "\\end{equation}",
+              display: true,
+            },
+            { left: "\\begin{align}", right: "\\end{align}", display: true },
+            { left: "\\begin{align*}", right: "\\end{align*}", display: true },
+          ],
+          throwOnError: false,
+        });
+      });
+    </script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css"
+      crossorigin="anonymous"
+    />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"
+      crossorigin="anonymous"
+      onload="renderMathInElement(document.body);"
+    ></script>
+
+    <!-- math input -->
+    <script src="https://unpkg.com/mathlive"></script>
+
+    <script
+      type="text/javascript"
+      src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.2.3/purify.min.js"
+    ></script>
+  </head>
+  <body>
+    <nav class="sidebar hidden-nav" id="sidebar"></nav>
+    <header id="header"></header>
+    <script type="text/javascript" src="../../Js/import.js" defer></script>
+
+    <div class="progress-container">
+      <div class="progress-bar" id="myBar"></div>
+    </div>
+
+    <main class="content" id="main-content">
+      <h2 class="judul-bab-container">
+        <section class="no-subbab">5.6</section>
+        <span class="judul-bab">Aplikasi Masalah Maksimum dan Minimum</span>
+      </h2>
+
+      <h3 class="subtitle">Klasifikasi Masalah-Masalah Optimasi</h3>
+      <p>
+        Dalam subbab ini, aplikasi masalah optimasi yang dibahas meliputi:
+      </p>
+      <ol class="itemaze arabic">
+        <li>Masalah maksimum atau minimum suatu fungsi kontinu pada interval tertutup berhingga.</li>
+        <li>Masalah maksimum atau minimum suatu fungsi kontinu pada interval tak berhingga atau interval berhingga yang tidak tertutup sepenuhnya.</li>
+      </ol>
+
+      <h3 class="subtitle">Prosedur Lima Langkah Masalah Ekstrim Terapan</h3>
+      <ol class="itemaze arabic">
+        <li>Buat sketsa gambar yang sesuai dan beri label besaran-besaran yang terkait dengan permasalahan.</li>
+        <li>Tentukan rumus dasar kuantitas yang ingin dimaksimumkan atau diminimumkan (fungsi objektif).</li>
+        <li>Gunakan persamaan pembatas (kendala) untuk mengeliminasi peubah-peubah sehingga kuantitas objektif dinyatakan dalam satu peubah bebas saja.</li>
+        <li>Tentukan interval nilai yang mungkin (domain alami/fisis) untuk peubah tersebut.</li>
+        <li>Gunakan metode uji turunan pertama atau uji turunan kedua untuk memperoleh nilai maksimum atau minimum global.</li>
+      </ol>
+
+      <div class="dfn-box contoh">
+        <div class="dfn-header">Contoh 1 (EAS 2019/2020)</div>
+        <div class="dfn-content">
+          Tentukan ukuran segiempat dengan luas maksimum jika terletak di dalam segitiga sama kaki dengan alas $a$ dan tinggi $t$.
+          <details class="solution">
+            <summary>Pembahasan</summary>
+            <div class="solution-step">
+              Misalkan segiempat memiliki lebar alas $x$ dan tinggi $y$, di mana alas segiempat berimpit pada alas segitiga.
+              <br /><br />
+              Dengan kesebangunan segitiga:
+              $$\frac{y}{t} = \frac{a - x}{a} \implies y = t\left(1 - \frac{x}{a}\right)$$
+              Fungsi luas segiempat:
+              $$L(x) = x \cdot y = x \cdot t\left(1 - \frac{x}{a}\right) = t\left(x - \frac{x^2}{a}\right)$$
+              dengan domain fisis $0 < x < a$.
+              <br /><br />
+              Turunan pertama fungsi luas terhadap $x$:
+              $$L'(x) = t\left(1 - \frac{2x}{a}\right) = 0 \implies 1 - \frac{2x}{a} = 0 \implies x = \frac{a}{2}$$
+              Substitusikan $x = \frac{a}{2}$ ke nilai $y$:
+              $$y = t\left(1 - \frac{a/2}{a}\right) = \frac{t}{2}$$
+              Uji turunan kedua: $L''(x) = -\frac{2t}{a} < 0$, yang mengonfirmasi bahwa luas bernilai maksimum.
+              <br /><br />
+              Jadi, ukuran segiempat dengan luas maksimum adalah alas $\boxed{x = \dfrac{a}{2}}$ dan tinggi $\boxed{y = \dfrac{t}{2}}$, dengan luas maksimum $L_{\text{maks}} = \dfrac{1}{4}at$.
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="dfn-box latihan">
+        <div class="dfn-header">Latihan!</div>
+        <div class="dfn-content">
+          <div class="latihan-box">
+            <div class="evaluation-label"><span>EAS 2023/2024</span></div>
+            <div class="soal-latihan">
+              Suatu segiempat mempunyai dua sudut bawah pada sumbu-$x$ dan simetris terhadap sumbu-$y$, sedangkan dua sudut atasnya berada pada kurva $y = 49 - x^2$ (dengan $y \geq 0$). Berapa luas terbesar dari segiempat tersebut?
+            </div>
+            <div class="answer-container" style="--hint: --H1">
+              Jawab:
+              <math-field class="answer" style="--math-field: --M1"></math-field>
+              <div class="hint">
+                <button class="hint-button">
+                  <svg viewBox="0 0 500 500" width="30" height="30">
+                    <path fill="currentColor" d="M250,50 C167,50 100,117 100,200 C100,255 130,303 175,329 L175,375 C175,389 186,400 200,400 L300,400 C314,400 325,389 325,375 L325,329 C370,303 400,255 400,200 C400,117 333,50 250,50 Z"/>
+                  </svg>
+                </button>
+                <dialog class="hint-content" style="--hint: --H1">
+                  Luas segiempat simetris adalah $L(x) = 2x \cdot y = 2x(49 - x^2) = 98x - 2x^3$. Cari titik kritis saat $L'(x) = 0$.
+                </dialog>
+              </div>
+            </div>
+            <details class="jawaban-latihan hidden">
+              <summary>Lihat Solusi</summary>
+              <div class="solution-step">
+                Misalkan salah satu titik sudut atas di kuadran I adalah $(x, y)$ di mana $y = 49 - x^2$ dan $0 \leq x \leq 7$.
+                <br />
+                Panjang alas segiempat adalah $2x$ dan tingginya adalah $y$.
+                $$L(x) = 2x \cdot y = 2x(49 - x^2) = 98x - 2x^3$$
+                Turunkan terhadap $x$:
+                $$L'(x) = 98 - 6x^2 = 0 \implies 6x^2 = 98 \implies x^2 = \frac{49}{3} \implies x = \frac{7}{\sqrt{3}}$$
+                Maka luas terbesarnya adalah:
+                \begin{align*}
+                  L\left(\frac{7}{\sqrt{3}}\right) &= 2\left(\frac{7}{\sqrt{3}}\right)\left(49 - \frac{49}{3}\right) = \frac{14}{\sqrt{3}} \cdot \frac{98}{3}\\
+                  &= \frac{1372}{3\sqrt{3}} = \frac{1372\sqrt{3}}{9}
+                \end{align*}
+                Jadi, luas terbesar segiempat adalah $\boxed{\dfrac{1372\sqrt{3}}{9}}$.
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="dfn-content">
+          <div class="latihan-box">
+            <div class="evaluation-label"><span>EAS 2023/2024</span></div>
+            <div class="soal-latihan">
+              Kotak empat persegi panjang tertutup dengan dasar bujur sangkar (sisi alas $x$ dan tinggi $y$) mempunyai volume $2560\text{ cm}^3$. Biaya bahan untuk bagian atas dan alas adalah $\text{Rp}4000\text{ per cm}^2$, sedangkan untuk keempat sisi tegaknya adalah $\text{Rp}6000\text{ per cm}^2$. Tentukan biaya minimum (dalam rupiah) untuk membuat kotak tersebut.
+            </div>
+            <div class="answer-container" style="--hint: --H2">
+              Jawab:
+              <math-field class="answer" style="--math-field: --M2"></math-field>
+              <div class="hint">
+                <button class="hint-button">
+                  <svg viewBox="0 0 500 500" width="30" height="30">
+                    <path fill="currentColor" d="M250,50 C167,50 100,117 100,200 C100,255 130,303 175,329 L175,375 C175,389 186,400 200,400 L300,400 C314,400 325,389 325,375 L325,329 C370,303 400,255 400,200 C400,117 333,50 250,50 Z"/>
+                  </svg>
+                </button>
+                <dialog class="hint-content" style="--hint: --H2">
+                  Volume $V = x^2 y = 2560 \implies y = \frac{2560}{x^2}$. Fungsi biaya $B(x) = 4000(2x^2) + 6000(4xy) = 8000x^2 + \frac{61440000}{x}$. Cari nilai $x$ pembuat $B'(x) = 0$.
+                </dialog>
+              </div>
+            </div>
+            <details class="jawaban-latihan hidden">
+              <summary>Lihat Solusi</summary>
+              <div class="solution-step">
+                Volume kotak: $V = x^2 y = 2560 \implies y = \dfrac{2560}{x^2}$.
+                <br /><br />
+                Luas alas dan tutup: $2x^2$. Luas 4 bidang sisi tegak: $4xy$.
+                <br />
+                Fungsi biaya total:
+                \begin{align*}
+                  B(x) &= 4000(2x^2) + 6000(4xy)\\
+                  &= 8000x^2 + 24000x\left(\frac{2560}{x^2}\right)\\
+                  &= 8000x^2 + \frac{61440000}{x}
+                \end{align*}
+                Turunkan terhadap $x$:
+                \begin{align*}
+                  B'(x) &= 16000x - \frac{61440000}{x^2} = 0\\
+                  16000x^3 &= 61440000\\
+                  x^3 &= 3840 \implies x = \sqrt[3]{3840} = 4\sqrt[3]{60}\text{ cm}
+                \end{align*}
+                Substitusi $x = 4\sqrt[3]{60}$ ke $B(x)$:
+                \begin{align*}
+                  B_{\text{min}} &= 8000(16(60)^{2/3}) + \frac{61440000}{4(60)^{1/3}} = 128000(60)^{2/3} + 256000(60)^{2/3}\\
+                  &= 384000 \cdot 60^{2/3} \approx 5885068\text{ rupiah}
+                \end{align*}
+                Nilai eksak biaya minimum adalah $\boxed{384000 \cdot 60^{2/3}}$.
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <button id="submitAnswer">Cek Jawaban</button>
+        <div id="loading" class="hidden"></div>
+      </div>
+    </main>
+
+    <script type="module">
+      import { setupQuiz } from "../../Js/quiz-checker.js";
+      import "//unpkg.com/@cortex-js/compute-engine";
+
+      const ce = MathfieldElement.computeEngine;
+      const correctAnswers = [
+        ce.parse("\\frac{1372\\sqrt{3}}{9}"),
+        ce.parse("384000 \\cdot 60^{2/3}")
+      ];
+
+      setupQuiz(correctAnswers, {
+        0: (el, ce) => {
+          const val = (el.value || "").replace(/\s/g, "");
+          return val.includes("1372\\sqrt{3}/9") || val.includes("\\frac{1372\\sqrt{3}}{9}") || val.includes("\\frac{1372}{3\\sqrt{3}}");
+        },
+        1: (el, ce) => {
+          const val = (el.value || "").replace(/\s/g, "");
+          return val.includes("384000") || val.includes("5885068");
+        }
+      });
+    </script>
+  </body>
+</html>

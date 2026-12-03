@@ -391,52 +391,15 @@
         <div id="loading" class="hidden"></div>
       </div>
     </main>
-    <script type="module">
-      import "//unpkg.com/mathlive?module";
-      import "//unpkg.com/@cortex-js/compute-engine";
-
+            <script type="module">
+      import { setupQuiz } from "../../Js/quiz-checker.js";
       const ce = MathfieldElement.computeEngine;
 
-      const answerButton = document.getElementById("submitAnswer");
-      const answerElements = document.querySelectorAll(".answer");
-      const bgColorAnswer = answerElements[0].style.backgroundColor;
-      const borderColorAnswer = answerElements[0].style.borderColor;
-
-      const correctAnswers = [
-        ce.parse("(-\\infty,-1]\\cup[1,+\\infty)"),
-        ce.parse("(-\\infty,-2)\\cup(-2,2)\\cup(2,+\\infty)"),
-        ce.parse("(-\\infty,-1)\\cup(1,+\\infty)"),
-      ];
-
-      answerButton.addEventListener("click", () => {
-        answerElements.forEach((answerElement) => {
-          answerElement.style.backgroundColor = bgColorAnswer;
-          answerElement.style.borderColor = borderColorAnswer;
-        });
-        answerElements.forEach((answerElement, index) => {
-          let studentInput = answerElement.expression;
-          const expectedAnswer = correctAnswers[index];
-
-          const loading = document.getElementById("loading");
-          const feedback = document.querySelectorAll(".jawaban-latihan");
-
-          loading.classList.remove("hidden");
-
-          setTimeout(() => {
-            loading.classList.add("hidden");
-            feedback.forEach((el) => {
-              el.classList.remove("hidden");
-            });
-            if (!studentInput.isSame(expectedAnswer)) {
-              answerElement.style.backgroundColor = "rgba(255, 192, 203, 0.5)";
-              answerElement.style.borderColor = "red";
-            } else {
-              answerElement.style.backgroundColor = "rgba(172, 255, 47, 0.5)";
-              answerElement.style.borderColor = "green";
-            }
-          }, 2000);
-        });
-      });
+      setupQuiz([
+        ce.parse("4"),
+        ce.parse("\\frac{3}{2}"),
+        ce.parse("7"),
+      ]);
     </script>
   </body>
 </html>

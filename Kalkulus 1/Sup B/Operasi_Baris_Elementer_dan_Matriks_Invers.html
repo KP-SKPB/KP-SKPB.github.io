@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- shortcut icon -->
+    <link
+      rel="shortcut icon"
+      href="https://www.its.ac.id/pendidikan/wp-content/themes/UnitITS/assets/img/favicon.png"
+    />
+
+    <!-- custom css file -->
+    <link rel="stylesheet" href="../../style/learn.css" />
+
+    <title>Kalkulus 1</title>
+
+    <!-- font awesome for logo FB, IG, etc-->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+
+    <!-- katex for equation -->
+    <script type="text/javascript">
+      document.addEventListener("DOMContentLoaded", function () {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false },
+            { left: "\\[", right: "\\]", display: true },
+            {
+              left: "\\begin{equation*}",
+              right: "\\end{equation*}",
+              display: true,
+            },
+            {
+              left: "\\begin{equation}",
+              right: "\\end{equation}",
+              display: true,
+            },
+            { left: "\\begin{align}", right: "\\end{align}", display: true },
+            { left: "\\begin{align*}", right: "\\end{align*}", display: true },
+          ],
+          throwOnError: false,
+        });
+      });
+    </script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css"
+      crossorigin="anonymous"
+    />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"
+      crossorigin="anonymous"
+      onload="renderMathInElement(document.body);"
+    ></script>
+
+    <!-- math input -->
+    <script src="https://unpkg.com/mathlive"></script>
+
+    <script
+      type="text/javascript"
+      src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.2.3/purify.min.js"
+    ></script>
+  </head>
+  <body>
+    <nav class="sidebar hidden-nav" id="sidebar"></nav>
+    <header id="header"></header>
+    <script type="text/javascript" src="../../Js/import.js" defer></script>
+
+    <div class="progress-container">
+      <div class="progress-bar" id="myBar"></div>
+    </div>
+
+    <main class="content" id="main-content">
+      <h2 class="judul-bab-container">
+        <section class="no-subbab">B.2</section>
+        <span class="judul-bab">Operasi Baris Elementer dan Matriks Invers</span>
+      </h2>
+
+      <h3 class="subtitle">Operasi Baris Elementer (OBE)</h3>
+      <p>Tiga operasi dasar pada baris matriks:</p>
+      <ol class="itemaze arabic">
+        <li>$B_i \longleftrightarrow B_j$: Menukarkan baris ke-$i$ dengan baris ke-$j$.</li>
+        <li>$k B_i$: Mengalikan semua entri baris ke-$i$ dengan konstanta tak nol $k$.</li>
+        <li>$B_i + k B_j$: Menambahkan baris ke-$i$ dengan $k$ kali baris ke-$j$.</li>
+      </ol>
+
+      <h3 class="subtitle">Bentuk Eselon Baris & Eselon Baris Tereduksi</h3>
+      <div class="dfn-box definisi">
+        <div class="dfn-header">Bentuk Eselon Baris Tereduksi (RREF)</div>
+        <div class="dfn-content">
+          Suatu matriks berada dalam bentuk eselon baris tereduksi jika memenuhi 4 syarat:
+          <ol class="itemaze arabic">
+            <li>Jika sebuah baris tidak seluruhnya nol, maka elemen tak nol pertama adalah $1$ (1-utama / *leading-1*).</li>
+            <li>Baris-baris yang seluruhnya nol dikelompokkan di bagian paling bawah.</li>
+            <li>1-utama pada baris yang lebih bawah terletak lebih ke kanan daripada 1-utama baris di atasnya.</li>
+            <li>Setiap kolom yang memuat 1-utama memiliki nilai nol di semua entri lainnya.</li>
+          </ol>
+        </div>
+      </div>
+
+      <h3 class="subtitle">Pencarian Invers Menggunakan OBE</h3>
+      <p>
+        Invers dari matriks persegi $A_{n \times n}$ dapat ditentukan dengan memperluas matriks menjadi $(A \mid I)$ lalu melakukan OBE hingga terbentuk $(I \mid A^{-1})$:
+        $$(A \mid I) \xrightarrow{\text{OBE}} (I \mid A^{-1})$$
+        Jika sisi kiri tidak dapat diubah menjadi matriks identitas $I$, maka matriks $A$ tidak memiliki invers (*singular*).
+      </p>
+
+      <div class="dfn-box latihan">
+        <div class="dfn-header">Latihan!</div>
+        <div class="dfn-content">
+          <div class="latihan-box">
+            <div class="evaluation-label"><span>ETS 2023/2024</span></div>
+            <div class="soal-latihan">
+              Diberikan matriks:
+              $$A = \begin{pmatrix} 3 & 1 & 2 \\ 1 & 4 & 2 \\ 2 & 2 & 2 \end{pmatrix}$$
+              Tentukan nilai entri baris ke-3 kolom ke-3 dari matriks invers $A^{-1}$, yaitu entri $(A^{-1})_{33}$.
+            </div>
+            <div class="answer-container" style="--hint: --H1">
+              Jawab:
+              <math-field class="answer" style="--math-field: --M1"></math-field>
+              <div class="hint">
+                <button class="hint-button">
+                  <svg viewBox="0 0 500 500" width="30" height="30">
+                    <path fill="currentColor" d="M250,50 C167,50 100,117 100,200 C100,255 130,303 175,329 L175,375 C175,389 186,400 200,400 L300,400 C314,400 325,389 325,375 L325,329 C370,303 400,255 400,200 C400,117 333,50 250,50 Z"/>
+                  </svg>
+                </button>
+                <dialog class="hint-content" style="--hint: --H1">
+                  Lakukan OBE pada matriks gabungan $(A \mid I)$ sampai sisi kiri menjadi $I$.
+                </dialog>
+              </div>
+            </div>
+            <details class="jawaban-latihan hidden">
+              <summary>Lihat Solusi</summary>
+              <div class="solution-step">
+                Dengan menerapkan algoritma OBE eliminasi Gauss-Jordan pada $(A \mid I)$, diperoleh matriks invers:
+                $$A^{-1} = \begin{pmatrix} 2 & 1 & -3 \\ 1 & 1 & -2 \\ -3 & -2 & \frac{11}{2} \end{pmatrix}$$
+                Sehingga elemen baris ke-3 kolom ke-3 adalah $(A^{-1})_{33} = \dfrac{11}{2}$.
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <button id="submitAnswer">Cek Jawaban</button>
+        <div id="loading" class="hidden"></div>
+      </div>
+    </main>
+
+    <script type="module">
+      import { setupQuiz } from "../../Js/quiz-checker.js";
+      import "//unpkg.com/@cortex-js/compute-engine";
+
+      const ce = MathfieldElement.computeEngine;
+      const correctAnswers = [
+        ce.parse("\\frac{11}{2}")
+      ];
+
+      setupQuiz(correctAnswers, {
+        0: (el, ce) => {
+          const val = (el.value || "").replace(/\s/g, "");
+          return val === "11/2" || val === "\\frac{11}{2}" || val === "5.5";
+        }
+      });
+    </script>
+  </body>
+</html>
